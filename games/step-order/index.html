@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Step Order</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <main class="game-wrap">
+        <div class="top-bar">
+            <a class="back-link" href="../../index.html">Back to hub</a>
+            <strong>Step Order</strong>
+        </div>
+        <div id="set-tabs" class="tabs"></div>
+        <section class="panel">
+            <h3>Order slots (tap a tile, then tap a slot)</h3>
+            <div id="slots" class="slots"></div>
+        </section>
+        <section class="panel">
+            <h3>Tiles</h3>
+            <div id="pool" class="pool"></div>
+        </section>
+        <div class="actions">
+            <button id="check-btn" class="primary">Check</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+        <div id="feedback"></div>
+    </main>
+    <script src="./game.js"></script>
+</body>
+
+</html>
