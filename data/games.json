@@ -1,0 +1,10 @@
+[
+    {
+        "slug": "step-order",
+        "title": "Step Order",
+        "subtitle": "Everyday routines & more",
+        "level": "Starter",
+        "tag": "New",
+        "path": "./games/step-order/index.html"
+    }
+]

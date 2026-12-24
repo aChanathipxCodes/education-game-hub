@@ -1,0 +1,2 @@
+- Keep published folders under `games/` untouched when adding new games.
+- Copy `games/_template/` to a new slug folder under `games/` and append one entry to `data/games.json`.
