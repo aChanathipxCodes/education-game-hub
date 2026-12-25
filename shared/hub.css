@@ -33,24 +33,163 @@ body {
 }
 
 header {
-    background: #ffffff;
-    border: 3px solid var(--border);
-    border-radius: 26px;
-    padding: 24px 28px;
-    margin-bottom: 26px;
-    box-shadow: 0 7px 0 var(--border);
+    text-align: center;
+    padding: 4px 0 8px;
+    margin-bottom: 32px;
 }
 
-header h1 {
-    margin: 0 0 6px;
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    letter-spacing: -0.01em;
-}
-
-header p {
+.hub-logo {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
     margin: 0;
-    color: var(--muted);
-    font-size: 1.05rem;
+    font-family: "Mali", "Noto Sans Thai Looped", sans-serif;
+    font-weight: 700;
+    line-height: 1.35;
+    user-select: none;
+}
+
+.logo-line {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.logo-top {
+    gap: 6px;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    transform: rotate(-2deg);
+    margin-bottom: -2px;
+    z-index: 2;
+}
+
+.logo-bottom {
+    font-size: clamp(2.4rem, 5.8vw, 3.7rem);
+    z-index: 1;
+}
+
+.logo-word {
+    position: relative;
+    display: inline-block;
+    -webkit-text-stroke: 6px #ffffff;
+    paint-order: stroke fill;
+}
+
+.logo-word::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    background: linear-gradient(
+        112deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.92) 50%,
+        transparent 82%
+    );
+    background-size: 280% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: text-glint 3.5s linear infinite;
+    animation-delay: var(--shine-delay, 0s);
+}
+
+.word-center {
+    color: #f43f5e;
+    text-shadow: 0 4px 0 #be123c, 0 8px 14px rgba(190, 18, 60, 0.18);
+    --shine-delay: 0.1s;
+}
+
+.word-game {
+    color: #f97316;
+    transform: translateY(-3px) rotate(3deg);
+    text-shadow: 0 4px 0 #c2410c, 0 8px 14px rgba(194, 65, 12, 0.18);
+    --shine-delay: 0.35s;
+}
+
+.wl-1 { color: #22c55e; text-shadow: 0 5px 0 #15803d, 0 9px 14px rgba(21, 128, 61, 0.18); --shine-delay: 0s; }
+.wl-2 { color: #14b8a6; text-shadow: 0 5px 0 #0f766e, 0 9px 14px rgba(15, 118, 110, 0.18); --shine-delay: 0.09s; }
+.wl-3 { color: #0ea5e9; text-shadow: 0 5px 0 #0369a1, 0 9px 14px rgba(3, 105, 161, 0.18); --shine-delay: 0.18s; }
+.wl-4 { color: #6366f1; text-shadow: 0 5px 0 #4338ca, 0 9px 14px rgba(67, 56, 202, 0.18); --shine-delay: 0.27s; }
+.wl-5 { color: #a855f7; text-shadow: 0 5px 0 #7e22ce, 0 9px 14px rgba(126, 34, 206, 0.18); --shine-delay: 0.36s; }
+.wl-6 { color: #ec4899; text-shadow: 0 5px 0 #be185d, 0 9px 14px rgba(190, 24, 93, 0.18); --shine-delay: 0.45s; }
+.wl-7 { color: #f59e0b; text-shadow: 0 5px 0 #b45309, 0 9px 14px rgba(180, 83, 9, 0.18); --shine-delay: 0.54s; }
+.wl-8 { color: #10b981; text-shadow: 0 5px 0 #047857, 0 9px 14px rgba(4, 120, 87, 0.18); --shine-delay: 0.63s; }
+
+.logo-sparkle {
+    position: absolute;
+    pointer-events: none;
+    line-height: 1;
+    -webkit-text-stroke: 3px #ffffff;
+    paint-order: stroke fill;
+    animation: sparkle-twinkle 3.5s ease-in-out infinite;
+}
+
+.logo-sparkle.s1 {
+    top: 4px;
+    left: -26px;
+    font-size: 1.5rem;
+    color: #facc15;
+    transform: rotate(-15deg);
+    animation-delay: 0s;
+}
+
+.logo-sparkle.s2 {
+    top: 10px;
+    right: -28px;
+    font-size: 1.35rem;
+    color: #f43f5e;
+    transform: rotate(18deg);
+    animation-delay: 0.35s;
+}
+
+.logo-sparkle.s3 {
+    bottom: 12px;
+    left: -18px;
+    font-size: 1.15rem;
+    color: #22c55e;
+    transform: rotate(12deg);
+    animation-delay: 0.15s;
+}
+
+@keyframes text-glint {
+    0%, 71.4% {
+        background-position: 120% 0;
+        opacity: 0;
+    }
+    74% {
+        opacity: 1;
+    }
+    97% {
+        background-position: -30% 0;
+        opacity: 1;
+    }
+    100% {
+        background-position: -30% 0;
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle-twinkle {
+    0%, 71.4%, 100% {
+        opacity: 0.85;
+        filter: brightness(1);
+    }
+    86% {
+        opacity: 1;
+        filter: brightness(1.35) drop-shadow(0 0 6px rgba(250, 204, 21, 0.7));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-word::after,
+    .logo-sparkle {
+        animation: none;
+    }
 }
 
 .grid {
