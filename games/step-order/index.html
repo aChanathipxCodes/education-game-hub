@@ -1,34 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Step Order</title>
+    <title>เรียงลำดับขั้นตอน</title>
     <link rel="stylesheet" href="./style.css" />
 </head>
 
 <body>
-    <main class="game-wrap">
-        <div class="top-bar">
-            <a class="back-link" href="../../index.html">Back to hub</a>
-            <strong>Step Order</strong>
-        </div>
-        <div id="set-tabs" class="tabs"></div>
-        <section class="panel">
-            <h3>Order slots (tap a tile, then tap a slot)</h3>
-            <div id="slots" class="slots"></div>
+    <main class="app">
+        <header class="topbar">
+            <a class="btn-back" href="../../index.html">← หน้าหลัก</a>
+            <div class="title-group">
+                <h1>เรียงลำดับขั้นตอน</h1>
+                <span class="subtitle">เรียงขั้นตอนให้ถูกต้องกันเถอะ!</span>
+            </div>
+            <div id="set-tabs" class="tabs" role="group" aria-label="เลือกชุดโจทย์"></div>
+        </header>
+
+        <section class="playground">
+            <div class="board-col slots-col">
+                <div class="col-header">
+                    <span id="slots-badge" class="badge">1–4</span>
+                    <h2 id="slots-title">ลำดับของฉัน</h2>
+                </div>
+                <div id="slots" class="card-list" role="list" aria-labelledby="slots-title"></div>
+            </div>
+
+            <div class="board-col pool-col">
+                <div class="col-header">
+                    <span class="badge badge-pink">คละ</span>
+                    <h2 id="pool-title">เลือกการ์ด</h2>
+                </div>
+                <div id="pool" class="card-list" aria-labelledby="pool-title"></div>
+            </div>
         </section>
-        <section class="panel">
-            <h3>Tiles</h3>
-            <div id="pool" class="pool"></div>
-        </section>
-        <div class="actions">
-            <button id="check-btn" class="primary">Check</button>
-            <button id="reset-btn">Reset</button>
-        </div>
-        <div id="feedback"></div>
+
+        <footer class="bottombar">
+            <div class="actions">
+                <button id="check-btn" type="button" class="btn btn-check">ตรวจคำตอบ</button>
+                <button id="next-btn" type="button" class="btn btn-next" hidden>ชุดถัดไป →</button>
+                <button id="reset-btn" type="button" class="btn btn-reset">เริ่มใหม่</button>
+            </div>
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        </footer>
     </main>
+
     <script src="./game.js"></script>
 </body>
 
