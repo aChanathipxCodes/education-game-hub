@@ -1,0 +1,39 @@
+{
+  "name": "learning-game-hub",
+  "version": "1.0.0",
+  "description": "ศูนย์เกมการเรียนรู้",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.learninggamehub.app",
+    "productName": "ศูนย์เกมการเรียนรู้",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "data/**/*",
+      "shared/**/*",
+      "assets/**/*",
+      "games/**/*",
+      "electron/**/*",
+      "!games/_template/**"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icons/step_order.png"
+    },
+    "portable": {
+      "artifactName": "LearningGameHub-Portable.exe"
+    }
+  }
+}
