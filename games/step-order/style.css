@@ -138,7 +138,7 @@ body {
     background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
     border: 3px solid var(--sun-dark);
     border-radius: 20px;
-    padding: 10px 24px;
+    padding: 22px 24px 16px;
     box-shadow: 0 5px 0 var(--sun-dark);
     text-align: center;
 }
@@ -157,7 +157,7 @@ body {
     font-family: "Mali", "Prompt", "Noto Sans Thai", "Leelawadee UI", sans-serif;
     font-size: clamp(1.6rem, 2.8vw, 2.2rem);
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.6;
     color: #0c4a6e;
     text-shadow: 0 2px 0 rgba(255, 255, 255, 0.75);
 }
@@ -466,6 +466,22 @@ body {
     color: #713f12;
     border-color: var(--sun-dark);
     box-shadow: 0 3px 0 var(--sun-dark);
+}
+
+.modal-card.is-fail {
+    border-color: var(--bad-border);
+    box-shadow: 0 6px 0 var(--bad-border);
+}
+
+.modal-card.is-fail .modal-title {
+    color: #be123c;
+}
+
+.modal-card.is-fail .btn-next {
+    background: #fb7185;
+    color: #ffffff;
+    border-color: #e11d48;
+    box-shadow: 0 3px 0 #e11d48;
 }
 
 /* ---------- First-stage Drag Guide ---------- */

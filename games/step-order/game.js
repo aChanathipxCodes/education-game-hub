@@ -103,6 +103,8 @@ const SETS = [
 
 /* ---------- State ---------- */
 
+const MAX_MISTAKES = 3;
+
 let playOrder = [];
 let currentSetIndex = 0;
 let selectedTileId = null;
@@ -111,6 +113,9 @@ let poolItems = [];
 let slotItems = [];
 let checkResults = [];
 let solved = false;
+let failed = false;
+let wrongAttempts = 0;
+let modalAction = "next";
 // Ignore the synthetic click that browsers fire right after a pointer tap/drag
 // (pointer taps are already handled in finishPointerDrag).
 let suppressClickUntil = 0;
@@ -130,6 +135,8 @@ const feedbackEl = document.getElementById("feedback");
 const checkBtn = document.getElementById("check-btn");
 const resetBtn = document.getElementById("reset-btn");
 const successModalEl = document.getElementById("success-modal");
+const modalCardEl = document.getElementById("modal-card");
+const modalIconEl = document.getElementById("modal-icon");
 const modalTitleEl = document.getElementById("modal-title");
 const modalMessageEl = document.getElementById("modal-message");
 const modalNextBtn = document.getElementById("modal-next-btn");
@@ -159,6 +166,10 @@ function isLastSet() {
     return currentSetIndex === playOrder.length - 1;
 }
 
+function isLocked() {
+    return solved || failed;
+}
+
 function focusTile(tileId) {
     if (!tileId) return;
     const el = document.querySelector(`[data-tile-id="${CSS.escape(tileId)}"]`);
@@ -166,11 +177,25 @@ function focusTile(tileId) {
 }
 
 function openSuccessModal() {
+    modalCardEl.classList.remove("is-fail");
+    modalIconEl.textContent = "🎉";
     modalTitleEl.textContent = "เก่งมาก!";
     modalMessageEl.textContent = isLastSet()
         ? "เล่นครบทุกด่านแล้ว"
         : "เรียงขั้นตอนถูกทั้งหมด";
     modalNextBtn.textContent = isLastSet() ? "เล่นอีกครั้ง ↺" : "ด่านถัดไป →";
+    modalAction = isLastSet() ? "restart" : "next";
+    successModalEl.hidden = false;
+    modalNextBtn.focus();
+}
+
+function openFailModal() {
+    modalCardEl.classList.add("is-fail");
+    modalIconEl.textContent = "⚠️";
+    modalTitleEl.textContent = `ผิดครบ ${MAX_MISTAKES} ครั้งแล้ว!`;
+    modalMessageEl.textContent = "ลองกลับไปเริ่มใหม่ตั้งแต่ด่านแรกกันนะ";
+    modalNextBtn.textContent = "เริ่มใหม่ตั้งแต่ด่านแรก ↺";
+    modalAction = "restart";
     successModalEl.hidden = false;
     modalNextBtn.focus();
 }
@@ -193,7 +218,7 @@ function hideDragGuide() {
 function showDragGuide() {
     hideDragGuide();
     requestAnimationFrame(() => {
-        if (currentSetIndex !== 0 || solved || dragState) return;
+        if (currentSetIndex !== 0 || isLocked() || dragState) return;
         const firstTile = poolEl.querySelector("[data-tile-id]");
         const firstSlot = slotsEl.querySelector('[data-slot-index="0"]');
         if (!firstTile || !firstSlot) return;
@@ -230,10 +255,14 @@ function showDragGuide() {
 
 /* ---------- Setup ---------- */
 
-function initSet(index) {
+function initSet(index, { keepMistakes = false } = {}) {
     currentSetIndex = index;
     selectedTileId = null;
     solved = false;
+    failed = false;
+    if (!keepMistakes) {
+        wrongAttempts = 0;
+    }
     closeSuccessModal();
     hideDragGuide();
     cleanupDragState();
@@ -276,7 +305,7 @@ function initSet(index) {
 function tileHtml(item, ariaLabel) {
     const isSelected = selectedTileId === item.id;
     const labelAttr = ariaLabel ? ` aria-label="${escapeHtml(ariaLabel)}"` : "";
-    return `<button type="button" class="tile${isSelected ? " selected" : ""}" data-tile-id="${escapeHtml(item.id)}" aria-pressed="${isSelected}"${solved ? " aria-disabled=\"true\"" : ""}${labelAttr}>${escapeHtml(item.text)}</button>`;
+    return `<button type="button" class="tile${isSelected ? " selected" : ""}" data-tile-id="${escapeHtml(item.id)}" aria-pressed="${isSelected}"${isLocked() ? " aria-disabled=\"true\"" : ""}${labelAttr}>${escapeHtml(item.text)}</button>`;
 }
 
 function renderProgress() {
@@ -320,8 +349,8 @@ function renderPool() {
 }
 
 function render() {
-    appEl.classList.toggle("is-solved", solved);
-    checkBtn.disabled = solved;
+    appEl.classList.toggle("is-solved", isLocked());
+    checkBtn.disabled = isLocked();
 
     renderProgress();
     renderSlots();
@@ -357,7 +386,7 @@ function afterMove() {
 }
 
 function placeTileInSlot(tileId, targetSlotIndex) {
-    if (solved) return;
+    if (isLocked()) return;
     const loc = findTileLocation(tileId);
     if (!loc) return;
 
@@ -384,7 +413,7 @@ function placeTileInSlot(tileId, targetSlotIndex) {
 }
 
 function returnTileToPool(tileId) {
-    if (solved) return;
+    if (isLocked()) return;
     const loc = findTileLocation(tileId);
     if (!loc || loc.zone !== "slot") return;
 
@@ -405,7 +434,7 @@ function returnTileToPool(tileId) {
  * - Pool card selected, tap pool card → switch the selection.
  */
 function handleTileTap(tileId) {
-    if (solved) return null;
+    if (isLocked()) return null;
     const loc = findTileLocation(tileId);
     if (!loc) return null;
 
@@ -448,7 +477,7 @@ function handleTileTap(tileId) {
 }
 
 function activateEmptySlot(slotIndex) {
-    if (solved) return null;
+    if (isLocked()) return null;
     if (!selectedTileId) {
         setFeedback("เลือกการ์ดก่อน แล้วค่อยเลือกช่อง");
         return null;
@@ -510,7 +539,7 @@ function createGhost(sourceTile, rect) {
 
 function onPointerDown(e) {
     hideDragGuide();
-    if (solved) return;
+    if (isLocked()) return;
     if (e.button !== 0 && e.pointerType === "mouse") return;
     const tile = e.target.closest("[data-tile-id]");
     if (!tile) return;
@@ -644,7 +673,7 @@ window.addEventListener("resize", hideDragGuide);
 /* ---------- Check / next / reset ---------- */
 
 checkBtn.addEventListener("click", () => {
-    if (solved) return;
+    if (isLocked()) return;
 
     const total = slotItems.length;
     const emptyCount = slotItems.filter((item) => !item).length;
@@ -669,8 +698,17 @@ checkBtn.addEventListener("click", () => {
         render();
         openSuccessModal();
     } else {
-        setFeedback(`ถูก ${correctCount}/${total} ช่อง ลองอีกครั้งนะ!`);
-        renderSlots();
+        wrongAttempts += 1;
+        if (wrongAttempts >= MAX_MISTAKES) {
+            failed = true;
+            selectedTileId = null;
+            setFeedback(`ผิดครบ ${MAX_MISTAKES} ครั้งแล้ว กลับไปเริ่มใหม่ตั้งแต่ด่านแรก`);
+            render();
+            openFailModal();
+        } else {
+            setFeedback(`ถูก ${correctCount}/${total} ช่อง ลองอีกครั้งนะ! (ผิด ${wrongAttempts}/${MAX_MISTAKES} ครั้ง)`);
+            renderSlots();
+        }
     }
 });
 
@@ -680,7 +718,7 @@ function startNewRun() {
 }
 
 modalNextBtn.addEventListener("click", () => {
-    if (isLastSet()) {
+    if (modalAction === "restart") {
         startNewRun();
     } else {
         initSet(currentSetIndex + 1);
@@ -688,7 +726,7 @@ modalNextBtn.addEventListener("click", () => {
 });
 
 resetBtn.addEventListener("click", () => {
-    initSet(currentSetIndex);
+    initSet(currentSetIndex, { keepMistakes: true });
 });
 
 startNewRun();
