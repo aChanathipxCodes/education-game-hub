@@ -1,28 +1,109 @@
 const SETS = [
     {
-        id: "boil-egg",
-        title: "ต้มไข่",
+        id: "brush-teeth",
+        title: "การแปรงฟัน",
         steps: [
-            "ใส่ไข่ลงในหม้อที่มีน้ำ",
-            "เปิดเตาต้มจนน้ำเดือด",
-            "รอจนไข่สุก",
-            "แช่ไข่ให้เย็นแล้วปอกเปลือก"
+            "บีบยาสีฟันลงบนแปรง",
+            "แปรงฟันให้ทั่วทั้งบนและล่าง",
+            "บ้วนปากด้วยน้ำสะอาด",
+            "ล้างแปรงสีฟันและเก็บเข้าที่"
+        ]
+    },
+    {
+        id: "plant-pot",
+        title: "การปลูกต้นไม้ในกระถาง",
+        steps: [
+            "ใส่ดินลงในกระถาง",
+            "วางต้นกล้าหรือหยอดเมล็ดลงไป",
+            "กลบดินเบา ๆ ให้มิดราก",
+            "รดน้ำให้ชุ่ม"
         ]
     },
     {
         id: "wash-hands",
-        title: "ล้างมือ",
+        title: "การล้างมือ 4 ขั้นตอนแบบสั้น",
         steps: [
-            "ทำมือให้เปียกด้วยน้ำสะอาด",
-            "ใส่สบู่แล้วถูให้ทั่ว",
-            "ล้างสบู่ออกให้หมด",
-            "เช็ดมือให้แห้งด้วยผ้า"
+            "เปิดน้ำและทำให้มือเปียก",
+            "ถูสบู่ให้ทั่วฝ่ามือและซอกนิ้ว",
+            "ล้างฟองสบู่ออกด้วยน้ำสะอาด",
+            "เช็ดมือให้แห้งด้วยผ้าหรือกระดาษ"
+        ]
+    },
+    {
+        id: "socks-shoes",
+        title: "การใส่ถุงเท้าและรองเท้า",
+        steps: [
+            "นั่งลงและหยิบถุงเท้ามาใส่ให้ครบสองข้าง",
+            "สวมรองเท้าข้างขวาและข้างซ้ายให้ถูกข้าง",
+            "ติดตีนตุ๊กแกหรือดึงส้นเท้าให้เข้าที่",
+            "ลุกขึ้นยืนและขยับเท้าลองเดิน"
+        ]
+    },
+    {
+        id: "make-milk",
+        title: "การชงนมผงให้พร้อมดื่ม",
+        steps: [
+            "ล้างมือและเตรียมแก้วหรือขวดนมที่สะอาด",
+            "ตักนมผงใส่ลงไปตามสัดส่วน",
+            "เติมน้ำอุ่นหรือน้ำต้มสุก",
+            "ปิดฝาแล้วเขย่าหรือคนให้นมละลาย"
+        ]
+    },
+    {
+        id: "fold-tshirt",
+        title: "การพับเสื้อยืด",
+        steps: [
+            "วางเสื้อยืดแผ่ลงบนโต๊ะให้เรียบ",
+            "พับแขนเสื้อซ้ายและขวาเข้าด้านใน",
+            "พับครึ่งเสื้อจากซ้ายไปขวา (หรือขวาไปซ้าย)",
+            "พับครึ่งจากล่างขึ้นบนให้เป็นสี่เหลี่ยม"
+        ]
+    },
+    {
+        id: "cross-road",
+        title: "การข้ามทางม้าลายอย่างปลอดภัย",
+        steps: [
+            "เดินมาหยุดรอที่ริมฟุตบาทหน้าทางม้าลาย",
+            "มองซ้าย มองขวา และมองซ้ายอีกครั้ง",
+            "เมื่อรถหยุดสนิทแล้วค่อยก้าวเดินข้าม",
+            "เดินตรงไปจนถึงอีกฝั่งอย่างระมัดระวัง"
+        ]
+    },
+    {
+        id: "send-card",
+        title: "การส่งจดหมายหรือการ์ดให้เพื่อน",
+        steps: [
+            "เขียนข้อความลงบนการ์ด",
+            "ใส่การ์ดลงในซองจดหมาย",
+            "ปิดผนึกซองและเขียนชื่อผู้รับ",
+            "นำไปหย่อนตู้หรือยื่นให้เพื่อน"
+        ]
+    },
+    {
+        id: "tidy-toys",
+        title: "การเก็บของเล่นหลังเล่นเสร็จ",
+        steps: [
+            "หยุดเล่นเมื่อหมดเวลาหรือเล่นเสร็จ",
+            "แยกของเล่นตามประเภท เช่น ตัวต่อ ตุ๊กตา",
+            "วางของเล่นลงในกล่องหรือบนชั้น",
+            "ปิดฝากล่องและจัดมุมให้เรียบร้อย"
+        ]
+    },
+    {
+        id: "make-sandwich",
+        title: "การทำแซนด์วิชง่าย ๆ",
+        steps: [
+            "วางขนมปังแผ่นแรกบนจาน",
+            "ทาเนยหรือแยมลงบนขนมปัง",
+            "วางแฮม ชีส หรือผักที่ชอบลงไป",
+            "นำขนมปังอีกแผ่นมาประกบด้านบน"
         ]
     }
 ];
 
 /* ---------- State ---------- */
 
+let playOrder = [];
 let currentSetIndex = 0;
 let selectedTileId = null;
 let dragState = null;
@@ -33,18 +114,25 @@ let solved = false;
 // Ignore the synthetic click that browsers fire right after a pointer tap/drag
 // (pointer taps are already handled in finishPointerDrag).
 let suppressClickUntil = 0;
+let hasShownDragGuide = false;
+let dragGuideEl = null;
+let dragGuideTimer = null;
 
 /* ---------- Elements ---------- */
 
 const appEl = document.querySelector(".app");
-const tabsEl = document.getElementById("set-tabs");
+const progressEl = document.getElementById("set-progress");
+const setTitleEl = document.getElementById("set-title");
 const slotsEl = document.getElementById("slots");
 const poolEl = document.getElementById("pool");
 const slotsBadgeEl = document.getElementById("slots-badge");
 const feedbackEl = document.getElementById("feedback");
 const checkBtn = document.getElementById("check-btn");
-const nextBtn = document.getElementById("next-btn");
 const resetBtn = document.getElementById("reset-btn");
+const successModalEl = document.getElementById("success-modal");
+const modalTitleEl = document.getElementById("modal-title");
+const modalMessageEl = document.getElementById("modal-message");
+const modalNextBtn = document.getElementById("modal-next-btn");
 
 /* ---------- Helpers ---------- */
 
@@ -68,7 +156,7 @@ function setFeedback(text) {
 }
 
 function isLastSet() {
-    return currentSetIndex === SETS.length - 1;
+    return currentSetIndex === playOrder.length - 1;
 }
 
 function focusTile(tileId) {
@@ -77,16 +165,81 @@ function focusTile(tileId) {
     if (el) el.focus();
 }
 
+function openSuccessModal() {
+    modalTitleEl.textContent = "เก่งมาก!";
+    modalMessageEl.textContent = isLastSet()
+        ? "เล่นครบทุกด่านแล้ว"
+        : "เรียงขั้นตอนถูกทั้งหมด";
+    modalNextBtn.textContent = isLastSet() ? "เล่นอีกครั้ง ↺" : "ด่านถัดไป →";
+    successModalEl.hidden = false;
+    modalNextBtn.focus();
+}
+
+function closeSuccessModal() {
+    successModalEl.hidden = true;
+}
+
+function hideDragGuide() {
+    if (dragGuideTimer) {
+        clearTimeout(dragGuideTimer);
+        dragGuideTimer = null;
+    }
+    if (dragGuideEl) {
+        dragGuideEl.remove();
+        dragGuideEl = null;
+    }
+}
+
+function showDragGuide() {
+    hideDragGuide();
+    requestAnimationFrame(() => {
+        if (currentSetIndex !== 0 || solved || dragState) return;
+        const firstTile = poolEl.querySelector("[data-tile-id]");
+        const firstSlot = slotsEl.querySelector('[data-slot-index="0"]');
+        if (!firstTile || !firstSlot) return;
+
+        const tileRect = firstTile.getBoundingClientRect();
+        const slotRect = firstSlot.getBoundingClientRect();
+        const startX = tileRect.left + tileRect.width * 0.5;
+        const startY = tileRect.top + tileRect.height * 0.5;
+        const endX = slotRect.left + slotRect.width * 0.5;
+        const endY = slotRect.top + slotRect.height * 0.5;
+
+        const guide = document.createElement("div");
+        guide.className = "drag-guide";
+        guide.setAttribute("aria-hidden", "true");
+        guide.style.left = `${startX}px`;
+        guide.style.top = `${startY}px`;
+        guide.style.setProperty("--guide-dx", `${endX - startX}px`);
+        guide.style.setProperty("--guide-dy", `${endY - startY}px`);
+        guide.style.setProperty("--guide-w", `${tileRect.width}px`);
+        guide.style.setProperty("--guide-h", `${tileRect.height}px`);
+        guide.innerHTML = `
+            <span class="drag-guide-box"></span>
+            <span class="drag-guide-ring"></span>
+            <svg class="drag-guide-hand" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 22V9.5C18 7.567 19.567 6 21.5 6C23.433 6 25 7.567 25 9.5V19M25 18.5C25 16.843 26.343 15.5 28 15.5C29.657 15.5 31 16.843 31 18.5V21M31 20C31 18.343 32.343 17 34 17C35.657 17 37 18.343 37 20V23M37 22.5C37 21.119 38.119 20 39.5 20C40.881 20 42 21.119 42 22.5V29C42 36.18 36.18 42 29 42H24.5C19.5 42 16 39 13.2 34.5L9.4 28.4C8.4 26.8 8.9 24.7 10.5 23.7C12.1 22.7 14.2 23.2 15.2 24.8L18 29V22Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        `;
+
+        document.body.appendChild(guide);
+        dragGuideEl = guide;
+        dragGuideTimer = window.setTimeout(hideDragGuide, 3000);
+    });
+}
+
 /* ---------- Setup ---------- */
 
 function initSet(index) {
     currentSetIndex = index;
     selectedTileId = null;
     solved = false;
+    closeSuccessModal();
+    hideDragGuide();
     cleanupDragState();
     checkResults = [];
 
-    const set = SETS[currentSetIndex];
+    const set = playOrder[currentSetIndex];
     const count = set.steps.length;
     slotItems = Array(count).fill(null);
 
@@ -107,9 +260,15 @@ function initSet(index) {
     slotsEl.style.setProperty("--rows", count);
     poolEl.style.setProperty("--rows", count);
     slotsBadgeEl.textContent = `1–${count}`;
+    setTitleEl.textContent = set.title;
     setFeedback(`ลากหรือแตะการ์ดไปวางในช่อง 1–${count}`);
 
     render();
+
+    if (currentSetIndex === 0 && !hasShownDragGuide) {
+        hasShownDragGuide = true;
+        showDragGuide();
+    }
 }
 
 /* ---------- Rendering ---------- */
@@ -120,11 +279,10 @@ function tileHtml(item, ariaLabel) {
     return `<button type="button" class="tile${isSelected ? " selected" : ""}" data-tile-id="${escapeHtml(item.id)}" aria-pressed="${isSelected}"${solved ? " aria-disabled=\"true\"" : ""}${labelAttr}>${escapeHtml(item.text)}</button>`;
 }
 
-function renderTabs() {
-    tabsEl.innerHTML = SETS.map((set, idx) => {
-        const isActive = idx === currentSetIndex;
-        return `<button type="button" class="${isActive ? "active" : ""}" data-index="${idx}" aria-pressed="${isActive}">${escapeHtml(set.title)}</button>`;
-    }).join("");
+function renderProgress() {
+    const current = currentSetIndex + 1;
+    progressEl.textContent = `${current}/${playOrder.length}`;
+    progressEl.setAttribute("aria-label", `ด่านที่ ${current} จาก ${playOrder.length}`);
 }
 
 function renderSlots() {
@@ -164,10 +322,8 @@ function renderPool() {
 function render() {
     appEl.classList.toggle("is-solved", solved);
     checkBtn.disabled = solved;
-    nextBtn.hidden = !solved;
-    nextBtn.textContent = isLastSet() ? "เล่นอีกครั้ง ↺" : "ชุดถัดไป →";
 
-    renderTabs();
+    renderProgress();
     renderSlots();
     renderPool();
 }
@@ -193,6 +349,11 @@ function afterMove() {
     selectedTileId = null;
     setFeedback("");
     render();
+
+    if (currentSetIndex === 0 && !hasShownDragGuide) {
+        hasShownDragGuide = true;
+        showDragGuide();
+    }
 }
 
 function placeTileInSlot(tileId, targetSlotIndex) {
@@ -348,6 +509,7 @@ function createGhost(sourceTile, rect) {
 }
 
 function onPointerDown(e) {
+    hideDragGuide();
     if (solved) return;
     if (e.button !== 0 && e.pointerType === "mouse") return;
     const tile = e.target.closest("[data-tile-id]");
@@ -428,6 +590,7 @@ function finishPointerDrag(e, cancelled) {
 /* ---------- Click & keyboard ---------- */
 
 function onZoneClick(e) {
+    hideDragGuide();
     if (performance.now() < suppressClickUntil) return;
 
     const tile = e.target.closest("[data-tile-id]");
@@ -476,14 +639,7 @@ window.addEventListener("pointermove", onPointerMove);
 window.addEventListener("pointerup", (e) => finishPointerDrag(e, false));
 window.addEventListener("pointercancel", (e) => finishPointerDrag(e, true));
 window.addEventListener("blur", cleanupDragState);
-
-tabsEl.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-index]");
-    if (!btn) return;
-    initSet(Number(btn.dataset.index));
-    const activeTab = tabsEl.querySelector(`button[data-index="${btn.dataset.index}"]`);
-    if (activeTab) activeTab.focus();
-});
+window.addEventListener("resize", hideDragGuide);
 
 /* ---------- Check / next / reset ---------- */
 
@@ -508,22 +664,31 @@ checkBtn.addEventListener("click", () => {
         solved = true;
         selectedTileId = null;
         setFeedback(isLastSet()
-            ? "เก่งมาก! เล่นครบทุกชุดแล้ว 🎉"
+            ? "เก่งมาก! เล่นครบทุกด่านแล้ว 🎉"
             : "เก่งมาก! เรียงขั้นตอนถูกทั้งหมด 🎉");
         render();
-        nextBtn.focus();
+        openSuccessModal();
     } else {
         setFeedback(`ถูก ${correctCount}/${total} ช่อง ลองอีกครั้งนะ!`);
         renderSlots();
     }
 });
 
-nextBtn.addEventListener("click", () => {
-    initSet((currentSetIndex + 1) % SETS.length);
+function startNewRun() {
+    playOrder = shuffle(SETS);
+    initSet(0);
+}
+
+modalNextBtn.addEventListener("click", () => {
+    if (isLastSet()) {
+        startNewRun();
+    } else {
+        initSet(currentSetIndex + 1);
+    }
 });
 
 resetBtn.addEventListener("click", () => {
     initSet(currentSetIndex);
 });
 
-initSet(0);
+startNewRun();

@@ -25,7 +25,7 @@ body {
 }
 
 body {
-    font-family: "Fredoka", "Nunito", "Noto Sans Thai", "Leelawadee UI", "Tahoma", system-ui, sans-serif;
+    font-family: "Prompt", "Noto Sans Thai", "Leelawadee UI", "Tahoma", system-ui, sans-serif;
     background-color: var(--bg);
     background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
     background-size: 20px 20px;
@@ -42,7 +42,8 @@ body {
     margin: 0 auto;
     padding: 14px 18px;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto;
+    align-content: start;
     gap: 12px;
 }
 
@@ -86,14 +87,20 @@ body {
     color: var(--muted);
 }
 
-.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.set-progress {
+    background: var(--sun);
+    color: #713f12;
+    border: 3px solid var(--sun-dark);
+    box-shadow: 0 3px 0 var(--sun-dark);
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
-.tabs button,
-.actions button {
+.actions button,
+.modal-actions button {
     border: 3px solid #cbd5e1;
     background: var(--surface);
     color: var(--ink);
@@ -107,16 +114,10 @@ body {
     transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.12s ease;
 }
 
-.tabs button:active,
-.actions button:active {
+.actions button:active,
+.modal-actions button:active {
     transform: translateY(2px);
     box-shadow: 0 1px 0 #cbd5e1;
-}
-
-.tabs button.active {
-    background: var(--sun);
-    border-color: var(--sun-dark);
-    box-shadow: 0 3px 0 var(--sun-dark);
 }
 
 .actions button[hidden] {
@@ -129,10 +130,43 @@ body {
     transform: none;
 }
 
+.topic-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
+    border: 3px solid var(--sun-dark);
+    border-radius: 20px;
+    padding: 10px 24px;
+    box-shadow: 0 5px 0 var(--sun-dark);
+    text-align: center;
+}
+
+.topic-banner::before,
+.topic-banner::after {
+    content: "★";
+    font-size: 1.3rem;
+    color: #ffffff;
+    text-shadow: 0 2px 0 #ca8a04;
+    flex-shrink: 0;
+}
+
+.topic-title {
+    margin: 0;
+    font-family: "Mali", "Prompt", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: #0c4a6e;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.75);
+}
+
 .playground {
     min-height: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    align-items: start;
     gap: 14px;
 }
 
@@ -169,16 +203,11 @@ body {
     border-radius: 999px;
 }
 
-.badge-pink {
-    background: #fce7f3;
-    color: #be185d;
-}
-
 /* Number of rows is set from game.js via --rows (= number of steps). */
 .card-list {
     min-height: 0;
     display: grid;
-    grid-template-rows: repeat(var(--rows, 4), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 4), clamp(54px, 9.5dvh, 76px));
     gap: 8px;
 }
 
@@ -310,8 +339,8 @@ body {
 .tile:focus-visible,
 .slot:focus-visible,
 .btn-back:focus-visible,
-.tabs button:focus-visible,
-.actions button:focus-visible {
+.actions button:focus-visible,
+.modal-actions button:focus-visible {
     outline: 3px solid var(--blue-dark);
     outline-offset: 2px;
 }
@@ -342,7 +371,7 @@ body {
     box-shadow: 0 3px 0 #16a34a;
 }
 
-.actions .btn-next {
+.btn-next {
     background: var(--sun);
     color: #713f12;
     border-color: var(--sun-dark);
@@ -367,6 +396,199 @@ body {
     text-align: center;
 }
 
+/* ---------- Success Modal ---------- */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.45);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    border: 3px solid var(--ok-border);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 6px 0 var(--ok-border);
+    animation: modal-pop 0.18s ease-out;
+}
+
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    color: #166534;
+}
+
+.modal-message {
+    margin: 0 0 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.modal-actions .btn-next {
+    padding: 10px 24px;
+    font-size: 1.05rem;
+    background: var(--sun);
+    color: #713f12;
+    border-color: var(--sun-dark);
+    box-shadow: 0 3px 0 var(--sun-dark);
+}
+
+/* ---------- First-stage Drag Guide ---------- */
+
+.drag-guide {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 900;
+    pointer-events: none;
+    animation: drag-guide-move 1.5s ease-in-out 2 forwards;
+    will-change: transform, opacity;
+}
+
+.drag-guide-box {
+    position: absolute;
+    left: calc(var(--guide-w, 220px) / -2);
+    top: calc(var(--guide-h, 64px) / -2);
+    width: var(--guide-w, 220px);
+    height: var(--guide-h, 64px);
+    border-radius: 14px;
+    background: rgba(224, 242, 254, 0.7);
+    border: 3px dashed var(--blue-dark);
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22);
+    animation: drag-guide-box 1.5s ease-in-out 2 forwards;
+}
+
+.drag-guide-ring {
+    position: absolute;
+    left: -18px;
+    top: -18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.35);
+    border: 3px solid var(--blue-dark);
+    animation: drag-guide-ring 1.5s ease-in-out 2 forwards;
+}
+
+.drag-guide-hand {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-left: -10px;
+    margin-top: -6px;
+    filter: drop-shadow(0 4px 4px rgba(15, 23, 42, 0.28));
+    animation: drag-guide-press 1.5s ease-in-out 2 forwards;
+    transform-origin: 12px 8px;
+}
+
+@keyframes drag-guide-move {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+    }
+    12% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    24% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    76% {
+        opacity: 1;
+        transform: translate3d(var(--guide-dx, -220px), var(--guide-dy, 0px), 0);
+    }
+    88% {
+        opacity: 1;
+        transform: translate3d(var(--guide-dx, -220px), var(--guide-dy, 0px), 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--guide-dx, -220px), var(--guide-dy, 0px), 0);
+    }
+}
+
+@keyframes drag-guide-press {
+    0%, 14% {
+        transform: scale(1.05);
+    }
+    24%, 76% {
+        transform: scale(0.88);
+    }
+    86%, 100% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes drag-guide-box {
+    0%, 16% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    24%, 76% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+    88%, 100% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+}
+
+@keyframes drag-guide-ring {
+    0%, 14% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    24% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+    76% {
+        opacity: 0.7;
+        transform: scale(0.95);
+    }
+    90%, 100% {
+        opacity: 0;
+        transform: scale(1.3);
+    }
+}
+
 @media (max-width: 760px) {
     body {
         overflow: auto;
@@ -375,7 +597,11 @@ body {
     .app {
         height: auto;
         min-height: 100dvh;
-        grid-template-rows: auto auto auto;
+        grid-template-rows: auto auto auto auto;
+    }
+
+    .topic-title {
+        font-size: 1.4rem;
     }
 
     .playground {

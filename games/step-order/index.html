@@ -5,6 +5,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>เรียงลำดับขั้นตอน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Prompt:wght@500;600;700&display=swap" />
     <link rel="stylesheet" href="./style.css" />
 </head>
 
@@ -16,8 +19,12 @@
                 <h1>เรียงลำดับขั้นตอน</h1>
                 <span class="subtitle">เรียงขั้นตอนให้ถูกต้องกันเถอะ!</span>
             </div>
-            <div id="set-tabs" class="tabs" role="group" aria-label="เลือกชุดโจทย์"></div>
+            <div id="set-progress" class="set-progress" aria-live="polite">1/10</div>
         </header>
+
+        <section class="topic-banner" aria-live="polite">
+            <h2 id="set-title" class="topic-title">การแปรงฟัน</h2>
+        </section>
 
         <section class="playground">
             <div class="board-col slots-col">
@@ -30,7 +37,6 @@
 
             <div class="board-col pool-col">
                 <div class="col-header">
-                    <span class="badge badge-pink">คละ</span>
                     <h2 id="pool-title">เลือกการ์ด</h2>
                 </div>
                 <div id="pool" class="card-list" aria-labelledby="pool-title"></div>
@@ -40,12 +46,22 @@
         <footer class="bottombar">
             <div class="actions">
                 <button id="check-btn" type="button" class="btn btn-check">ตรวจคำตอบ</button>
-                <button id="next-btn" type="button" class="btn btn-next" hidden>ชุดถัดไป →</button>
                 <button id="reset-btn" type="button" class="btn btn-reset">เริ่มใหม่</button>
             </div>
             <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
         </footer>
     </main>
+
+    <div id="success-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-card">
+            <div class="modal-icon" aria-hidden="true">🎉</div>
+            <h2 id="modal-title" class="modal-title">เก่งมาก!</h2>
+            <p id="modal-message" class="modal-message">เรียงขั้นตอนถูกทั้งหมด</p>
+            <div class="modal-actions">
+                <button id="modal-next-btn" type="button" class="btn btn-next">ด่านถัดไป →</button>
+            </div>
+        </div>
+    </div>
 
     <script src="./game.js"></script>
 </body>
