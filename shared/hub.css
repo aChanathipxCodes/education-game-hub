@@ -193,77 +193,139 @@ header {
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px 24px;
 }
 
-.card {
-    background: var(--card);
-    border: 3px solid var(--border);
-    border-radius: 24px;
-    padding: 22px;
+.app-tile {
+    width: 124px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 7px 0 var(--border);
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 11px 0 #7dd3fc;
-}
-
-.badge {
-    align-self: flex-start;
-    background: var(--mint);
-    color: var(--mint-text);
-    border: 2px solid #86efac;
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-}
-
-.card:nth-child(even) .badge {
-    background: var(--peach);
-    color: var(--peach-text);
-    border-color: #fdba74;
-}
-
-.card h2 {
-    margin: 0;
-    font-size: 1.35rem;
-}
-
-.meta {
-    color: var(--muted);
-    font-size: 0.98rem;
-    line-height: 1.4;
-}
-
-.btn {
-    margin-top: 8px;
-    display: block;
+    align-items: center;
     text-align: center;
     text-decoration: none;
-    background: var(--sky);
+    color: var(--text);
+    transition: transform 0.16s ease;
+}
+
+.app-tile:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+.app-tile:hover .app-icon {
+    box-shadow:
+        0 12px 24px rgba(15, 23, 42, 0.18),
+        0 3px 6px rgba(15, 23, 42, 0.08);
+}
+
+.app-tile:active {
+    transform: scale(0.95);
+}
+
+.app-tile:focus-visible {
+    outline: 3px solid var(--sky-dark);
+    outline-offset: 6px;
+    border-radius: 20px;
+}
+
+.app-icon {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    border-radius: 24px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    display: grid;
+    place-items: center;
+    padding: 14px;
+    box-shadow:
+        0 6px 16px rgba(15, 23, 42, 0.13),
+        0 2px 4px rgba(15, 23, 42, 0.06);
+    transition: box-shadow 0.18s ease;
+}
+
+.app-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.app-icon--image {
+    padding: 0;
+    background: transparent !important;
+}
+
+.app-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
+.app-icon-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.app-icon-fallback[hidden] {
+    display: none;
+}
+
+.app-icon--sky {
+    background: linear-gradient(155deg, #38bdf8 0%, #0284c7 100%);
+    --icon-shadow: #0369a1;
+}
+
+.app-icon--coral {
+    background: linear-gradient(155deg, #fb7185 0%, #e11d48 100%);
+    --icon-shadow: #be123c;
+}
+
+.app-icon--mint {
+    background: linear-gradient(155deg, #4ade80 0%, #16a34a 100%);
+    --icon-shadow: #15803d;
+}
+
+.app-icon--violet {
+    background: linear-gradient(155deg, #a78bfa 0%, #7c3aed 100%);
+    --icon-shadow: #6d28d9;
+}
+
+.app-icon--sun {
+    background: linear-gradient(155deg, #fde047 0%, #f59e0b 100%);
+    --icon-shadow: #d97706;
+}
+
+.app-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #f43f5e;
     color: #ffffff;
-    border: 3px solid var(--sky-dark);
-    box-shadow: 0 5px 0 var(--sky-dark);
-    padding: 12px 16px;
-    border-radius: 18px;
-    font-size: 1.05rem;
+    border: 2.5px solid #ffffff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 0.72rem;
     font-weight: 700;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    line-height: 1.25;
+    box-shadow: 0 3px 6px rgba(190, 18, 60, 0.28);
 }
 
-.btn:hover {
-    filter: brightness(1.04);
+.app-name {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
 }
 
-.btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 1px 0 var(--sky-dark);
+.hub-error {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    font-weight: 600;
 }

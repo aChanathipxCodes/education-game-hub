@@ -1,19 +1,77 @@
+const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" };
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
+}
+
+const ICONS = {
+    steps: `
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="10" y="10" width="44" height="12" rx="6" fill="#FFFFFF" />
+        <circle cx="17" cy="16" r="3.5" fill="#0284C7" />
+        <rect x="24" y="14" width="23" height="4" rx="2" fill="#7DD3FC" />
+
+        <rect x="10" y="26" width="44" height="12" rx="6" fill="#FEF9C3" />
+        <circle cx="17" cy="32" r="3.5" fill="#EAB308" />
+        <rect x="24" y="30" width="20" height="4" rx="2" fill="#FACC15" />
+
+        <rect x="10" y="42" width="44" height="12" rx="6" fill="#DCFCE7" />
+        <circle cx="17" cy="48" r="3.5" fill="#16A34A" />
+        <rect x="24" y="46" width="24" height="4" rx="2" fill="#4ADE80" />
+      </svg>`,
+    default: `
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="14" y="18" width="36" height="28" rx="10" fill="#FFFFFF" />
+        <circle cx="25" cy="32" r="4" fill="#0284C7" />
+        <circle cx="39" cy="29" r="3" fill="#F97316" />
+        <circle cx="43" cy="35" r="3" fill="#22C55E" />
+      </svg>`
+};
+
+const PALETTES = ["sky", "coral", "mint", "violet", "sun"];
+
 async function loadHub() {
     const container = document.getElementById("game-list");
     try {
-        const res = await fetch("./data/games.json");
+        const res = await fetch("./data/games.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const games = await res.json();
 
-        container.innerHTML = games.map((g) => `
-      <article class="card">
-        <span class="badge">${g.tag || "Game"}</span>
-        <h2>${g.title}</h2>
-        <div class="meta">${[g.level, g.subtitle].filter(Boolean).join(" • ")}</div>
-        <a class="btn" href="${g.path}">Play</a>
-      </article>
-    `).join("");
+        container.innerHTML = games.map((g, idx) => {
+            const color = g.color || PALETTES[idx % PALETTES.length];
+            const isImagePath = typeof g.icon === "string" && (g.icon.includes("/") || g.icon.includes("."));
+            const fallbackSvg = ICONS[g.slug === "step-order" ? "steps" : g.icon] || ICONS.default;
+            const iconInner = isImagePath
+                ? `<img class="app-icon-img" src="${escapeHtml(g.icon)}" alt="" /><span class="app-icon-fallback" hidden>${fallbackSvg}</span>`
+                : fallbackSvg;
+            const iconClass = `app-icon app-icon--${escapeHtml(color)}${isImagePath ? " app-icon--image" : ""}`;
+            const badge = g.tag
+                ? `<span class="app-badge">${escapeHtml(g.tag)}</span>`
+                : "";
+
+            return `
+      <a class="app-tile" href="${escapeHtml(g.path)}" title="${escapeHtml(g.subtitle || g.title)}">
+        <span class="${iconClass}">
+          ${iconInner}
+          ${badge}
+        </span>
+        <span class="app-name">${escapeHtml(g.title)}</span>
+      </a>`;
+        }).join("");
+
+        // If an icon image file hasn't been placed yet, fall back to the built-in SVG.
+        container.querySelectorAll(".app-icon-img").forEach((img) => {
+            img.addEventListener("error", () => {
+                const iconBox = img.closest(".app-icon");
+                const fallback = iconBox?.querySelector(".app-icon-fallback");
+                img.remove();
+                if (iconBox) iconBox.classList.remove("app-icon--image");
+                if (fallback) fallback.hidden = false;
+            });
+        });
     } catch (err) {
-        container.innerHTML = "<p>Failed to load games. Serve over HTTP.</p>";
+        container.innerHTML = "<p class=\"hub-error\">โหลดรายชื่อเกมไม่สำเร็จ กรุณาเปิดผ่าน HTTP server</p>";
     }
 }
+
 loadHub();

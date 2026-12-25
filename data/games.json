@@ -1,10 +1,12 @@
 [
     {
         "slug": "step-order",
-        "title": "Step Order",
-        "subtitle": "Everyday routines & more",
-        "level": "Starter",
-        "tag": "New",
+        "title": "เกมเรียงลำดับ",
+        "subtitle": "กิจวัตรประจำวัน 10 ด่าน",
+        "level": "เริ่มต้น",
+        "tag": "ใหม่",
+        "icon": "./assets/icons/step_order.png",
+        "color": "sky",
         "path": "./games/step-order/index.html"
     }
 ]
