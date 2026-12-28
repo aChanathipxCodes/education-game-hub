@@ -103,7 +103,7 @@ const SETS = [
 
 /* ---------- State ---------- */
 
-const MAX_MISTAKES = 3;
+const MAX_MISTAKES = 5;
 
 let playOrder = [];
 let currentSetIndex = 0;
@@ -139,6 +139,7 @@ const modalCardEl = document.getElementById("modal-card");
 const modalIconEl = document.getElementById("modal-icon");
 const modalTitleEl = document.getElementById("modal-title");
 const modalMessageEl = document.getElementById("modal-message");
+const modalHomeBtn = document.getElementById("modal-home-btn");
 const modalNextBtn = document.getElementById("modal-next-btn");
 
 /* ---------- Helpers ---------- */
@@ -177,23 +178,37 @@ function focusTile(tileId) {
 }
 
 function openSuccessModal() {
+    const finishedAll = isLastSet();
     modalCardEl.classList.remove("is-fail");
-    modalIconEl.textContent = "🎉";
-    modalTitleEl.textContent = "เก่งมาก!";
-    modalMessageEl.textContent = isLastSet()
-        ? "เล่นครบทุกด่านแล้ว"
-        : "เรียงขั้นตอนถูกทั้งหมด";
-    modalNextBtn.textContent = isLastSet() ? "เล่นอีกครั้ง ↺" : "ด่านถัดไป →";
-    modalAction = isLastSet() ? "restart" : "next";
+    modalCardEl.classList.toggle("is-complete", finishedAll);
+
+    if (finishedAll) {
+        modalIconEl.textContent = "🏆";
+        modalTitleEl.textContent = "ยินดีด้วย!";
+        modalMessageEl.textContent = `เก่งมาก! เล่นครบทั้ง ${playOrder.length} ด่านแล้ว`;
+        modalHomeBtn.hidden = false;
+        modalNextBtn.textContent = "เริ่มเล่นใหม่ ↺";
+        modalAction = "restart";
+    } else {
+        modalIconEl.textContent = "🎉";
+        modalTitleEl.textContent = "เก่งมาก!";
+        modalMessageEl.textContent = "เรียงขั้นตอนถูกทั้งหมด";
+        modalHomeBtn.hidden = true;
+        modalNextBtn.textContent = "ด่านถัดไป →";
+        modalAction = "next";
+    }
+
     successModalEl.hidden = false;
     modalNextBtn.focus();
 }
 
 function openFailModal() {
+    modalCardEl.classList.remove("is-complete");
     modalCardEl.classList.add("is-fail");
     modalIconEl.textContent = "⚠️";
     modalTitleEl.textContent = `ผิดครบ ${MAX_MISTAKES} ครั้งแล้ว!`;
     modalMessageEl.textContent = "ลองกลับไปเริ่มใหม่ตั้งแต่ด่านแรกกันนะ";
+    modalHomeBtn.hidden = true;
     modalNextBtn.textContent = "เริ่มใหม่ตั้งแต่ด่านแรก ↺";
     modalAction = "restart";
     successModalEl.hidden = false;

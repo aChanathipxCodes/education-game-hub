@@ -63,13 +63,27 @@ body {
 }
 
 .btn-back {
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
-    color: var(--blue-dark);
-    background: #e0f2fe;
-    padding: 6px 12px;
-    border-radius: 12px;
+    background: var(--blue);
+    color: #ffffff;
+    border: 3px solid var(--blue-dark);
+    box-shadow: 0 3px 0 var(--blue-dark);
+    padding: 6px 14px;
+    border-radius: 14px;
     font-weight: 700;
     font-size: 0.95rem;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+
+.btn-back:hover {
+    filter: brightness(1.05);
+}
+
+.btn-back:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--blue-dark);
 }
 
 .title-group {
@@ -103,7 +117,8 @@ body {
 }
 
 .actions button,
-.modal-actions button {
+.modal-actions button,
+.modal-actions .btn {
     border: 3px solid #cbd5e1;
     background: var(--surface);
     color: var(--ink);
@@ -118,7 +133,8 @@ body {
 }
 
 .actions button:active,
-.modal-actions button:active {
+.modal-actions button:active,
+.modal-actions .btn:active {
     transform: translateY(2px);
     box-shadow: 0 1px 0 #cbd5e1;
 }
@@ -343,7 +359,8 @@ body {
 .slot:focus-visible,
 .btn-back:focus-visible,
 .actions button:focus-visible,
-.modal-actions button:focus-visible {
+.modal-actions button:focus-visible,
+.modal-actions .btn:focus-visible {
     outline: 3px solid var(--blue-dark);
     outline-offset: 2px;
 }
@@ -460,15 +477,46 @@ body {
 .modal-actions {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-actions [hidden] {
+    display: none !important;
+}
+
+.modal-actions .btn-next,
+.modal-actions .btn-home {
+    padding: 10px 20px;
+    font-size: 1rem;
 }
 
 .modal-actions .btn-next {
-    padding: 10px 24px;
-    font-size: 1.05rem;
     background: var(--sun);
     color: #713f12;
     border-color: var(--sun-dark);
     box-shadow: 0 3px 0 var(--sun-dark);
+}
+
+.modal-actions .btn-home {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f2fe;
+    color: var(--blue-dark);
+    border-color: #7dd3fc;
+    box-shadow: 0 3px 0 #7dd3fc;
+}
+
+.modal-card.is-complete {
+    max-width: 400px;
+    border-color: var(--sun-dark);
+    box-shadow: 0 6px 0 var(--sun-dark);
+}
+
+.modal-card.is-complete .modal-title {
+    color: #b45309;
 }
 
 .modal-card.is-fail {

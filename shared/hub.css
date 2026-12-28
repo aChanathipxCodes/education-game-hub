@@ -333,3 +333,15 @@ header {
     color: var(--muted);
     font-weight: 600;
 }
+
+.app-version {
+    position: fixed;
+    left: 14px;
+    bottom: 10px;
+    z-index: 500;
+    pointer-events: none;
+    user-select: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(30, 41, 59, 0.55);
+}

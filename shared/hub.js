@@ -74,4 +74,23 @@ async function loadHub() {
     }
 }
 
+async function loadVersion() {
+    const el = document.getElementById("app-version");
+    if (!el || el.textContent.trim()) return;
+    for (const url of ["/__app_info.json", "./package.json"]) {
+        try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (data && data.version) {
+                el.textContent = `Version ${data.version}`;
+                return;
+            }
+        } catch (err) {
+            /* try next source */
+        }
+    }
+}
+
 loadHub();
+loadVersion();

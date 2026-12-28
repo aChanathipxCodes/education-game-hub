@@ -30,6 +30,14 @@ function startStaticServer() {
     return new Promise((resolve, reject) => {
         const server = http.createServer((req, res) => {
             const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+            if (urlPath === "/__app_info.json") {
+                res.writeHead(200, {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                });
+                res.end(JSON.stringify({ version: app.getVersion() }));
+                return;
+            }
             const relativePath = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
             let filePath = path.resolve(APP_ROOT, relativePath);
 
@@ -119,6 +127,34 @@ function createAppWindows(startUrl) {
     });
 
     mainWin.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+
+    // Show "Version X.Y.Z" at the bottom-left corner on every page (Hub & all games).
+    mainWin.webContents.on("did-finish-load", () => {
+        const versionText = `Version ${app.getVersion()}`;
+        mainWin.webContents.executeJavaScript(`
+            (() => {
+                let el = document.getElementById("app-version");
+                if (!el) {
+                    el = document.createElement("div");
+                    el.id = "app-version";
+                    Object.assign(el.style, {
+                        position: "fixed",
+                        left: "14px",
+                        bottom: "10px",
+                        zIndex: "500",
+                        pointerEvents: "none",
+                        userSelect: "none",
+                        fontFamily: '"Noto Sans Thai Looped", "Segoe UI", system-ui, sans-serif',
+                        fontSize: "0.8rem",
+                        fontWeight: "600",
+                        color: "rgba(30, 41, 59, 0.55)"
+                    });
+                    document.body.appendChild(el);
+                }
+                el.textContent = ${JSON.stringify(versionText)};
+            })();
+        `).catch(() => {});
+    });
 
     let revealed = false;
     function revealMainWindow() {
