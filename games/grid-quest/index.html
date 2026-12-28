@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>เกมเดินตามคำสั่ง</title>
+    <link rel="stylesheet" href="../../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body class="theme-scp-846">
+    <div id="scene-fx" class="scene-fx" aria-hidden="true"></div>
+
+    <main class="app">
+        <header class="topbar">
+            <a class="btn-back" href="../../index.html">← หน้าหลัก</a>
+            <div class="title-group">
+                <h1>เกมเดินตามคำสั่ง</h1>
+                <span id="theme-subtitle" class="subtitle">เมืองโลหะที่ล่มสลาย</span>
+            </div>
+
+            <button id="char-picker-btn" type="button" class="char-pill" aria-haspopup="dialog">
+                <span id="char-pill-avatar" class="char-pill-avatar" aria-hidden="true"></span>
+                <span class="char-pill-info">
+                    <span id="char-pill-name" class="char-pill-name">SCP-846</span>
+                    <span id="char-pill-stars" class="char-pill-stars">★★</span>
+                </span>
+                <span class="char-pill-change">เปลี่ยนตัวละคร</span>
+            </button>
+
+            <div id="level-progress" class="level-progress" aria-live="polite">Level 1/5</div>
+        </header>
+
+        <section class="playground">
+            <!-- Main Illustrated Scenic Map Stage -->
+            <div class="stage-panel">
+                <div id="stage-backdrop" class="stage-backdrop" aria-hidden="true"></div>
+                <div class="stage-header">
+                    <h2 id="level-title" class="stage-title">Level 1/5</h2>
+                </div>
+                <div class="grid-stage">
+                    <div id="grid" class="grid-board" role="grid" aria-label="ตารางเดินของตัวละคร"></div>
+                </div>
+            </div>
+
+            <!-- Compact Narrow Arrow Block Dock -->
+            <aside class="dock-panel" aria-label="คลังบล็อกลูกศร">
+                <div class="dock-title">บล็อก</div>
+                <div id="inventory" class="dock-blocks">
+                    <div class="dock-slot">
+                        <button type="button" class="arrow-block" data-dir="up" aria-label="เดินขึ้น"></button>
+                        <span class="block-qty" data-count="up">0</span>
+                    </div>
+                    <div class="dock-slot">
+                        <button type="button" class="arrow-block" data-dir="down" aria-label="เดินลง"></button>
+                        <span class="block-qty" data-count="down">0</span>
+                    </div>
+                    <div class="dock-slot">
+                        <button type="button" class="arrow-block" data-dir="left" aria-label="เดินซ้าย"></button>
+                        <span class="block-qty" data-count="left">0</span>
+                    </div>
+                    <div class="dock-slot">
+                        <button type="button" class="arrow-block" data-dir="right" aria-label="เดินขวา"></button>
+                        <span class="block-qty" data-count="right">0</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <footer class="bottombar">
+            <div class="actions">
+                <button id="run-btn" type="button" class="btn btn-run">▶ เริ่มเดิน</button>
+                <button id="clear-btn" type="button" class="btn btn-clear">ล้างบล็อก</button>
+            </div>
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        </footer>
+    </main>
+
+    <!-- Character Selection Modal -->
+    <div id="char-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="char-modal-title"
+        hidden>
+        <div class="modal-card char-modal-card">
+            <div class="char-modal-head">
+                <div>
+                    <h2 id="char-modal-title" class="modal-title">เลือกตัวละครและธีมแผนที่</h2>
+                    <p class="char-modal-sub">ระดับดาว 2★–5★ ยิ่งดาวสูง ตัวละครและฉากแผนที่ยิ่งอลังการ!</p>
+                </div>
+                <button id="char-modal-close" type="button" class="btn btn-close-sm" aria-label="ปิด">✕</button>
+            </div>
+            <div id="char-grid" class="char-grid"></div>
+        </div>
+    </div>
+
+    <!-- Stage Clear / Game Complete Modal -->
+    <div id="result-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+        <div id="result-card" class="modal-card">
+            <div id="result-icon" class="modal-icon" aria-hidden="true">🎉</div>
+            <h2 id="result-title" class="modal-title">เก่งมาก!</h2>
+            <p id="result-message" class="modal-message">เดินถึงเส้นชัยสำเร็จแล้ว!</p>
+            <div class="modal-actions">
+                <a id="result-home-btn" class="btn btn-home" href="../../index.html" hidden>← กลับหน้าหลัก</a>
+                <button id="result-next-btn" type="button" class="btn btn-next">ด่านถัดไป →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./characters.js"></script>
+    <script src="./game.js"></script>
+</body>
+
+</html>

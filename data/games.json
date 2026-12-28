@@ -7,5 +7,14 @@
         "icon": "./assets/icons/step_order.png",
         "color": "sky",
         "path": "./games/step-order/index.html"
+    },
+    {
+        "slug": "grid-quest",
+        "title": "เกมเดินตามคำสั่ง",
+        "subtitle": "วางบล็อกเดินตามช่อง 6 ตัวละคร 6 ธีม",
+        "level": "เริ่มต้น",
+        "icon": "grid",
+        "color": "mint",
+        "path": "./games/grid-quest/index.html"
     }
 ]

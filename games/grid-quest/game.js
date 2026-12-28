@@ -1,0 +1,684 @@
+/* ---------- 5 Starter Levels (4×4 → 5×5 → 6×6) ---------- */
+
+const LEVELS = [
+    {
+        title: "ด่านที่ 1: ก้าวแรกสู่เส้นชัย",
+        rows: 4,
+        cols: 4,
+        start: [0, 0],
+        goal: [3, 0],
+        obstacles: [],
+        inventory: { up: 3, down: 3, left: 3, right: 3 }
+    },
+    {
+        title: "ด่านที่ 2: อ้อมสิ่งกีดขวาง",
+        rows: 4,
+        cols: 4,
+        start: [0, 0],
+        goal: [3, 3],
+        obstacles: [[1, 0], [1, 1]],
+        inventory: { up: 2, down: 4, left: 2, right: 4 }
+    },
+    {
+        title: "ด่านที่ 3: เส้นทางซิกแซก",
+        rows: 5,
+        cols: 5,
+        start: [0, 0],
+        goal: [4, 4],
+        obstacles: [[0, 2], [1, 2], [3, 1], [3, 2]],
+        inventory: { up: 2, down: 4, left: 2, right: 4 }
+    },
+    {
+        title: "ด่านที่ 4: ย้อนกลับหาทางออก",
+        rows: 5,
+        cols: 5,
+        start: [4, 0],
+        goal: [0, 4],
+        obstacles: [[3, 0], [3, 1], [3, 2], [1, 2], [1, 3], [1, 4]],
+        inventory: { up: 4, down: 2, left: 2, right: 6 }
+    },
+    {
+        title: "ด่านที่ 5: เขาวงกตพิชิตเป้าหมาย",
+        rows: 6,
+        cols: 6,
+        start: [0, 0],
+        goal: [5, 5],
+        obstacles: [[0, 3], [1, 1], [1, 3], [2, 1], [2, 4], [3, 1], [3, 2], [4, 4], [5, 2]],
+        inventory: { up: 2, down: 5, left: 2, right: 5 }
+    }
+];
+
+const DIR_DELTA = {
+    up: [-1, 0],
+    down: [1, 0],
+    left: [0, -1],
+    right: [0, 1]
+};
+
+/* ---------- State ---------- */
+
+let currentCharIndex = 0;
+let currentLevelIndex = 0;
+// Map<"r,c", "up"|"down"|"left"|"right">
+let placedArrows = new Map();
+let selectedDir = null;
+let dragState = null;
+let isRunning = false;
+let playerPos = [0, 0];
+let playerFacing = "right";
+let playerState = "idle";
+let visitedKeys = new Set();
+let runToken = 0;
+
+/* ---------- Elements ---------- */
+
+const sceneFxEl = document.getElementById("scene-fx");
+const stageBackdropEl = document.getElementById("stage-backdrop");
+const themeSubtitleEl = document.getElementById("theme-subtitle");
+const charPickerBtn = document.getElementById("char-picker-btn");
+const charPillAvatarEl = document.getElementById("char-pill-avatar");
+const charPillNameEl = document.getElementById("char-pill-name");
+const charPillStarsEl = document.getElementById("char-pill-stars");
+const levelProgressEl = document.getElementById("level-progress");
+const levelTitleEl = document.getElementById("level-title");
+const gridEl = document.getElementById("grid");
+const inventoryEl = document.getElementById("inventory");
+const runBtn = document.getElementById("run-btn");
+const clearBtn = document.getElementById("clear-btn");
+const feedbackEl = document.getElementById("feedback");
+
+const charModalEl = document.getElementById("char-modal");
+const charModalCloseBtn = document.getElementById("char-modal-close");
+const charGridEl = document.getElementById("char-grid");
+
+const resultModalEl = document.getElementById("result-modal");
+const resultCardEl = document.getElementById("result-card");
+const resultIconEl = document.getElementById("result-icon");
+const resultTitleEl = document.getElementById("result-title");
+const resultMessageEl = document.getElementById("result-message");
+const resultHomeBtn = document.getElementById("result-home-btn");
+const resultNextBtn = document.getElementById("result-next-btn");
+
+/* ---------- Helpers ---------- */
+
+function getChar() {
+    return CHARACTERS[currentCharIndex];
+}
+
+function getLevel() {
+    return LEVELS[currentLevelIndex];
+}
+
+function starsText(n) {
+    return "★".repeat(n);
+}
+
+function keyOf(r, c) {
+    return `${r},${c}`;
+}
+
+function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function setFeedback(msg) {
+    feedbackEl.textContent = msg;
+}
+
+function getObstacleSet() {
+    return new Set(getLevel().obstacles.map(([r, c]) => keyOf(r, c)));
+}
+
+function getWaitingPos(level) {
+    return [level.start[0], level.start[1] - 1];
+}
+
+function isCellPlaceable(r, c) {
+    const level = getLevel();
+    if (r === level.goal[0] && c === level.goal[1]) return false;
+    if (getObstacleSet().has(keyOf(r, c))) return false;
+    return true;
+}
+
+function getRemainingInventory() {
+    const rem = { ...getLevel().inventory };
+    for (const dir of placedArrows.values()) {
+        rem[dir] = Math.max(0, (rem[dir] || 0) - 1);
+    }
+    return rem;
+}
+
+/* ---------- Theme & Ambient Scene FX ---------- */
+
+function renderSceneFx(char) {
+    if (char.id === "ninja") {
+        let html = "";
+        for (let i = 0; i < 10; i += 1) {
+            const left = 6 + ((i * 11) % 88);
+            const top = 12 + ((i * 19) % 74);
+            const delay = (i * 0.6).toFixed(1);
+            html += `<span class="fx-firefly" style="left:${left}%;top:${top}%;animation-delay:${delay}s"></span>`;
+        }
+        sceneFxEl.innerHTML = html;
+        return;
+    }
+
+    if (char.id === "dragon-warrior") {
+        let html = "";
+        for (let i = 0; i < 12; i += 1) {
+            const left = (i * 9) % 96;
+            const dur = (7 + (i % 5) * 1.4).toFixed(1);
+            const delay = (i * 0.7).toFixed(1);
+            html += `<span class="fx-petal" style="left:${left}%;animation-duration:${dur}s;animation-delay:-${delay}s"></span>`;
+        }
+        sceneFxEl.innerHTML = html;
+        return;
+    }
+
+    if (char.id === "captain-jack") {
+        let html = "";
+        for (let i = 0; i < 14; i += 1) {
+            const left = 4 + ((i * 7.5) % 92);
+            const size = 10 + (i % 4) * 5;
+            const dur = (6 + (i % 5) * 1.6).toFixed(1);
+            const delay = (i * 0.8).toFixed(1);
+            html += `<span class="fx-bubble" style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:-${delay}s"></span>`;
+        }
+        const fishes = [
+            { top: "14%", dur: "16s", delay: "-2s", color: "#fb923c", stripe: "#fef3c7", rev: false },
+            { top: "36%", dur: "21s", delay: "-9s", color: "#facc15", stripe: "#0284c7", rev: true },
+            { top: "68%", dur: "18s", delay: "-5s", color: "#f472b6", stripe: "#fdf2f8", rev: false },
+            { top: "84%", dur: "24s", delay: "-13s", color: "#34d399", stripe: "#ecfdf5", rev: true }
+        ];
+        fishes.forEach((f) => {
+            html += `
+            <svg class="fx-fish${f.rev ? " reverse" : ""}" style="top:${f.top};animation-duration:${f.dur};animation-delay:${f.delay}" viewBox="0 0 60 32" fill="none">
+                <path d="M12 16L2 6V26L12 16Z" fill="${f.color}"/>
+                <ellipse cx="34" cy="16" rx="22" ry="11" fill="${f.color}"/>
+                <path d="M26 6C29 12 29 20 26 26M36 6C39 12 39 20 36 26" stroke="${f.stripe}" stroke-width="3.5"/>
+                <circle cx="46" cy="13" r="2.6" fill="#0f172a"/>
+                <circle cx="47" cy="12" r="0.9" fill="#ffffff"/>
+            </svg>`;
+        });
+        sceneFxEl.innerHTML = html;
+        return;
+    }
+
+    sceneFxEl.innerHTML = "";
+}
+
+function applyCharacterTheme() {
+    const char = getChar();
+    CHARACTERS.forEach((c) => document.body.classList.remove(c.themeClass));
+    document.body.classList.add(char.themeClass);
+
+    themeSubtitleEl.textContent = char.themeName;
+    charPillAvatarEl.innerHTML = char.renderAvatar("idle");
+    charPillNameEl.textContent = char.name;
+    charPillStarsEl.textContent = starsText(char.stars);
+
+    stageBackdropEl.innerHTML = renderStageBackdrop(char.id);
+    renderSceneFx(char);
+    renderBoard();
+}
+
+/* ---------- Rendering ---------- */
+
+function initDockIcons() {
+    Object.keys(DIR_DELTA).forEach((dir) => {
+        const btn = inventoryEl.querySelector(`.arrow-block[data-dir="${dir}"]`);
+        if (btn) btn.innerHTML = renderArrowTileSvg(dir);
+    });
+}
+
+function renderBoard() {
+    const level = getLevel();
+    const char = getChar();
+    const obstacleMap = new Map();
+    level.obstacles.forEach(([r, c], i) => obstacleMap.set(keyOf(r, c), i));
+
+    gridEl.style.setProperty("--rows", level.rows);
+    gridEl.style.setProperty("--cols", level.cols);
+
+    let cellsHtml = "";
+    for (let r = 0; r < level.rows; r += 1) {
+        for (let c = 0; c < level.cols; c += 1) {
+            const key = keyOf(r, c);
+            const isAlt = (r + c) % 2 === 1;
+            const isStart = r === level.start[0] && c === level.start[1];
+            const isGoal = r === level.goal[0] && c === level.goal[1];
+            const isObs = obstacleMap.has(key);
+            const arrowDir = placedArrows.get(key);
+            const isVisited = visitedKeys.has(key);
+
+            const classes = [
+                "cell",
+                isAlt ? "alt" : "",
+                isStart ? "is-start" : "",
+                isGoal ? "is-goal" : "",
+                isObs ? "is-obstacle" : "",
+                !isGoal && !isObs ? "walkable" : "",
+                arrowDir ? "has-arrow" : "",
+                isVisited ? "is-visited" : ""
+            ].filter(Boolean).join(" ");
+
+            let inner = "";
+            if (isGoal) {
+                inner = char.renderGoal();
+            } else if (isObs) {
+                inner = char.renderObstacle(obstacleMap.get(key));
+            } else if (arrowDir) {
+                inner = `<span class="cell-arrow">${renderArrowTileSvg(arrowDir)}</span>`;
+            }
+
+            cellsHtml += `<div class="${classes}" data-r="${r}" data-c="${c}">${inner}</div>`;
+        }
+    }
+
+    cellsHtml += `
+        <div id="player-actor" class="player-actor state-${playerState}${playerFacing === "left" ? " facing-left" : ""}">
+            <div class="player-inner">${char.renderAvatar(playerState)}</div>
+        </div>`;
+
+    gridEl.innerHTML = cellsHtml;
+    updatePlayerTransform(false);
+}
+
+function updatePlayerTransform(animate = true) {
+    const actor = document.getElementById("player-actor");
+    if (!actor) return;
+
+    const [r, c] = playerPos;
+    const extraX = c < 0 ? " - 14px" : "";
+    if (!animate) {
+        actor.style.transition = "none";
+    }
+    actor.style.transform = `translate3d(calc(${c} * (100% + 5px)${extraX}), calc(${r} * (100% + 5px)), 0)`;
+    if (!animate) {
+        void actor.offsetWidth;
+        actor.style.transition = "";
+    }
+}
+
+function setPlayerVisualState(state, facing = playerFacing) {
+    playerState = state;
+    playerFacing = facing;
+    const actor = document.getElementById("player-actor");
+    if (!actor) return;
+
+    actor.className = `player-actor state-${state}${facing === "left" ? " facing-left" : ""}`;
+    const inner = actor.querySelector(".player-inner");
+    if (inner) {
+        inner.innerHTML = getChar().renderAvatar(state);
+    }
+}
+
+function renderDock() {
+    const rem = getRemainingInventory();
+    if (selectedDir && rem[selectedDir] <= 0) {
+        selectedDir = null;
+    }
+    Object.keys(DIR_DELTA).forEach((dir) => {
+        const btn = inventoryEl.querySelector(`.arrow-block[data-dir="${dir}"]`);
+        const countEl = inventoryEl.querySelector(`[data-count="${dir}"]`);
+        if (countEl) countEl.textContent = `×${rem[dir]}`;
+        if (btn) {
+            btn.disabled = isRunning || rem[dir] <= 0;
+            btn.classList.toggle("is-selected", selectedDir === dir);
+        }
+    });
+}
+
+function renderAll() {
+    const levelLabel = `Level ${currentLevelIndex + 1}/${LEVELS.length}`;
+    levelProgressEl.textContent = levelLabel;
+    levelTitleEl.textContent = levelLabel;
+    runBtn.disabled = isRunning || placedArrows.size === 0;
+    clearBtn.disabled = isRunning || placedArrows.size === 0;
+    charPickerBtn.disabled = isRunning;
+
+    renderBoard();
+    renderDock();
+}
+
+/* ---------- Grid Arrow Placement ---------- */
+
+function placeArrowAt(r, c, dir) {
+    if (isRunning || !isCellPlaceable(r, c)) return false;
+    const key = keyOf(r, c);
+    const existing = placedArrows.get(key);
+    if (existing === dir) return true;
+
+    const rem = getRemainingInventory();
+    if (rem[dir] <= 0) return false;
+
+    placedArrows.set(key, dir);
+    renderAll();
+    return true;
+}
+
+function removeArrowAt(r, c) {
+    if (isRunning) return;
+    const key = keyOf(r, c);
+    if (!placedArrows.has(key)) return;
+    placedArrows.delete(key);
+    renderAll();
+}
+
+/* ---------- Pointer Drag from Dock to Grid ---------- */
+
+function clearDragOver() {
+    gridEl.querySelectorAll(".cell.drag-over").forEach((el) => el.classList.remove("drag-over"));
+}
+
+function cleanupDrag() {
+    clearDragOver();
+    if (dragState && dragState.ghost) dragState.ghost.remove();
+    dragState = null;
+}
+
+function getWalkableCellAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    const cell = el ? el.closest(".cell.walkable") : null;
+    return cell;
+}
+
+inventoryEl.addEventListener("pointerdown", (e) => {
+    if (isRunning) return;
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const btn = e.target.closest(".arrow-block[data-dir]");
+    if (!btn || btn.disabled) return;
+
+    e.preventDefault();
+    cleanupDrag();
+
+    const dir = btn.dataset.dir;
+    dragState = {
+        dir,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        moved: false,
+        ghost: null
+    };
+});
+
+window.addEventListener("pointermove", (e) => {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+    if (!dragState.moved && Math.hypot(dx, dy) < 6) return;
+
+    if (!dragState.moved) {
+        dragState.moved = true;
+        const ghost = document.createElement("div");
+        ghost.className = "drag-ghost";
+        ghost.innerHTML = renderArrowTileSvg(dragState.dir);
+        document.body.appendChild(ghost);
+        dragState.ghost = ghost;
+    }
+
+    dragState.ghost.style.transform = `translate3d(${e.clientX - 34}px, ${e.clientY - 34}px, 0)`;
+
+    clearDragOver();
+    const cell = getWalkableCellAt(e.clientX, e.clientY);
+    if (cell) cell.classList.add("drag-over");
+});
+
+function finishDrag(e, cancelled) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    const state = dragState;
+    cleanupDrag();
+
+    if (!state.moved) {
+        if (!cancelled) {
+            selectedDir = selectedDir === state.dir ? null : state.dir;
+            renderDock();
+        }
+        return;
+    }
+
+    if (cancelled) return;
+    const cell = getWalkableCellAt(e.clientX, e.clientY);
+    if (cell) {
+        selectedDir = null;
+        placeArrowAt(Number(cell.dataset.r), Number(cell.dataset.c), state.dir);
+    }
+}
+
+window.addEventListener("pointerup", (e) => finishDrag(e, false));
+window.addEventListener("pointercancel", (e) => finishDrag(e, true));
+window.addEventListener("blur", cleanupDrag);
+
+gridEl.addEventListener("click", (e) => {
+    if (isRunning) return;
+    const cell = e.target.closest(".cell.walkable");
+    if (!cell) return;
+    const r = Number(cell.dataset.r);
+    const c = Number(cell.dataset.c);
+    const key = keyOf(r, c);
+
+    if (selectedDir) {
+        if (placedArrows.get(key) === selectedDir) {
+            removeArrowAt(r, c);
+        } else {
+            placeArrowAt(r, c, selectedDir);
+        }
+    } else if (placedArrows.has(key)) {
+        removeArrowAt(r, c);
+    }
+});
+
+/* ---------- Level Setup ---------- */
+
+function initLevel(index) {
+    runToken += 1;
+    isRunning = false;
+    cleanupDrag();
+    selectedDir = null;
+    currentLevelIndex = index;
+    const level = getLevel();
+    placedArrows = new Map();
+    playerPos = getWaitingPos(level);
+    playerFacing = "right";
+    playerState = "idle";
+    visitedKeys = new Set();
+    resultModalEl.hidden = true;
+
+    setFeedback(`ลากบล็อกลูกศรไปวางบนช่องตาราง เพื่อให้ ${getChar().name} เดินถึง${getChar().goalLabel}`);
+    renderAll();
+}
+
+/* ---------- Run Simulation (Follow Arrows on Grid) ---------- */
+
+async function runSimulation() {
+    if (isRunning || placedArrows.size === 0) return;
+
+    const myToken = ++runToken;
+    const level = getLevel();
+    const obstacleSet = getObstacleSet();
+
+    isRunning = true;
+    selectedDir = null;
+    playerPos = getWaitingPos(level);
+    playerFacing = "right";
+    visitedKeys = new Set();
+    renderAll();
+    setFeedback(`${getChar().name} กำลังออกเดิน...`);
+
+    await sleep(160);
+    if (myToken !== runToken) return;
+
+    // Step from outside the left edge into the starting cell first.
+    setPlayerVisualState("walk", "right");
+    playerPos = [...level.start];
+    updatePlayerTransform(true);
+    await sleep(340);
+
+    const stepPath = new Set();
+    const maxSteps = level.rows * level.cols + 2;
+
+    for (let step = 0; step < maxSteps; step += 1) {
+        if (myToken !== runToken) return;
+
+        const [r, c] = playerPos;
+        const curKey = keyOf(r, c);
+
+        if (r === level.goal[0] && c === level.goal[1]) {
+            setPlayerVisualState("win", playerFacing);
+            setFeedback(`เย้! ${getChar().name} ไปถึง${getChar().goalLabel}แล้ว 🎉`);
+            await sleep(650);
+            if (myToken !== runToken) return;
+            isRunning = false;
+            openResultModal();
+            return;
+        }
+
+        const dir = placedArrows.get(curKey);
+        if (!dir) {
+            setPlayerVisualState("surprised", playerFacing);
+            setFeedback("เอ๊ะ! ไม่มีลูกศรบอกทางต่อ ลองวางบล็อกลูกศรให้ครบเส้นทางดูนะ");
+            await sleep(950);
+            if (myToken !== runToken) return;
+            resetCharacterToStart();
+            return;
+        }
+
+        if (stepPath.has(curKey)) {
+            setPlayerVisualState("surprised", playerFacing);
+            setFeedback("เอ๊ะ! เดินวนเป็นวงกลมแล้ว ลองเปลี่ยนทิศลูกศรดูนะ");
+            await sleep(950);
+            if (myToken !== runToken) return;
+            resetCharacterToStart();
+            return;
+        }
+        stepPath.add(curKey);
+
+        gridEl.querySelectorAll(".cell.is-step-active").forEach((el) => el.classList.remove("is-step-active"));
+        const curCell = gridEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
+        if (curCell) curCell.classList.add("is-step-active");
+
+        const [dr, dc] = DIR_DELTA[dir];
+        const nextFacing = dir === "left" ? "left" : dir === "right" ? "right" : playerFacing;
+        const nr = r + dr;
+        const nc = c + dc;
+
+        const outOfBounds = nr < 0 || nr >= level.rows || nc < 0 || nc >= level.cols;
+        const hitObstacle = obstacleSet.has(keyOf(nr, nc));
+
+        if (outOfBounds || hitObstacle) {
+            setPlayerVisualState("crash", nextFacing);
+            setFeedback(outOfBounds
+                ? "โอ๊ะ! เดินชนขอบตาราง ลองปรับลูกศรดูนะ"
+                : "โอ๊ะ! เดินชนสิ่งกีดขวาง ลองเปลี่ยนเส้นทางดูนะ");
+            await sleep(950);
+            if (myToken !== runToken) return;
+            resetCharacterToStart();
+            return;
+        }
+
+        setPlayerVisualState("walk", nextFacing);
+        playerPos = [nr, nc];
+        visitedKeys.add(curKey);
+        updatePlayerTransform(true);
+
+        if (curCell) curCell.classList.add("is-visited");
+        await sleep(340);
+    }
+
+    if (myToken !== runToken) return;
+    resetCharacterToStart();
+}
+
+function resetCharacterToStart() {
+    isRunning = false;
+    const level = getLevel();
+    playerPos = getWaitingPos(level);
+    playerFacing = "right";
+    playerState = "idle";
+    visitedKeys = new Set();
+    renderAll();
+}
+
+/* ---------- Modals ---------- */
+
+function openResultModal() {
+    const isLast = currentLevelIndex === LEVELS.length - 1;
+    resultCardEl.classList.toggle("is-complete", isLast);
+
+    if (isLast) {
+        resultIconEl.textContent = "🏆";
+        resultTitleEl.textContent = "ยินดีด้วย!";
+        resultMessageEl.textContent = `เก่งมาก! ผ่านครบทั้ง ${LEVELS.length} ด่านแล้ว`;
+        resultHomeBtn.hidden = false;
+        resultNextBtn.textContent = "เริ่มเล่นใหม่ ↺";
+    } else {
+        resultIconEl.textContent = "🎉";
+        resultTitleEl.textContent = "ผ่านด่านแล้ว!";
+        resultMessageEl.textContent = `${getChar().name} เดินถึง${getChar().goalLabel}เรียบร้อย`;
+        resultHomeBtn.hidden = true;
+        resultNextBtn.textContent = "ด่านถัดไป →";
+    }
+
+    resultModalEl.hidden = false;
+    resultNextBtn.focus();
+}
+
+function renderCharModal() {
+    charGridEl.innerHTML = CHARACTERS.map((char, idx) => {
+        const selected = idx === currentCharIndex ? " is-selected" : "";
+        return `
+            <button type="button" class="char-card rarity-${char.stars}${selected}" data-char-index="${idx}">
+                <span class="char-card-avatar">${char.renderAvatar("idle")}</span>
+                <span class="char-card-stars">${starsText(char.stars)}</span>
+                <span class="char-card-name">${char.name}</span>
+                <span class="char-card-theme">${char.themeName}</span>
+            </button>`;
+    }).join("");
+}
+
+/* ---------- Controls ---------- */
+
+runBtn.addEventListener("click", runSimulation);
+
+clearBtn.addEventListener("click", () => {
+    if (isRunning) return;
+    placedArrows = new Map();
+    selectedDir = null;
+    setFeedback("ล้างบล็อกบนตารางแล้ว ลากวางใหม่ได้เลย");
+    resetCharacterToStart();
+});
+
+resultNextBtn.addEventListener("click", () => {
+    const isLast = currentLevelIndex === LEVELS.length - 1;
+    initLevel(isLast ? 0 : currentLevelIndex + 1);
+});
+
+charPickerBtn.addEventListener("click", () => {
+    if (isRunning) return;
+    renderCharModal();
+    charModalEl.hidden = false;
+});
+
+charModalCloseBtn.addEventListener("click", () => {
+    charModalEl.hidden = true;
+});
+
+charModalEl.addEventListener("click", (e) => {
+    if (e.target === charModalEl) {
+        charModalEl.hidden = true;
+        return;
+    }
+    const card = e.target.closest("[data-char-index]");
+    if (!card) return;
+    currentCharIndex = Number(card.dataset.charIndex);
+    applyCharacterTheme();
+    setFeedback(`เปลี่ยนเป็น ${getChar().name} (${starsText(getChar().stars)}) — ${getChar().themeName}`);
+    charModalEl.hidden = true;
+});
+
+/* ---------- Boot ---------- */
+
+initDockIcons();
+applyCharacterTheme();
+initLevel(0);

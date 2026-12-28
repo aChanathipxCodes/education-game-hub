@@ -19,6 +19,16 @@ const ICONS = {
         <circle cx="17" cy="48" r="3.5" fill="#16A34A" />
         <rect x="24" y="46" width="24" height="4" rx="2" fill="#4ADE80" />
       </svg>`,
+    grid: `
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="9" y="9" width="20" height="20" rx="5" fill="#FFFFFF" />
+        <rect x="35" y="9" width="20" height="20" rx="5" fill="#DCFCE7" />
+        <rect x="9" y="35" width="20" height="20" rx="5" fill="#FEF9C3" />
+        <rect x="35" y="35" width="20" height="20" rx="5" fill="#FFFFFF" />
+        <path d="M19 14V24M19 24L15 20M19 24L23 20" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 45H24M24 45L20 41M24 45L20 49" stroke="#CA8A04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M45 40L47 44L51 44.5L48 47.5L48.8 51.5L45 49.5L41.2 51.5L42 47.5L39 44.5L43 44Z" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      </svg>`,
     default: `
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="14" y="18" width="36" height="28" rx="10" fill="#FFFFFF" />
