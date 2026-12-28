@@ -4,6 +4,7 @@ const path = require("path");
 const { app, BrowserWindow, Menu } = require("electron");
 
 const APP_ROOT = path.resolve(__dirname, "..");
+const SPLASH_MIN_MS = 2000;
 
 const MIME_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -66,38 +67,91 @@ function startStaticServer() {
     });
 }
 
-function createWindow(startUrl) {
-    Menu.setApplicationMenu(null);
-
-    const win = new BrowserWindow({
-        width: 1200,
-        height: 820,
-        minWidth: 820,
-        minHeight: 600,
-        title: "ศูนย์เกมการเรียนรู้",
-        backgroundColor: "#fff9ec",
-        icon: path.join(APP_ROOT, "assets", "icons", "step_order.png"),
-        autoHideMenuBar: true,
+function createSplashWindow(startUrl) {
+    const splash = new BrowserWindow({
+        width: 560,
+        height: 340,
+        frame: false,
+        transparent: true,
+        resizable: false,
+        movable: false,
+        minimizable: false,
+        maximizable: false,
+        focusable: false,
+        alwaysOnTop: true,
+        skipTaskbar: true,
+        center: true,
+        show: false,
         webPreferences: {
             contextIsolation: true,
             nodeIntegration: false
         }
     });
 
-    win.loadURL(startUrl);
+    splash.once("ready-to-show", () => {
+        splash.show();
+    });
 
-    // Block opening external websites inside the app window.
-    win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+    splash.loadURL(`${startUrl}electron/splash.html`);
+    return splash;
+}
+
+function createAppWindows(startUrl) {
+    Menu.setApplicationMenu(null);
+
+    const splashWin = createSplashWindow(startUrl);
+    const splashShownAt = Date.now();
+
+    const mainWin = new BrowserWindow({
+        width: 1200,
+        height: 820,
+        minWidth: 820,
+        minHeight: 600,
+        title: "ศูนย์เกมการเรียนรู้",
+        backgroundColor: "#fff9ec",
+        icon: path.join(APP_ROOT, "assets", "icons", "app-icon.png"),
+        autoHideMenuBar: true,
+        show: false,
+        webPreferences: {
+            contextIsolation: true,
+            nodeIntegration: false
+        }
+    });
+
+    mainWin.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+
+    let revealed = false;
+    function revealMainWindow() {
+        if (revealed || mainWin.isDestroyed()) return;
+        revealed = true;
+        mainWin.maximize();
+        mainWin.show();
+        mainWin.focus();
+        if (splashWin && !splashWin.isDestroyed()) {
+            splashWin.close();
+        }
+    }
+
+    mainWin.once("ready-to-show", () => {
+        const elapsed = Date.now() - splashShownAt;
+        const remaining = Math.max(0, SPLASH_MIN_MS - elapsed);
+        setTimeout(revealMainWindow, remaining);
+    });
+
+    // Safety fallback in case ready-to-show is delayed.
+    setTimeout(revealMainWindow, SPLASH_MIN_MS + 3000);
+
+    mainWin.loadURL(startUrl);
 }
 
 app.whenReady().then(async () => {
     const started = await startStaticServer();
     staticServer = started.server;
-    createWindow(started.url);
+    createAppWindows(started.url);
 
     app.on("activate", () => {
         if (BrowserWindow.getAllWindows().length === 0) {
-            createWindow(started.url);
+            createAppWindows(started.url);
         }
     });
 });

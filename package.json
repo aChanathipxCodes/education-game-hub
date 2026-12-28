@@ -5,7 +5,8 @@
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "build:portable": "electron-builder --win portable"
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -28,12 +29,31 @@
     ],
     "win": {
       "target": [
-        "portable"
+        "portable",
+        "nsis"
       ],
-      "icon": "assets/icons/step_order.png"
+      "icon": "assets/icons/app-icon.png"
     },
     "portable": {
-      "artifactName": "LearningGameHub-Portable.exe"
+      "artifactName": "ศูนย์เกมการเรียนรู้.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "runAfterFinish": true,
+      "shortcutName": "ศูนย์เกมการเรียนรู้",
+      "language": "1033",
+      "installerLanguages": [
+        "en_US"
+      ],
+      "installerHeader": "build/installer-header.bmp",
+      "installerSidebar": "build/installer-sidebar.bmp",
+      "uninstallerSidebar": "build/installer-sidebar.bmp",
+      "include": "electron/installer.nsh",
+      "artifactName": "ศูนย์เกมการเรียนรู้_Installer.exe"
     }
   }
 }
