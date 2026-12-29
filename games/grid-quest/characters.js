@@ -255,36 +255,73 @@ const CHARACTERS = [
         accent: "#d97706",
         renderAvatar(state = "idle") {
             const eyes = faceEyes(state, { y: 29, lx: 26, rx: 38, color: "#451a03" });
-            const mouth = faceMouth(state, { y: 35, color: "#78350f" });
+            const mouth = faceMouth(state, { y: 34.5, color: "#78350f" });
             return `
             <svg class="char-svg char-rare-4" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle class="char-aura" cx="32" cy="34" r="27" fill="url(#dragonAura)" opacity="0.45"/>
                 <defs>
                     <radialGradient id="dragonAura">
-                        <stop offset="0%" stop-color="#fde047"/>
-                        <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="60%" stop-color="#f97316" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
                     </radialGradient>
+                    <linearGradient id="dgGold" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="55%" stop-color="#facc15"/>
+                        <stop offset="100%" stop-color="#b45309"/>
+                    </linearGradient>
+                    <linearGradient id="dgRed" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ef4444"/>
+                        <stop offset="60%" stop-color="#b91c1c"/>
+                        <stop offset="100%" stop-color="#7f1d1d"/>
+                    </linearGradient>
+                    <linearGradient id="dgBlade" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="50%" stop-color="#cbd5e1"/>
+                        <stop offset="100%" stop-color="#64748b"/>
+                    </linearGradient>
                 </defs>
+                <circle class="char-aura" cx="32" cy="34" r="29" fill="url(#dragonAura)" opacity="0.6"/>
                 ${stateFx(state)}
                 <g class="char-body">
-                    <path class="char-bob-part" d="M14 42L9 56L22 52Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
-                    <path class="char-bob-part" d="M50 42L55 56L42 52Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
-                    <!-- Dragon helmet horns -->
-                    <path d="M19 19L12 7L24 14Z" fill="#facc15" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M45 19L52 7L40 14Z" fill="#facc15" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M32 6L36 14H28Z" fill="#ef4444" stroke="#92400e" stroke-width="1.8"/>
-                    <!-- Helmet & face -->
-                    <path d="M17 24C17 15 23 11 32 11C41 11 47 15 47 24V31H17V24Z" fill="#b91c1c" stroke="#78350f" stroke-width="2.5"/>
-                    <path d="M19 22H45" stroke="#facc15" stroke-width="3"/>
-                    <rect x="20" y="23" width="24" height="15" rx="6" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+                    <!-- Flowing crimson battle cape -->
+                    <path class="char-bob-part" d="M17 38C10 42 7 50 9 57L22 53L19 42Z" fill="url(#dgRed)" stroke="#7f1d1d" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path class="char-bob-part" d="M47 38C54 42 57 50 55 57L42 53L45 42Z" fill="url(#dgRed)" stroke="#7f1d1d" stroke-width="1.8" stroke-linejoin="round"/>
+
+                    <!-- Golden Dragon Guandao (Halberd) on right -->
+                    <line x1="54" y1="16" x2="51" y2="59" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M54 6C60 10 61 18 55 24L52 21C55 16 55 12 52 8Z" fill="url(#dgBlade)" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M53 22C50 24 49 27 51 29" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+
+                    <!-- Sweeping twin pheasant plumes -->
+                    <path class="char-bob-part" d="M27 11C21 4 12 4 7 9C13 8 20 9 25 14Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+                    <path class="char-bob-part" d="M37 11C43 4 52 4 57 9C51 8 44 9 39 14Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+
+                    <!-- Swept-back golden dragon horns -->
+                    <path d="M19 20C14 14 13 8 16 4C18 10 21 13 25 15Z" fill="url(#dgGold)" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M45 20C50 14 51 8 48 4C46 10 43 13 39 15Z" fill="url(#dgGold)" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/>
+
+                    <!-- Imperial Dragon Helmet -->
+                    <path d="M16 25C16 14 23 10 32 10C41 10 48 14 48 25V31H16V25Z" fill="url(#dgRed)" stroke="#78350f" stroke-width="2.2"/>
+                    <path d="M16 23L24 19L32 22L40 19L48 23V26H16V23Z" fill="url(#dgGold)" stroke="#92400e" stroke-width="1.6" stroke-linejoin="round"/>
+                    <polygon points="32,12 36,17 32,22 28,17" fill="#34d399" stroke="#065f46" stroke-width="1.6"/>
+                    <circle cx="31" cy="16" r="1.2" fill="#d1fae5"/>
+
+                    <!-- Heroic face & sharp brows -->
+                    <rect x="20" y="24" width="24" height="14" rx="6" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>
+                    <path d="M22.5 25.5L29 27M41.5 25.5L35 27" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
                     ${eyes}
                     ${mouth}
-                    <!-- Gold-red dragon armor -->
-                    <path d="M17 39L32 37L47 39L49 54H15L17 39Z" fill="#991b1b" stroke="#78350f" stroke-width="2.5"/>
-                    <path d="M22 41H42L39 51H25L22 41Z" fill="#facc15" stroke="#92400e" stroke-width="2"/>
-                    <circle cx="32" cy="46" r="3" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
-                    <rect class="char-leg-l" x="21" y="54" width="8" height="6" rx="2" fill="#78350f"/>
-                    <rect class="char-leg-r" x="35" y="54" width="8" height="6" rx="2" fill="#78350f"/>
+
+                    <!-- Layered Dragon Scale Armor & Spiked Pauldrons -->
+                    <path d="M17 39L32 37L47 39L49 55H15L17 39Z" fill="url(#dgRed)" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M12 41C12 37 16 35 21 37L20 44L13 44Z" fill="url(#dgGold)" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M52 41C52 37 48 35 43 37L44 44L51 44Z" fill="url(#dgGold)" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M22 40H42L39 51H25L22 40Z" fill="url(#dgGold)" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M25 45H39" stroke="#b45309" stroke-width="1.4"/>
+                    <circle cx="32" cy="45.5" r="3.4" fill="#10b981" stroke="#064e3b" stroke-width="1.6"/>
+                    <circle cx="31" cy="44.5" r="1.1" fill="#a7f3d0"/>
+                    <rect class="char-leg-l" x="20" y="54" width="9" height="7" rx="2.5" fill="url(#dgGold)" stroke="#78350f" stroke-width="1.8"/>
+                    <rect class="char-leg-r" x="35" y="54" width="9" height="7" rx="2.5" fill="url(#dgGold)" stroke="#78350f" stroke-width="1.8"/>
                 </g>
             </svg>`;
         },
@@ -337,42 +374,92 @@ const CHARACTERS = [
         goalLabel: "หีบสมบัติทองคำ",
         accent: "#0284c7",
         renderAvatar(state = "idle") {
-            const eyes = faceEyes(state, { y: 31, lx: 26, rx: 38, color: "#1c1917" });
-            const mouth = faceMouth(state, { y: 37.5, color: "#451a03" });
+            const eyes = faceEyes(state, { y: 30.5, lx: 26, rx: 38, color: "#1c1917" });
+            const mouth = faceMouth(state, { y: 36.5, color: "#451a03" });
             return `
             <svg class="char-svg char-rare-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle class="char-aura" cx="32" cy="34" r="29" fill="url(#pirateAura)" opacity="0.55"/>
                 <defs>
                     <radialGradient id="pirateAura">
-                        <stop offset="0%" stop-color="#fde047"/>
-                        <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="52%" stop-color="#38bdf8" stop-opacity="0.4"/>
                         <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
                     </radialGradient>
+                    <linearGradient id="cjHat" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#78350f"/>
+                        <stop offset="55%" stop-color="#451a03"/>
+                        <stop offset="100%" stop-color="#1c1917"/>
+                    </linearGradient>
+                    <linearGradient id="cjCoat" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1d4ed8"/>
+                        <stop offset="60%" stop-color="#1e3a8a"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                    <linearGradient id="cjGold" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fef08a"/>
+                        <stop offset="100%" stop-color="#ca8a04"/>
+                    </linearGradient>
                 </defs>
+                <!-- 5★ Legendary Golden-Ocean Aura & Sparkles -->
+                <circle class="char-aura" cx="32" cy="34" r="30" fill="url(#pirateAura)" opacity="0.68"/>
+                <text x="6" y="16" font-size="9" fill="#fde047" opacity="0.9">✦</text>
+                <text x="53" y="18" font-size="8" fill="#38bdf8" opacity="0.9">★</text>
                 ${stateFx(state)}
                 <g class="char-body">
-                    <!-- Dreadlocks & beaded braids -->
-                    <path class="char-bob-part" d="M17 28L13 44M21 30L17 46M47 28L51 44M43 30L47 46" stroke="#292524" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="15" cy="39" r="2" fill="#facc15"/><circle cx="49" cy="39" r="2" fill="#ef4444"/>
-                    <!-- Tricorne pirate hat -->
-                    <path d="M8 21C16 12 24 8 32 9C40 8 48 12 56 21C48 25 16 25 8 21Z" fill="#451a03" stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round"/>
-                    <path d="M14 20C22 17 42 17 50 20" stroke="#facc15" stroke-width="2.5"/>
-                    <circle cx="32" cy="14" r="2.8" fill="#fde047"/>
-                    <!-- Red bandana -->
-                    <rect x="19" y="21" width="26" height="5" rx="2" fill="#dc2626"/>
-                    <!-- Face & goatee -->
-                    <rect x="20" y="25" width="24" height="16" rx="7" fill="#fed7aa" stroke="#7c2d12" stroke-width="2"/>
+                    <!-- Flowing pirate plume feather behind hat -->
+                    <path class="char-bob-part" d="M44 12C50 4 59 5 61 12C55 12 50 14 46 17Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path class="char-bob-part" d="M47 13C52 9 57 9 59 12" stroke="#fde047" stroke-width="1.3" stroke-linecap="round"/>
+
+                    <!-- Iconic dreadlocks with colorful pirate beads -->
+                    <path class="char-bob-part" d="M18 26C14 33 13 40 12 46M21 28C18 35 17 42 16 47M46 26C50 33 51 40 52 46M43 28C46 35 47 42 48 47" stroke="#292524" stroke-width="3.8" stroke-linecap="round"/>
+                    <circle cx="14" cy="38" r="2" fill="#facc15"/><circle cx="13" cy="43" r="1.8" fill="#38bdf8"/>
+                    <circle cx="50" cy="38" r="2" fill="#ef4444"/><circle cx="51" cy="43" r="1.8" fill="#facc15"/>
+
+                    <!-- Iconic Tricorne Pirate Hat with gold trim & emblem -->
+                    <path d="M7 20C15 10 23 6 32 8C41 6 49 10 57 20C49 25 15 25 7 20Z" fill="url(#cjHat)" stroke="#1c1917" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M12 19C21 15 43 15 52 19" stroke="url(#cjGold)" stroke-width="2.6" stroke-linecap="round"/>
+                    <!-- Mini gold skull-coin crest on hat -->
+                    <circle cx="32" cy="13.5" r="3.4" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.4"/>
+                    <circle cx="31" cy="13" r="0.8" fill="#451a03"/><circle cx="33" cy="13" r="0.8" fill="#451a03"/>
+
+                    <!-- Crimson bandana + dangling coin charm -->
+                    <path d="M18 21H46V26C38 24.5 26 24.5 18 26V21Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+                    <circle cx="22" cy="25.5" r="2.2" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+
+                    <!-- Charismatic face + dark kohl eyeliner + mustache & twin-braided goatee -->
+                    <rect x="20" y="25" width="24" height="15.5" rx="7" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.8"/>
+                    <ellipse cx="26" cy="30.5" rx="4" ry="2.8" fill="#451a03" opacity="0.16"/>
+                    <ellipse cx="38" cy="30.5" rx="4" ry="2.8" fill="#451a03" opacity="0.16"/>
                     ${eyes}
+                    <path d="M26 35.5C29 34 35 34 38 35.5" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/>
                     ${mouth}
-                    <path d="M29 40L32 45L35 40" stroke="#292524" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Captain coat & gold sash -->
-                    <path d="M17 41L32 40L47 41L50 56H14L17 41Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5"/>
-                    <path d="M28 41H36V56H28Z" fill="#fef3c7"/>
-                    <path d="M17 48H47" stroke="#dc2626" stroke-width="3.5"/>
-                    <rect x="29" y="46.5" width="6" height="5" rx="1" fill="#facc15" stroke="#92400e" stroke-width="1.5"/>
-                    <!-- Cutlass sword hilt -->
-                    <path d="M51 44L58 34" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="51" cy="44" r="2.5" fill="#facc15"/>
+                    <!-- Twin-braided Jack Sparrow goatee with gold tips -->
+                    <path d="M29.5 39.5L28 45M34.5 39.5L36 45" stroke="#292524" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="28" cy="45.2" r="1.4" fill="#facc15"/><circle cx="36" cy="45.2" r="1.4" fill="#facc15"/>
+
+                    <!-- Tailored Captain's Coat with gold lapels & ruffled shirt -->
+                    <path d="M16 41L32 39.5L48 41L51 57H13L16 41Z" fill="url(#cjCoat)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- White pirate shirt V-neck -->
+                    <path d="M27 40.5H37L35 56H29L27 40.5Z" fill="#fef3c7"/>
+                    <!-- Gold coat lapels -->
+                    <path d="M23 41L28 41L27 52L22 50Z" fill="url(#cjGold)" stroke="#92400e" stroke-width="1.2"/>
+                    <path d="M41 41L36 41L37 52L42 50Z" fill="url(#cjGold)" stroke="#92400e" stroke-width="1.2"/>
+                    <!-- Cross-body leather baldric & crimson sash + gold buckle -->
+                    <line x1="20" y1="41" x2="42" y2="54" stroke="#78350f" stroke-width="3"/>
+                    <rect x="16" y="48" width="32" height="4.5" rx="1.5" fill="#dc2626"/>
+                    <rect x="28.5" y="47" width="7" height="6.2" rx="1.5" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.5"/>
+                    <!-- Golden compass hanging on left hip -->
+                    <circle cx="20" cy="53" r="3.4" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.4"/>
+                    <circle cx="20" cy="53" r="1.8" fill="#e0f2fe"/>
+                    <path d="M20 51.5L21 54L19 53.5Z" fill="#ef4444"/>
+
+                    <!-- Curved Pirate Cutlass Sword with golden guard -->
+                    <path d="M51 44C55 39 59 33 60 27C56 31 53 36 49 42Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M47 41C50 41 53 43 52 46" stroke="url(#cjGold)" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="49" cy="45" r="2.2" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.2"/>
+
+                    <!-- Pirate boots -->
+                    <rect class="char-leg-l" x="20" y="55" width="9" height="6.5" rx="2.5" fill="#451a03" stroke="#1c1917" stroke-width="1.8"/>
+                    <rect class="char-leg-r" x="35" y="55" width="9" height="6.5" rx="2.5" fill="#451a03" stroke="#1c1917" stroke-width="1.8"/>
                 </g>
             </svg>`;
         },
@@ -505,22 +592,102 @@ function stateFx(state) {
 }
 
 /**
- * Crisp 3D directional arrow SVG used both on the compact dock and inside grid cells.
+ * Themed directional arrow blocks (2★ → 5★) designed for high contrast against each theme's grid.
  */
-function renderArrowTileSvg(dir) {
+function renderArrowTileSvg(dir, charId = "scp-846") {
     const rot = { up: 0, right: 90, down: 180, left: 270 }[dir] || 0;
-    const colors = {
-        up: { bg: "#38bdf8", stroke: "#0369a1" },
-        down: { bg: "#fb923c", stroke: "#c2410c" },
-        left: { bg: "#a78bfa", stroke: "#6d28d9" },
-        right: { bg: "#4ade80", stroke: "#15803d" }
-    }[dir];
+    const arrowPath = `M32 14L49 33H39.5V50H24.5V33H15L32 14Z`;
+
+    if (charId === "scp-846") {
+        // 2★ Simple dark slate block + plain white arrow
+        return `
+        <svg class="arrow-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="52" height="52" rx="12" fill="#334155" stroke="#1e293b" stroke-width="3"/>
+            <g transform="rotate(${rot} 32 32)">
+                <path d="${arrowPath}" fill="#f8fafc"/>
+            </g>
+        </svg>`;
+    }
+
+    if (charId === "meow") {
+        // 2★ Simple warm coral block + plain white arrow
+        return `
+        <svg class="arrow-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="52" height="52" rx="12" fill="#f43f5e" stroke="#9f1239" stroke-width="3"/>
+            <g transform="rotate(${rot} 32 32)">
+                <path d="${arrowPath}" fill="#ffffff"/>
+            </g>
+        </svg>`;
+    }
+
+    if (charId === "penguin") {
+        // 2★ Simple deep blue block + plain white arrow
+        return `
+        <svg class="arrow-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="52" height="52" rx="12" fill="#0284c7" stroke="#0c4a6e" stroke-width="3"/>
+            <g transform="rotate(${rot} 32 32)">
+                <path d="${arrowPath}" fill="#ffffff"/>
+            </g>
+        </svg>`;
+    }
+
+    if (charId === "ninja") {
+        // 3★ Nighttime Japanese Ninja Village — Crimson-gold lacquered wood tablet with corner trim
+        return `
+        <svg class="arrow-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="11" fill="#b91c1c" stroke="#facc15" stroke-width="3.2"/>
+            <rect x="9" y="9" width="46" height="46" rx="7" fill="#991b1b" stroke="#fde047" stroke-width="1.5" opacity="0.9"/>
+            <!-- Corner gold studs -->
+            <rect x="10" y="10" width="6" height="6" rx="1" fill="#facc15"/>
+            <rect x="48" y="10" width="6" height="6" rx="1" fill="#facc15"/>
+            <rect x="10" y="48" width="6" height="6" rx="1" fill="#facc15"/>
+            <rect x="48" y="48" width="6" height="6" rx="1" fill="#facc15"/>
+            <g transform="rotate(${rot} 32 32)">
+                <path d="${arrowPath}" fill="#fef08a" stroke="#450a0a" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M32 19L42 30H36V45H28V30H22L32 19Z" fill="#ffffff" opacity="0.45"/>
+            </g>
+        </svg>`;
+    }
+
+    if (charId === "dragon-warrior") {
+        // 4★ Imperial Sunset China — Ornate Emerald Jade & Gold Dragon Seal Tile
+        return `
+        <svg class="arrow-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="12" fill="#065f46" stroke="#facc15" stroke-width="3.5"/>
+            <rect x="9" y="9" width="46" height="46" rx="8" fill="#047857" stroke="#fde047" stroke-width="1.6"/>
+            <!-- Ornate Chinese golden corner filigree -->
+            <path d="M11 19V11H19M45 11H53V19M11 45V53H19M45 53H53V45" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="13" r="1.8" fill="#fef08a"/><circle cx="51" cy="13" r="1.8" fill="#fef08a"/>
+            <circle cx="13" cy="51" r="1.8" fill="#fef08a"/><circle cx="51" cy="51" r="1.8" fill="#fef08a"/>
+            <g transform="rotate(${rot} 32 32)">
+                <path d="${arrowPath}" fill="#fde047" stroke="#064e3b" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M32 18L43 31H36.5V46H27.5V31H21L32 18Z" fill="#ffffff" opacity="0.48"/>
+            </g>
+        </svg>`;
+    }
+
+    // 5★ Captain Jack — Detailed Pirate Wooden Crate (ลายลังไม้โจรสลัด + ขอบเหล็กทอง + ลูกศรทองคำ)
     return `
     <svg class="arrow-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="6" y="6" width="52" height="52" rx="14" fill="${colors.bg}" stroke="${colors.stroke}" stroke-width="4"/>
-        <rect x="10" y="10" width="44" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+        <!-- Outer wooden crate frame -->
+        <rect x="4" y="4" width="56" height="56" rx="10" fill="#78350f" stroke="#451a03" stroke-width="3.2"/>
+        <!-- Inner wood planks -->
+        <rect x="10" y="10" width="44" height="44" rx="4" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+        <line x1="10" y1="21" x2="54" y2="21" stroke="#78350f" stroke-width="2"/>
+        <line x1="10" y1="32" x2="54" y2="32" stroke="#78350f" stroke-width="2"/>
+        <line x1="10" y1="43" x2="54" y2="43" stroke="#78350f" stroke-width="2"/>
+        <!-- Subtle wood grain streaks -->
+        <path d="M14 15H28M38 26H50M16 38H30M36 48H49" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+        <!-- Golden-brass corner brackets & nails -->
+        <path d="M6 16V8C6 6.9 6.9 6 8 6H16M48 6H56C57.1 6 58 6.9 58 8V16M6 48V56C6 57.1 6.9 58 8 58H16M48 58H56C57.1 58 58 57.1 58 56V48" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="2" fill="#fef08a" stroke="#78350f" stroke-width="1"/>
+        <circle cx="53" cy="11" r="2" fill="#fef08a" stroke="#78350f" stroke-width="1"/>
+        <circle cx="11" cy="53" r="2" fill="#fef08a" stroke="#78350f" stroke-width="1"/>
+        <circle cx="53" cy="53" r="2" fill="#fef08a" stroke="#78350f" stroke-width="1"/>
+        <!-- Gleaming treasure-gold directional arrow -->
         <g transform="rotate(${rot} 32 32)">
-            <path d="M32 15L48 33H39V49H25V33H16L32 15Z" fill="#ffffff" stroke="${colors.stroke}" stroke-width="3" stroke-linejoin="round"/>
+            <path d="${arrowPath}" fill="#fde047" stroke="#451a03" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M32 18L43 31H36.5V46H27.5V31H21L32 18Z" fill="#ffffff" opacity="0.48"/>
         </g>
     </svg>`;
 }

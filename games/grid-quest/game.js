@@ -219,15 +219,17 @@ function applyCharacterTheme() {
 
     stageBackdropEl.innerHTML = renderStageBackdrop(char.id);
     renderSceneFx(char);
+    initDockIcons();
     renderBoard();
 }
 
 /* ---------- Rendering ---------- */
 
 function initDockIcons() {
+    const charId = getChar().id;
     Object.keys(DIR_DELTA).forEach((dir) => {
         const btn = inventoryEl.querySelector(`.arrow-block[data-dir="${dir}"]`);
-        if (btn) btn.innerHTML = renderArrowTileSvg(dir);
+        if (btn) btn.innerHTML = renderArrowTileSvg(dir, charId);
     });
 }
 
@@ -268,7 +270,7 @@ function renderBoard() {
             } else if (isObs) {
                 inner = char.renderObstacle(obstacleMap.get(key));
             } else if (arrowDir) {
-                inner = `<span class="cell-arrow">${renderArrowTileSvg(arrowDir)}</span>`;
+                inner = `<span class="cell-arrow">${renderArrowTileSvg(arrowDir, char.id)}</span>`;
             }
 
             cellsHtml += `<div class="${classes}" data-r="${r}" data-c="${c}">${inner}</div>`;
@@ -413,7 +415,7 @@ window.addEventListener("pointermove", (e) => {
         dragState.moved = true;
         const ghost = document.createElement("div");
         ghost.className = "drag-ghost";
-        ghost.innerHTML = renderArrowTileSvg(dragState.dir);
+        ghost.innerHTML = renderArrowTileSvg(dragState.dir, getChar().id);
         document.body.appendChild(ghost);
         dragState.ghost = ghost;
     }
