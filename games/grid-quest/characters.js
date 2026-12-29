@@ -949,171 +949,275 @@ const CHARACTERS = [
         renderObstacle(variant = 0) {
             const v = variant % 5;
             if (v === 0) {
-                // Variant 0: Grand Sunken Pirate Galleon Wreck (billowing sail + glowing lantern + bubbles)
+                // 1. Fierce Dark-Green Demon Kraken (red blinking/glancing eyes + smashing ship every ~1.8s)
                 return `
-                <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
+                <svg class="tile-svg pk-obs-svg" viewBox="0 0 64 64" fill="none">
                     <defs>
-                        <linearGradient id="pkHull" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#92400e"/>
-                            <stop offset="60%" stop-color="#78350f"/>
-                            <stop offset="100%" stop-color="#451a03"/>
+                        <radialGradient id="pk1Head" cx="42%" cy="32%" r="65%">
+                            <stop offset="0%" stop-color="#15803d"/>
+                            <stop offset="55%" stop-color="#064e3b"/>
+                            <stop offset="100%" stop-color="#022c22"/>
+                        </radialGradient>
+                        <linearGradient id="pk1Tent" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#166534"/>
+                            <stop offset="100%" stop-color="#022c22"/>
                         </linearGradient>
                     </defs>
-                    <!-- Golden seabed sand mound -->
-                    <path d="M5 57Q18 50 32 52Q46 50 59 57Z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>
-                    <!-- Broken mast & billowing tattered pirate sail -->
-                    <line x1="27" y1="36" x2="21" y2="8" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/>
-                    <line x1="12" y1="15" x2="36" y2="11" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
-                    <g class="obs-sail-wave">
-                        <path d="M14 15L35 11C39 18 37 25 31 30L25 27L20 31C16 25 14 20 14 15Z" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
-                        <circle cx="25" cy="20" r="2.6" fill="#334155"/>
-                        <path d="M22 24L28 22M22 22L28 24" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- Dark stormy ocean waves -->
+                    <path d="M2 58Q16 50 32 54Q48 50 62 58V62H2Z" fill="#0c4a6e" opacity="0.9"/>
+                    <!-- Writhing background tentacles -->
+                    <path class="pk1-tent-bg" d="M12 54C5 44 6 30 14 23C10 29 12 39 18 45" stroke="#064e3b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                    <path class="pk1-tent-bg" d="M52 54C59 44 58 30 50 23C54 29 52 39 46 45" stroke="#064e3b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                    <!-- Massive menacing dark-green Kraken head -->
+                    <g class="pk1-head">
+                        <path d="M16 36C13 21 20 8 32 8C44 8 51 21 48 36C45 43 39 45 32 45C25 45 19 43 16 36Z" fill="url(#pk1Head)" stroke="#022c22" stroke-width="2.2"/>
+                        <!-- Crown ridges & scars -->
+                        <path d="M23 13Q32 18 41 13M20 20Q32 23 44 20" stroke="#047857" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+                        <!-- Fierce furrowed angry brow -->
+                        <path d="M18 24L29 29M46 24L35 29" stroke="#022c22" stroke-width="3.2" stroke-linecap="round"/>
+                        <!-- Glowing red eyes (blink + glance left-right) -->
+                        <g class="pk1-eye-blink">
+                            <ellipse cx="24.5" cy="30.5" rx="4.2" ry="3.2" fill="#450a0a" stroke="#022c22" stroke-width="1.3"/>
+                            <ellipse cx="39.5" cy="30.5" rx="4.2" ry="3.2" fill="#450a0a" stroke="#022c22" stroke-width="1.3"/>
+                            <g class="pk1-pupils">
+                                <circle cx="24.5" cy="30.5" r="2.2" fill="#ef4444"/>
+                                <circle cx="39.5" cy="30.5" r="2.2" fill="#ef4444"/>
+                                <circle cx="24" cy="29.8" r="0.8" fill="#fef2f2"/>
+                                <circle cx="39" cy="29.8" r="0.8" fill="#fef2f2"/>
+                            </g>
+                        </g>
+                        <!-- Sinister beak mouth -->
+                        <path d="M27 38Q32 35 37 38Q32 42 27 38Z" fill="#022c22" stroke="#10b981" stroke-width="0.9"/>
                     </g>
-                    <!-- Multi-deck galleon hull with gold trim -->
-                    <path d="M7 38L14 54H50L58 34L44 37L41 30H24L19 37Z" fill="url(#pkHull)" stroke="#291002" stroke-width="2.2" stroke-linejoin="round"/>
-                    <path d="M9 41H55" stroke="#facc15" stroke-width="2.2"/>
-                    <!-- Glowing aqua portholes & warm stern lantern -->
-                    <circle cx="21" cy="46" r="2.7" fill="#38bdf8" stroke="#facc15" stroke-width="1.3"/>
-                    <circle cx="32" cy="46" r="2.7" fill="#38bdf8" stroke="#facc15" stroke-width="1.3"/>
-                    <circle cx="43" cy="46" r="2.7" fill="#38bdf8" stroke="#facc15" stroke-width="1.3"/>
-                    <circle class="obs-glow-pulse" cx="54" cy="31" r="3.4" fill="#fef08a" stroke="#b45309" stroke-width="1.3"/>
-                    <!-- Rising bubbles -->
-                    <g class="obs-rise-b">
-                        <circle cx="46" cy="18" r="2.2" fill="#e0f2fe" opacity="0.85"/>
-                        <circle cx="51" cy="11" r="1.5" fill="#bae6fd" opacity="0.8"/>
+                    <!-- Mini wooden ship being smashed -->
+                    <g class="pk1-boat">
+                        <path d="M18 49L21 56H43L46 49Z" fill="#92400e" stroke="#451a03" stroke-width="1.6" stroke-linejoin="round"/>
+                        <line x1="32" y1="49" x2="32" y2="39" stroke="#78350f" stroke-width="2"/>
+                        <path d="M32 40L41 44L32 47Z" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+                    </g>
+                    <!-- Flying shattered boat planks & violent splash on tentacle slam -->
+                    <g class="pk1-smash-fx" opacity="0">
+                        <path d="M16 49L8 42M48 49L56 42M24 46L19 37M40 46L45 37" stroke="#92400e" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M12 54Q22 41 32 48Q42 41 52 54" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="32" cy="52" rx="16" ry="4.5" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+                    </g>
+                    <!-- Giant foreground slamming tentacle -->
+                    <g class="pk1-slam-arm">
+                        <path d="M55 56C60 40 53 26 42 27C35 28 31 37 32 49" stroke="#022c22" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+                        <path d="M55 56C60 40 53 26 42 27C35 28 31 37 32 49" stroke="url(#pk1Tent)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                        <circle cx="48" cy="32" r="1.5" fill="#4ade80"/><circle cx="40" cy="31" r="1.5" fill="#4ade80"/><circle cx="35" cy="39" r="1.5" fill="#4ade80"/>
                     </g>
                 </svg>`;
             }
             if (v === 1) {
-                // Variant 1: Giant Kraken Tentacles Wrapping Golden Anchor
+                // 2. Fierce Black Pirate Warship (lightning strike + wave crash -> breaks & sinks -> rises intact every 3s)
                 return `
-                <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
+                <svg class="tile-svg pk-obs-svg" viewBox="0 0 64 64" fill="none">
                     <defs>
-                        <linearGradient id="pkAnchor" x1="12" y1="8" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#fde047"/>
-                            <stop offset="50%" stop-color="#d97706"/>
-                            <stop offset="100%" stop-color="#78350f"/>
+                        <linearGradient id="pk2Hull" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#334155"/>
+                            <stop offset="50%" stop-color="#0f172a"/>
+                            <stop offset="100%" stop-color="#020617"/>
+                        </linearGradient>
+                        <linearGradient id="pk2Sail" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1e293b"/>
+                            <stop offset="100%" stop-color="#020617"/>
                         </linearGradient>
                     </defs>
-                    <!-- Seabed rock & pearl -->
-                    <path d="M8 57L14 47H50L56 57Z" fill="#334155" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
-                    <!-- Heavy Golden-Bronze Ship Anchor -->
-                    <circle cx="32" cy="13" r="5" stroke="url(#pkAnchor)" stroke-width="3.6"/>
-                    <line x1="32" y1="18" x2="32" y2="51" stroke="url(#pkAnchor)" stroke-width="4.6" stroke-linecap="round"/>
-                    <line x1="20" y1="25" x2="44" y2="25" stroke="url(#pkAnchor)" stroke-width="4.2" stroke-linecap="round"/>
-                    <path d="M13 38C13 49 21 53 32 53C43 53 51 49 51 38" stroke="url(#pkAnchor)" stroke-width="4.4" stroke-linecap="round"/>
-                    <polygon points="9,38 17,33 16,42" fill="#facc15" stroke="#78350f" stroke-width="1.4"/>
-                    <polygon points="55,38 47,33 48,42" fill="#facc15" stroke="#78350f" stroke-width="1.4"/>
-                    <!-- Living swaying Kraken Tentacles -->
-                    <g class="obs-kraken-l">
-                        <path d="M15 53C9 44 10 31 18 24C21 21 16 14 11 16" stroke="#7e22ce" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-                        <path d="M15 53C9 44 10 31 18 24C21 21 16 14 11 16" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                        <circle cx="14" cy="40" r="1.5" fill="#fde047"/><circle cx="15" cy="31" r="1.5" fill="#fde047"/>
+                    <!-- Lightning bolt striking mast -->
+                    <g class="pk2-lightning" opacity="0">
+                        <path d="M40 0L29 18H38L24 38L44 17H35L45 0Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/>
                     </g>
-                    <g class="obs-kraken-r">
-                        <path d="M49 53C55 43 53 29 45 22C42 19 48 11 53 14" stroke="#9333ea" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-                        <path d="M49 53C55 43 53 29 45 22C42 19 48 11 53 14" stroke="#e879f9" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                        <circle cx="50" cy="40" r="1.5" fill="#fde047"/><circle cx="49" cy="31" r="1.5" fill="#fde047"/>
+                    <!-- Intact Fierce Black Pirate Ship -->
+                    <g class="pk2-ship-intact">
+                        <!-- Black masts & crimson flag -->
+                        <line x1="25" y1="38" x2="25" y2="12" stroke="#020617" stroke-width="2.8" stroke-linecap="round"/>
+                        <line x1="40" y1="38" x2="40" y2="8" stroke="#020617" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M40 8L51 11L40 14Z" fill="#dc2626"/>
+                        <!-- Tattered black pirate sails with white skull -->
+                        <path d="M13 18H34C36 25 35 31 29 35L23 32L17 36L13 33C11 27 11 22 13 18Z" fill="url(#pk2Sail)" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+                        <path d="M29 14H50C53 22 52 30 46 35L40 31L34 36L29 32C27 25 27 19 29 14Z" fill="url(#pk2Sail)" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+                        <circle cx="40" cy="23" r="3.4" fill="#f8fafc"/>
+                        <circle cx="38.8" cy="22.5" r="0.8" fill="#020617"/><circle cx="41.2" cy="22.5" r="0.8" fill="#020617"/>
+                        <!-- Black armored hull with red stripe & glowing red portholes -->
+                        <path d="M6 37L14 53H50L59 33L46 37H19L6 37Z" fill="url(#pk2Hull)" stroke="#020617" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M9 40H55" stroke="#dc2626" stroke-width="2.2"/>
+                        <circle cx="22" cy="46" r="2.2" fill="#ef4444"/><circle cx="32" cy="46" r="2.2" fill="#ef4444"/><circle cx="42" cy="46" r="2.2" fill="#ef4444"/>
                     </g>
-                    <circle class="obs-glow-pulse" cx="32" cy="52" r="3.6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
+                    <!-- Broken Wreck Halves (appear on strike & sink into ocean) -->
+                    <g class="pk2-wreck-l" opacity="0">
+                        <path d="M8 38L14 53H30L33 43L27 38Z" fill="url(#pk2Hull)" stroke="#020617" stroke-width="2" stroke-linejoin="round"/>
+                        <line x1="22" y1="38" x2="15" y2="17" stroke="#020617" stroke-width="2.6"/>
+                        <path d="M12 22L27 25L22 33L11 31Z" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+                    </g>
+                    <g class="pk2-wreck-r" opacity="0">
+                        <path d="M34 43L32 53H50L58 34L46 38Z" fill="url(#pk2Hull)" stroke="#020617" stroke-width="2" stroke-linejoin="round"/>
+                        <line x1="43" y1="38" x2="50" y2="15" stroke="#020617" stroke-width="2.6"/>
+                        <path d="M38 22L53 19L50 31L39 30Z" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+                    </g>
+                    <!-- Surging crash wave & foam -->
+                    <g class="pk2-wave-crash">
+                        <path d="M2 54Q14 42 28 50Q42 40 62 52V62H2Z" fill="#0369a1" opacity="0.92"/>
+                        <path d="M4 52Q16 42 29 49M35 48Q48 41 60 50" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
                 </svg>`;
             }
             if (v === 2) {
-                // Variant 2: Luminous Crystal Coral Reef & Darting Clownfish
+                // 3. Menacing Skull Island Covered in Drifting Fog
                 return `
-                <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                    <!-- Sand & seabed rock -->
-                    <path d="M6 57Q20 49 32 51Q44 49 58 57Z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>
-                    <!-- Swaying emerald kelp behind -->
-                    <g class="obs-kelp-sway">
-                        <path d="M16 52Q10 38 17 24Q21 16 15 10" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                        <path d="M48 52Q54 38 47 26Q43 18 49 12" stroke="#22c55e" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+                <svg class="tile-svg pk-obs-svg" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <linearGradient id="pk3Rock" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#94a3b8"/>
+                            <stop offset="45%" stop-color="#475569"/>
+                            <stop offset="100%" stop-color="#1e293b"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Rocky island base & ocean foam -->
+                    <path d="M3 57Q18 51 32 53Q46 51 61 57Z" fill="#e0f2fe" opacity="0.85"/>
+                    <path d="M6 56L13 40H51L58 56Z" fill="#1e293b" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Giant Sculpted Skull Cliff -->
+                    <path d="M14 38C12 20 20 10 32 10C44 10 52 20 50 38L46 43V51H18V43Z" fill="url(#pk3Rock)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- Stone cracks & gnarled top tree -->
+                    <path d="M22 14L26 20L24 23M42 15L38 21" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M43 13Q48 7 53 9M45 11Q49 4 46 3" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <!-- Deep eerie glowing eye-socket caves -->
+                    <path d="M19 30C19 25 26 25 28 30C27 34 21 34 19 30Z" fill="#020617"/>
+                    <path d="M45 30C45 25 38 25 36 30C37 34 43 34 45 30Z" fill="#020617"/>
+                    <circle class="pk3-eye-glow" cx="23.5" cy="30" r="2.2" fill="#34d399"/>
+                    <circle class="pk3-eye-glow" cx="40.5" cy="30" r="2.2" fill="#34d399"/>
+                    <!-- Nasal cave & jagged skull teeth cave entrance -->
+                    <polygon points="32,33 35,39 29,39" fill="#020617"/>
+                    <rect x="22" y="43" width="20" height="9" rx="2" fill="#020617"/>
+                    <path d="M26 43V49M30 43V49M34 43V49M38 43V49" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Drifting misty fog clouds -->
+                    <g class="pk3-fog-1">
+                        <path d="M2 43Q12 34 24 38Q34 32 44 40Q49 47 37 48H9Q0 48 2 43Z" fill="#e2e8f0" opacity="0.82"/>
                     </g>
-                    <!-- Vibrant pink & violet branching corals -->
-                    <path d="M32 53V17M32 34L19 22M32 28L45 16M24 53V36L14 29M40 53V35L51 27" stroke="#e11d48" stroke-width="7.5" stroke-linecap="round"/>
-                    <path d="M32 53V18M32 34L19 22M32 28L45 16M24 53V36L14 29M40 53V35L51 27" stroke="#fb7185" stroke-width="4.2" stroke-linecap="round"/>
-                    <!-- Glowing cyan crystal sea-anemone cluster -->
-                    <path d="M23 53C23 44 28 42 32 42C36 42 41 44 41 53Z" fill="#06b6d4" stroke="#0c4a6e" stroke-width="1.8"/>
-                    <circle cx="27" cy="46" r="1.6" fill="#fef08a"/><circle cx="32" cy="44" r="1.8" fill="#fef08a"/><circle cx="37" cy="46" r="1.6" fill="#fef08a"/>
-                    <!-- Playful darting clownfish -->
-                    <g class="obs-reef-fish">
-                        <path d="M16 20L10 16V24Z" fill="#f97316"/>
-                        <ellipse cx="22" cy="20" rx="6.5" ry="3.8" fill="#fb923c" stroke="#9a3412" stroke-width="1.2"/>
-                        <path d="M20 16.5V23.5M24.5 17V23" stroke="#ffffff" stroke-width="2"/>
-                        <circle cx="26" cy="19.2" r="1" fill="#0f172a"/>
+                    <g class="pk3-fog-2">
+                        <path d="M18 27Q28 19 40 23Q50 18 58 26Q62 32 50 33H24Q14 33 18 27Z" fill="#cbd5e1" opacity="0.72"/>
                     </g>
                 </svg>`;
             }
             if (v === 3) {
-                // Variant 3: Sunken Treasure Chest Spilling Gold & Pulsing Light Rays
+                // 4. Ferocious Megalodon Shark (fin prowls 3s -> head emerges 3s -> chomps passing boat -> dives back)
                 return `
-                <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
+                <svg class="tile-svg pk-obs-svg" viewBox="0 0 64 64" fill="none">
                     <defs>
-                        <linearGradient id="pkChestGlow" x1="0" y1="1" x2="0" y2="0">
-                            <stop offset="0%" stop-color="#fde047" stop-opacity="0.95"/>
-                            <stop offset="100%" stop-color="#fef9c3" stop-opacity="0"/>
+                        <linearGradient id="pk4Shark" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#334155"/>
+                            <stop offset="65%" stop-color="#475569"/>
+                            <stop offset="100%" stop-color="#1e293b"/>
                         </linearGradient>
                     </defs>
-                    <!-- Golden treasure light beams rising from cracked lid -->
-                    <g class="obs-chest-glow">
-                        <polygon points="18,30 8,6 32,26" fill="url(#pkChestGlow)"/>
-                        <polygon points="24,28 32,3 40,28" fill="url(#pkChestGlow)"/>
-                        <polygon points="32,26 56,6 46,30" fill="url(#pkChestGlow)"/>
+                    <!-- Back choppy water -->
+                    <path d="M2 53Q18 47 32 51Q46 47 62 53V61H2Z" fill="#0369a1" opacity="0.85"/>
+                    <!-- Prowling Dorsal Fin (visible during 3s wait) -->
+                    <g class="pk4-fin">
+                        <path d="M22 52C25 38 33 28 40 25C36 35 37 44 41 52Z" fill="url(#pk4Shark)" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M18 52Q30 48 44 52" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
                     </g>
-                    <!-- Sand & spilled coins -->
-                    <path d="M6 57Q20 50 32 52Q44 50 58 57Z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>
-                    <!-- Cracked open lid -->
-                    <path d="M11 29C11 19 20 15 32 15C44 15 53 19 53 29Z" fill="#92400e" stroke="#451a03" stroke-width="2.2"/>
-                    <path d="M18 17V29M46 17V29" stroke="#facc15" stroke-width="3.2"/>
-                    <!-- Pile of gleaming gold coins & jewels peeking out -->
-                    <circle cx="22" cy="29" r="3.5" fill="#fde047" stroke="#92400e" stroke-width="1.2"/>
-                    <circle cx="29" cy="28" r="4" fill="#facc15" stroke="#92400e" stroke-width="1.2"/>
-                    <polygon points="36,24 40,29 36,33 32,29" fill="#f43f5e" stroke="#881337" stroke-width="1.2"/>
-                    <circle cx="43" cy="29" r="3.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2"/>
-                    <!-- Heavy banded chest base -->
-                    <rect x="12" y="31" width="40" height="23" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2.2"/>
-                    <rect x="12" y="31" width="40" height="5" fill="#facc15" stroke="#78350f" stroke-width="1.5"/>
-                    <rect x="27" y="30" width="10" height="11" rx="2" fill="#fde047" stroke="#78350f" stroke-width="1.8"/>
-                    <circle cx="32" cy="35.5" r="2" fill="#451a03"/>
-                    <!-- Spilled coins in front -->
-                    <circle cx="15" cy="54" r="2.8" fill="#fde047" stroke="#92400e" stroke-width="1"/>
-                    <circle cx="49" cy="54" r="2.8" fill="#fde047" stroke="#92400e" stroke-width="1"/>
+                    <!-- Passing Wooden Boat that gets chomped -->
+                    <g class="pk4-boat" opacity="0">
+                        <path d="M19 39L22 46H42L45 39Z" fill="#b45309" stroke="#451a03" stroke-width="1.6" stroke-linejoin="round"/>
+                        <line x1="32" y1="39" x2="32" y2="29" stroke="#78350f" stroke-width="2"/>
+                        <path d="M32 30L40 34L32 37Z" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+                    </g>
+                    <!-- Ferocious Emerging Shark Head & Snapping Jaws -->
+                    <g class="pk4-head" opacity="0">
+                        <!-- Upper snout & fierce red-yellow eye -->
+                        <g class="pk4-jaw-top">
+                            <path d="M10 38C13 17 22 9 32 9C42 9 51 17 54 38L44 35L32 36L20 35Z" fill="url(#pk4Shark)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                            <!-- Battle scars & fierce eyes -->
+                            <path d="M22 18L26 22M25 17L29 21" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>
+                            <circle cx="21" cy="24" r="2.6" fill="#0f172a"/><circle cx="21" cy="24" r="1.3" fill="#ef4444"/>
+                            <circle cx="43" cy="24" r="2.6" fill="#0f172a"/><circle cx="43" cy="24" r="1.3" fill="#ef4444"/>
+                            <path d="M17 20L25 22.5M47 20L39 22.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- Upper razor-sharp teeth -->
+                            <path d="M16 36L19 43L23 36L27 43L32 36L37 43L41 36L45 43L48 36" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>
+                        </g>
+                        <!-- Crimson mouth interior -->
+                        <path d="M16 36H48L44 49H20Z" fill="#7f1d1d"/>
+                        <!-- Lower jaw & razor teeth -->
+                        <g class="pk4-jaw-bot">
+                            <path d="M16 48C20 55 44 55 48 48L44 44H20Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M19 46L22 40L26 46L30 40L34 46L38 40L42 46L45 40" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>
+                        </g>
+                    </g>
+                    <!-- Boat splinters & violent chomp splash -->
+                    <g class="pk4-splinters" opacity="0">
+                        <path d="M16 36L7 27M48 36L57 27M24 30L18 20M40 30L46 20" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M10 48Q22 33 32 42Q42 33 54 48" stroke="#e0f2fe" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    </g>
+                    <!-- Foreground ocean surface mask -->
+                    <path d="M2 55Q16 49 32 54Q48 49 62 55V62H2Z" fill="#0284c7"/>
+                    <path d="M5 54Q18 49 32 53Q46 49 59 54" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
                 </svg>`;
             }
-            // Variant 4: Sunken Atlantis Pillar & Glowing Golden Trident
+            // 5. Underwater Rock + Swimming Fish -> Thrown Golden Trident Impact (bubbles/lightning/splash, fish flee) -> 3s Lodge + Light Sheen -> Fade Out
             return `
-            <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
+            <svg class="tile-svg pk-obs-svg" viewBox="0 0 64 64" fill="none">
                 <defs>
-                    <linearGradient id="pkMarble" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#94a3b8"/>
-                        <stop offset="50%" stop-color="#e0f2fe"/>
-                        <stop offset="100%" stop-color="#64748b"/>
+                    <linearGradient id="pk5Rock" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#64748b"/>
+                        <stop offset="55%" stop-color="#475569"/>
+                        <stop offset="100%" stop-color="#1e293b"/>
                     </linearGradient>
-                    <linearGradient id="pkTrident" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#fef9c3"/>
-                        <stop offset="50%" stop-color="#facc15"/>
+                    <linearGradient id="pk5Trident" x1="32" y1="4" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fefce8"/>
+                        <stop offset="45%" stop-color="#facc15"/>
                         <stop offset="100%" stop-color="#b45309"/>
                     </linearGradient>
+                    <linearGradient id="pk5Sheen" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                        <stop offset="48%" stop-color="#ffffff" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
                 </defs>
-                <!-- Glowing Atlantis Golden Trident rising behind/above marble pillar -->
-                <g class="obs-trident-glow">
-                    <line x1="32" y1="7" x2="32" y2="42" stroke="url(#pkTrident)" stroke-width="3.6" stroke-linecap="round"/>
-                    <path d="M21 15V22C21 26 26 28 32 28C38 28 43 26 43 22V15" stroke="url(#pkTrident)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    <polygon points="32,3 35.5,11 28.5,11" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
-                    <polygon points="21,10 24,17 18,17" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
-                    <polygon points="43,10 46,17 40,17" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+                <!-- Swimming Fish (swim calmly, then flee frantically on impact!) -->
+                <g class="pk5-fish-1">
+                    <path d="M12 24L7 21V27Z" fill="#fb923c"/>
+                    <ellipse cx="16.5" cy="24" rx="5" ry="2.8" fill="#f97316" stroke="#9a3412" stroke-width="1"/>
+                    <circle cx="19" cy="23.5" r="0.8" fill="#0f172a"/>
+                </g>
+                <g class="pk5-fish-2">
+                    <path d="M52 30L57 27V33Z" fill="#38bdf8"/>
+                    <ellipse cx="47.5" cy="30" rx="4.8" ry="2.6" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1"/>
+                    <circle cx="45" cy="29.5" r="0.8" fill="#0f172a"/>
+                </g>
+                <!-- Impact Lightning Bolts -->
+                <g class="pk5-lightning" opacity="0">
+                    <path d="M22 4L14 19H21L13 34" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M44 4L51 18H44L52 33" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <!-- Thrown Golden Trident (hurls in -> lodges 3s with light sheen -> fades out) -->
+                <g class="pk5-trident" opacity="0">
+                    <line x1="32" y1="6" x2="32" y2="44" stroke="url(#pk5Trident)" stroke-width="3.8" stroke-linecap="round"/>
+                    <path d="M21 15V22C21 26 26 28 32 28C38 28 43 26 43 22V15" stroke="url(#pk5Trident)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    <polygon points="32,2 35.8,11 28.2,11" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+                    <polygon points="21,10 24.2,17 17.8,17" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+                    <polygon points="43,10 46.2,17 39.8,17" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
                     <circle cx="32" cy="28" r="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3"/>
+                    <!-- Sweeping light sheen across lodged trident -->
+                    <rect class="pk5-sheen" x="14" y="2" width="12" height="40" transform="rotate(24 32 22)" fill="url(#pk5Sheen)" opacity="0"/>
                 </g>
-                <!-- Carved Atlantis stone altar & fluted column base -->
-                <rect x="19" y="34" width="26" height="17" rx="2" fill="url(#pkMarble)" stroke="#334155" stroke-width="2"/>
-                <line x1="26" y1="36" x2="26" y2="49" stroke="#64748b" stroke-width="1.6"/>
-                <line x1="38" y1="36" x2="38" y2="49" stroke="#64748b" stroke-width="1.6"/>
-                <rect x="15" y="31" width="34" height="5" rx="2" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8"/>
-                <rect x="13" y="50" width="38" height="7" rx="2.5" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-                <!-- Swaying sea vine -->
-                <g class="obs-kelp-sway">
-                    <path d="M17 52Q13 43 19 36" stroke="#10b981" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <!-- Impact Water Splash & Rising Bubbles -->
+                <g class="pk5-splash" opacity="0">
+                    <path d="M14 42Q22 29 32 37Q42 29 50 42" stroke="#e0f2fe" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    <circle cx="17" cy="31" r="2.2" fill="#bae6fd"/>
+                    <circle cx="47" cy="31" r="2.2" fill="#bae6fd"/>
                 </g>
+                <g class="pk5-bubbles" opacity="0">
+                    <circle cx="22" cy="36" r="2.6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+                    <circle cx="42" cy="34" r="2.2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+                    <circle cx="28" cy="26" r="1.8" fill="#ffffff"/>
+                    <circle cx="38" cy="24" r="1.6" fill="#ffffff"/>
+                </g>
+                <!-- Underwater Mossy Boulder -->
+                <path d="M8 58L14 42L24 37L39 38L50 43L56 58Z" fill="url(#pk5Rock)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M15 44L25 40L36 42" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+                <path d="M40 43L48 46" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+                <path d="M21 53H44" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
             </svg>`;
         },
         renderGhostShip() {

@@ -788,47 +788,322 @@ body.theme-pirate .cell.is-obstacle .tile-svg {
     width: 138%;
     height: 138%;
     z-index: 2;
+    overflow: visible;
     pointer-events: none;
     filter:
         drop-shadow(0 0 8px rgba(125, 211, 252, 0.9)) drop-shadow(0 0 12px rgba(250, 204, 21, 0.5)) drop-shadow(0 8px 10px rgba(8, 47, 73, 0.52));
 }
 
-body.theme-pirate .obs-sail-wave {
-    transform-origin: 22px 15px;
-    animation: obs-sail-billow 2.8s ease-in-out infinite;
+/* 5★ Obstacle 1: Fierce Dark-Green Demon Kraken (blinking/glancing red eyes + smashing boat) */
+.pk1-head {
+    transform-origin: 32px 42px;
+    animation: pk1-breathe 2.2s ease-in-out infinite;
 }
 
-body.theme-pirate .obs-rise-b {
-    animation: obs-ocean-bubble 2.6s ease-in-out infinite;
+.pk1-eye-blink {
+    transform-origin: 32px 30.5px;
+    animation: pk1-blink 3.2s infinite;
 }
 
-body.theme-pirate .obs-kraken-l {
-    transform-origin: 15px 52px;
-    animation: obs-kraken-wave 2.6s ease-in-out infinite;
+.pk1-pupils {
+    animation: pk1-glance 3.6s ease-in-out infinite;
 }
 
-body.theme-pirate .obs-kraken-r {
-    transform-origin: 49px 52px;
-    animation: obs-kraken-wave 2.6s ease-in-out infinite -1.3s;
+.pk1-slam-arm {
+    transform-origin: 55px 54px;
+    animation: pk1-tentacle-slam 1.8s cubic-bezier(0.32, 0.08, 0.24, 1) infinite;
 }
 
-body.theme-pirate .obs-kelp-sway {
-    transform-origin: 32px 54px;
-    animation: obs-kelp-move 3s ease-in-out infinite;
+.pk1-boat {
+    transform-origin: 32px 52px;
+    animation: pk1-boat-break 1.8s ease-out infinite;
 }
 
-body.theme-pirate .obs-reef-fish {
-    animation: obs-reef-swim 4.4s ease-in-out infinite;
+.pk1-smash-fx {
+    transform-origin: 32px 50px;
+    animation: pk1-smash-burst 1.8s ease-out infinite;
 }
 
-body.theme-pirate .obs-chest-glow,
-body.theme-pirate .obs-glow-pulse {
-    animation: obs-chest-pulse 2.2s ease-in-out infinite;
+/* 5★ Obstacle 2: Black Pirate Warship (3s sail -> lightning + wave shatter & sink -> rise intact) */
+.pk2-ship-intact {
+    transform-origin: 32px 46px;
+    animation: pk2-ship-cycle 6.4s ease-in-out infinite;
 }
 
-body.theme-pirate .obs-trident-glow {
-    transform-origin: 32px 26px;
-    animation: obs-trident-shine 2.8s ease-in-out infinite;
+.pk2-lightning {
+    animation: pk2-bolt 6.4s ease-out infinite;
+}
+
+.pk2-wreck-l {
+    transform-origin: 24px 48px;
+    animation: pk2-wreck-left 6.4s ease-in-out infinite;
+}
+
+.pk2-wreck-r {
+    transform-origin: 42px 48px;
+    animation: pk2-wreck-right 6.4s ease-in-out infinite;
+}
+
+.pk2-wave-crash {
+    transform-origin: 32px 56px;
+    animation: pk2-wave-surge 6.4s ease-in-out infinite;
+}
+
+/* 5★ Obstacle 3: Skull Island with Drifting Fog */
+.pk3-fog-1 {
+    animation: pk3-fog-drift-1 5.6s ease-in-out infinite;
+}
+
+.pk3-fog-2 {
+    animation: pk3-fog-drift-2 6.8s ease-in-out infinite;
+}
+
+.pk3-eye-glow {
+    animation: pk3-eye-pulse 2.6s ease-in-out infinite;
+}
+
+/* 5★ Obstacle 4: Ferocious Shark (3s fin -> 3s surfaced head -> chomp passing boat -> dive) */
+.pk4-fin {
+    transform-origin: 32px 52px;
+    animation: pk4-fin-prowl 8.4s ease-in-out infinite;
+}
+
+.pk4-head {
+    transform-origin: 32px 52px;
+    animation: pk4-head-emerge 8.4s ease-in-out infinite;
+}
+
+.pk4-jaw-top {
+    transform-origin: 32px 35px;
+    animation: pk4-jaw-upper 8.4s ease-in-out infinite;
+}
+
+.pk4-jaw-bot {
+    transform-origin: 32px 48px;
+    animation: pk4-jaw-lower 8.4s ease-in-out infinite;
+}
+
+.pk4-boat {
+    transform-origin: 32px 42px;
+    animation: pk4-boat-sail 8.4s linear infinite;
+}
+
+.pk4-splinters {
+    transform-origin: 32px 42px;
+    animation: pk4-chomp-burst 8.4s ease-out infinite;
+}
+
+/* 5★ Obstacle 5: Underwater Rock + Fish + Thrown Golden Trident (3s wait -> strike -> 3s lodge+sheen -> fade) */
+.pk5-fish-1 {
+    animation: pk5-fish-swim-1 7.8s ease-in-out infinite;
+}
+
+.pk5-fish-2 {
+    animation: pk5-fish-swim-2 7.8s ease-in-out infinite;
+}
+
+.pk5-trident {
+    transform-origin: 32px 36px;
+    animation: pk5-trident-throw 7.8s ease-in-out infinite;
+}
+
+.pk5-sheen {
+    animation: pk5-trident-sheen 7.8s ease-in-out infinite;
+}
+
+.pk5-lightning {
+    animation: pk5-bolt-impact 7.8s ease-out infinite;
+}
+
+.pk5-splash {
+    transform-origin: 32px 42px;
+    animation: pk5-splash-impact 7.8s ease-out infinite;
+}
+
+.pk5-bubbles {
+    animation: pk5-bubbles-rise 7.8s ease-out infinite;
+}
+
+@keyframes pk1-breathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-1.5px) scale(1.03, 0.98); }
+}
+
+@keyframes pk1-blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    94% { transform: scaleY(0.1); }
+}
+
+@keyframes pk1-glance {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(0); }
+    28%, 42% { transform: translateX(-1.8px); }
+    58%, 72% { transform: translateX(1.8px); }
+}
+
+@keyframes pk1-tentacle-slam {
+    0%, 100% { transform: rotate(18deg) translate(2px, -3px); }
+    32% { transform: rotate(30deg) translate(3px, -7px); }
+    48% { transform: rotate(-16deg) translate(-3px, 5px); }
+    62% { transform: rotate(-10deg) translate(-2px, 3px); }
+}
+
+@keyframes pk1-boat-break {
+    0%, 44% { opacity: 1; transform: translateY(0) scale(1); }
+    49%, 82% { opacity: 0; transform: translateY(4px) scale(0.75); }
+    92%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pk1-smash-burst {
+    0%, 45%, 78%, 100% { opacity: 0; transform: scale(0.45); }
+    50% { opacity: 1; transform: scale(1.12); }
+    68% { opacity: 0.55; transform: scale(1.28) translateY(-3px); }
+}
+
+@keyframes pk2-ship-cycle {
+    0%, 44% { opacity: 1; transform: translateY(0) rotate(-4deg); }
+    22% { opacity: 1; transform: translateY(-2.5px) rotate(4deg); }
+    49% { opacity: 1; transform: translateY(-3px) rotate(-6deg); filter: brightness(1.8); }
+    53%, 81% { opacity: 0; transform: translateY(16px) rotate(6deg); filter: brightness(1); }
+    83% { opacity: 0.7; transform: translateY(14px) rotate(-3deg); }
+    93%, 100% { opacity: 1; transform: translateY(0) rotate(-4deg); }
+}
+
+@keyframes pk2-bolt {
+    0%, 45%, 56%, 100% { opacity: 0; }
+    47%, 51% { opacity: 1; }
+    49% { opacity: 0.3; }
+}
+
+@keyframes pk2-wreck-left {
+    0%, 51%, 82%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    53% { opacity: 1; transform: translate(-2px, -1px) rotate(-14deg); }
+    68% { opacity: 0.85; transform: translate(-7px, 11px) rotate(-34deg); }
+    79% { opacity: 0; transform: translate(-9px, 18px) rotate(-42deg); }
+}
+
+@keyframes pk2-wreck-right {
+    0%, 51%, 82%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    53% { opacity: 1; transform: translate(2px, -1px) rotate(14deg); }
+    68% { opacity: 0.85; transform: translate(7px, 11px) rotate(34deg); }
+    79% { opacity: 0; transform: translate(9px, 18px) rotate(42deg); }
+}
+
+@keyframes pk2-wave-surge {
+    0%, 44%, 100% { transform: translateY(0) scaleY(1); }
+    22% { transform: translateY(-1.5px) scaleY(1.06); }
+    52% { transform: translateY(-6px) scaleY(1.32); }
+    64% { transform: translateY(-2px) scaleY(1.1); }
+    85% { transform: translateY(-4px) scaleY(1.18); }
+}
+
+@keyframes pk3-fog-drift-1 {
+    0%, 100% { transform: translateX(-8px); opacity: 0.78; }
+    50% { transform: translateX(14px); opacity: 0.45; }
+}
+
+@keyframes pk3-fog-drift-2 {
+    0%, 100% { transform: translateX(8px); opacity: 0.45; }
+    50% { transform: translateX(-14px); opacity: 0.82; }
+}
+
+@keyframes pk3-eye-pulse {
+    0%, 100% { opacity: 0.65; filter: drop-shadow(0 0 2px #34d399); }
+    50% { opacity: 1; filter: drop-shadow(0 0 6px #6ee7b7); }
+}
+
+@keyframes pk4-fin-prowl {
+    0%, 100% { opacity: 1; transform: translate(-7px, 0); }
+    17% { opacity: 1; transform: translate(7px, -1.5px); }
+    33% { opacity: 1; transform: translate(-2px, 0); }
+    37%, 90% { opacity: 0; transform: translate(0, 12px); }
+    94% { opacity: 1; transform: translate(-7px, 0); }
+}
+
+@keyframes pk4-head-emerge {
+    0%, 34%, 92%, 100% { opacity: 0; transform: translateY(20px) scale(0.85); }
+    41% { opacity: 1; transform: translateY(0) scale(1); }
+    57% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+    73% { opacity: 1; transform: translateY(0) scale(1.02); }
+    78% { opacity: 1; transform: translateY(-4px) scale(1.07); }
+    84% { opacity: 1; transform: translateY(2px) scale(0.98); }
+    90% { opacity: 0; transform: translateY(20px) scale(0.85); }
+}
+
+@keyframes pk4-jaw-upper {
+    0%, 40%, 84%, 100% { transform: translateY(0) rotate(0deg); }
+    45%, 73% { transform: translateY(-4px) rotate(-4deg); }
+    78% { transform: translateY(3px) rotate(2deg); }
+}
+
+@keyframes pk4-jaw-lower {
+    0%, 40%, 84%, 100% { transform: translateY(0); }
+    45%, 73% { transform: translateY(4px); }
+    78% { transform: translateY(-3px); }
+}
+
+@keyframes pk4-boat-sail {
+    0%, 56%, 78%, 100% { opacity: 0; transform: translateX(-22px); }
+    61% { opacity: 1; transform: translateX(-16px); }
+    75% { opacity: 1; transform: translateX(0); }
+    77% { opacity: 0; transform: translateX(1px) scale(0.7); }
+}
+
+@keyframes pk4-chomp-burst {
+    0%, 75%, 88%, 100% { opacity: 0; transform: scale(0.45); }
+    78% { opacity: 1; transform: scale(1.15); }
+    85% { opacity: 0.4; transform: scale(1.3) translateY(-4px); }
+}
+
+@keyframes pk5-fish-swim-1 {
+    0%, 100% { opacity: 1; transform: translate(0, 0) scaleX(1); }
+    18% { opacity: 1; transform: translate(12px, -3px) scaleX(1); }
+    20% { opacity: 1; transform: translate(12px, -3px) scaleX(-1); }
+    36% { opacity: 1; transform: translate(2px, 1px) scaleX(-1); }
+    42% { opacity: 1; transform: translate(-18px, -10px) scaleX(-1); }
+    48%, 85% { opacity: 0; transform: translate(-26px, -14px) scaleX(-1); }
+    93% { opacity: 1; transform: translate(-4px, -2px) scaleX(1); }
+}
+
+@keyframes pk5-fish-swim-2 {
+    0%, 100% { opacity: 1; transform: translate(0, 0) scaleX(1); }
+    18% { opacity: 1; transform: translate(-11px, -2px) scaleX(1); }
+    20% { opacity: 1; transform: translate(-11px, -2px) scaleX(-1); }
+    36% { opacity: 1; transform: translate(-2px, 2px) scaleX(-1); }
+    42% { opacity: 1; transform: translate(18px, -10px) scaleX(-1); }
+    48%, 85% { opacity: 0; transform: translate(26px, -14px) scaleX(-1); }
+    93% { opacity: 1; transform: translate(4px, -2px) scaleX(1); }
+}
+
+@keyframes pk5-trident-throw {
+    0%, 37%, 92%, 100% { opacity: 0; transform: translate(14px, -34px) rotate(18deg) scale(0.95); }
+    42% { opacity: 1; transform: translate(0, 2px) rotate(0deg) scale(1); }
+    44% { opacity: 1; transform: translate(0, 0) rotate(-2deg) scale(1); }
+    46%, 81% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    90% { opacity: 0; transform: translate(0, -2px) rotate(0deg) scale(0.98); }
+}
+
+@keyframes pk5-trident-sheen {
+    0%, 48%, 68%, 100% { opacity: 0; transform: rotate(24deg) translateX(-20px); }
+    54% { opacity: 1; }
+    64% { opacity: 0; transform: rotate(24deg) translateX(24px); }
+}
+
+@keyframes pk5-bolt-impact {
+    0%, 40%, 51%, 100% { opacity: 0; }
+    42%, 47% { opacity: 1; }
+    45% { opacity: 0.25; }
+}
+
+@keyframes pk5-splash-impact {
+    0%, 40%, 54%, 100% { opacity: 0; transform: scale(0.5); }
+    44% { opacity: 1; transform: scale(1.12); }
+    52% { opacity: 0.35; transform: scale(1.28) translateY(-4px); }
+}
+
+@keyframes pk5-bubbles-rise {
+    0%, 41%, 66%, 100% { opacity: 0; transform: translateY(8px); }
+    46% { opacity: 1; transform: translateY(0); }
+    62% { opacity: 0.6; transform: translateY(-16px); }
 }
 
 /* 5★ Exclusive 2-Cell Haunted Ghost Ship */
