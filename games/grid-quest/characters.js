@@ -216,12 +216,25 @@ const CHARACTERS = [
         },
         renderGoal() {
             return `
-            <svg class="tile-svg goal-svg" viewBox="0 0 64 64" fill="none">
-                <rect x="18" y="16" width="28" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
-                <rect x="14" y="13" width="36" height="6" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
-                <rect x="14" y="45" width="36" height="6" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
-                <path d="M26 27H38M26 33H38M32 24V39" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="48" cy="14" r="3" fill="#fde047"/>
+            <svg class="tile-svg ninja-scroll-svg" viewBox="0 0 64 64" fill="none">
+                <!-- Unfurling parchment body -->
+                <g class="scroll-paper">
+                    <rect x="17" y="15" width="30" height="34" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+                    <!-- Simple ninja calligraphy strokes inside -->
+                    <path d="M25 25H39M27 31H37M32 22V40M26 37Q32 41 38 37" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                </g>
+                <!-- Top wooden scroll roller -->
+                <g class="scroll-rod-top">
+                    <rect x="11" y="12" width="42" height="6.5" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+                    <rect x="11" y="12.5" width="5" height="5.5" rx="1.5" fill="#facc15" stroke="#7f1d1d" stroke-width="1.3"/>
+                    <rect x="48" y="12.5" width="5" height="5.5" rx="1.5" fill="#facc15" stroke="#7f1d1d" stroke-width="1.3"/>
+                </g>
+                <!-- Bottom wooden scroll roller -->
+                <g class="scroll-rod-bottom">
+                    <rect x="11" y="45.5" width="42" height="6.5" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+                    <rect x="11" y="46" width="5" height="5.5" rx="1.5" fill="#facc15" stroke="#7f1d1d" stroke-width="1.3"/>
+                    <rect x="48" y="46" width="5" height="5.5" rx="1.5" fill="#facc15" stroke="#7f1d1d" stroke-width="1.3"/>
+                </g>
             </svg>`;
         },
         renderObstacle(variant = 0) {
@@ -344,40 +357,228 @@ const CHARACTERS = [
         },
         renderGoal() {
             return `
-            <svg class="tile-svg goal-svg" viewBox="0 0 64 64" fill="none">
-                <ellipse cx="32" cy="52" rx="16" ry="5" fill="#92400e" opacity="0.3"/>
-                <path d="M20 48L24 38H40L44 48Z" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
-                <circle cx="32" cy="27" r="13" fill="#34d399" stroke="#065f46" stroke-width="2.5"/>
-                <circle cx="28" cy="23" r="4" fill="#a7f3d0" opacity="0.8"/>
-                <path d="M18 22L14 16M46 22L50 16M32 11V7" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="tile-svg dragon-orb-svg" viewBox="0 0 64 64" fill="none">
+                <defs>
+                    <radialGradient id="dgOrbGrad" cx="34%" cy="28%" r="70%">
+                        <stop offset="0%" stop-color="#ecfdf5"/>
+                        <stop offset="28%" stop-color="#6ee7b7"/>
+                        <stop offset="68%" stop-color="#059669"/>
+                        <stop offset="100%" stop-color="#064e3b"/>
+                    </radialGradient>
+                    <radialGradient id="dgOrbGlow">
+                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                        <stop offset="55%" stop-color="#34d399" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="dgPedestal" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#92400e"/>
+                        <stop offset="50%" stop-color="#facc15"/>
+                        <stop offset="100%" stop-color="#92400e"/>
+                    </linearGradient>
+                    <linearGradient id="dgSheen" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                        <stop offset="45%" stop-color="#fef9c3" stop-opacity="0.92"/>
+                        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="dgOrbClip">
+                        <circle cx="32" cy="27" r="15.5"/>
+                    </clipPath>
+                </defs>
+                <!-- Radiant glow burst layer (triggered randomly) -->
+                <g class="orb-radiance" opacity="0">
+                    <circle cx="32" cy="27" r="26" fill="url(#dgOrbGlow)"/>
+                    <path d="M32 3L33.5 8.5L39 10L33.5 11.5L32 17L30.5 11.5L25 10L30.5 8.5Z" fill="#fef08a"/>
+                    <path d="M10 22L11.2 25.8L15 27L11.2 28.2L10 32L8.8 28.2L5 27L8.8 25.8Z" fill="#a7f3d0"/>
+                    <path d="M54 22L55.2 25.8L59 27L55.2 28.2L54 32L52.8 28.2L49 27L52.8 25.8Z" fill="#fef08a"/>
+                </g>
+                <!-- Golden lotus pedestal -->
+                <ellipse cx="32" cy="54" rx="18" ry="4.5" fill="#78350f" opacity="0.32"/>
+                <path d="M18 52L22 43H42L46 52Z" fill="url(#dgPedestal)" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M16 42Q24 47 32 43Q40 47 48 42Q42 38 32 40Q22 38 16 42Z" fill="#facc15" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Crystal Jade Dragon Orb -->
+                <g class="orb-sphere">
+                    <circle cx="32" cy="27" r="16" fill="url(#dgOrbGrad)" stroke="#065f46" stroke-width="2.2"/>
+                    <!-- Inner mystical golden dragon swirl -->
+                    <path d="M24 31C23 23 31 19 37 22C41 24 40 31 34 32C29 33 28 28 32 26" stroke="#fef08a" stroke-width="2" stroke-linecap="round" opacity="0.72" fill="none"/>
+                    <circle cx="36" cy="22" r="1.4" fill="#fef9c3" opacity="0.9"/>
+                    <!-- Glass specular crescent -->
+                    <path d="M22 21C23.5 16.5 28 14 33 14.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
+                    <circle cx="21.5" cy="25.5" r="1.4" fill="#ffffff" opacity="0.75"/>
+                    <!-- Sweeping light sheen clipped strictly inside the orb -->
+                    <g clip-path="url(#dgOrbClip)">
+                        <rect class="orb-sheen" x="-20" y="6" width="18" height="44" transform="rotate(24 32 27)" fill="url(#dgSheen)" opacity="0"/>
+                    </g>
+                </g>
             </svg>`;
         },
         renderObstacle(variant = 0) {
-            if (variant % 3 === 0) {
+            const v = variant % 5;
+            if (v === 0) {
+                // Variant 0: Solid Pillar + Fierce Golden Dragon (head turns every ~3s & blinks)
                 return `
                 <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                    <rect x="20" y="14" width="24" height="38" rx="4" fill="#b91c1c" stroke="#78350f" stroke-width="2.5"/>
-                    <rect x="14" y="10" width="36" height="7" rx="3" fill="#facc15" stroke="#92400e" stroke-width="2"/>
-                    <rect x="16" y="48" width="32" height="7" rx="3" fill="#facc15" stroke="#92400e" stroke-width="2"/>
-                    <path d="M26 24C34 24 28 32 36 32C28 36 34 42 26 42" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="obsDgPillar" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#7f1d1d"/>
+                            <stop offset="50%" stop-color="#dc2626"/>
+                            <stop offset="100%" stop-color="#7f1d1d"/>
+                        </linearGradient>
+                        <linearGradient id="obsDgGold" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="55%" stop-color="#facc15"/>
+                            <stop offset="100%" stop-color="#b45309"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Stone base & crimson temple pillar -->
+                    <rect x="14" y="51" width="36" height="7" rx="3" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+                    <rect x="23" y="16" width="18" height="36" rx="3" fill="url(#obsDgPillar)" stroke="#450a0a" stroke-width="2.2"/>
+                    <rect x="18" y="12" width="28" height="6" rx="2.5" fill="url(#obsDgGold)" stroke="#78350f" stroke-width="1.8"/>
+                    <!-- Coiled Golden Dragon (body breathes/flexes organically with head) -->
+                    <g class="obs-dragon-living">
+                        <path d="M16 47C12 41 24 37 44 37C52 37 52 29 41 28C22 27 14 23 22 15" stroke="#78350f" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+                        <path d="M16 47C12 41 24 37 44 37C52 37 52 29 41 28C22 27 14 23 22 15" stroke="url(#obsDgGold)" stroke-width="6.2" stroke-linecap="round" fill="none"/>
+                        <path d="M18 41L14 38M46 33L52 31M26 24L22 20" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Fierce Dragon Head connected to neck -->
+                        <g class="obs-dragon-head">
+                            <path d="M18 14L28 7L42 10L48 16L40 20L24 20Z" fill="url(#obsDgGold)" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M24 9L19 2M30 8L28 1" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M44 17C50 18 53 21 56 18" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
+                            <g class="obs-dragon-eye">
+                                <circle cx="35" cy="13.5" r="2.3" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+                                <path d="M32 10.8L38.2 12.2" stroke="#78350f" stroke-width="1.7" stroke-linecap="round"/>
+                            </g>
+                            <polygon points="43,17 45,21 41,19" fill="#ffffff"/>
+                        </g>
+                    </g>
+                    <path d="M10 53Q14 48 20 51Q24 47 29 52H10Z" fill="#fef3c7" opacity="0.9"/>
                 </svg>`;
             }
-            if (variant % 3 === 1) {
+            if (v === 1) {
+                // Variant 1: Solid Chinese Cliff Valley & Pavilion + Drifting Clouds
                 return `
                 <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                    <rect x="18" y="42" width="28" height="10" rx="3" fill="#d6d3d1" stroke="#57534e" stroke-width="2.5"/>
-                    <circle cx="32" cy="29" r="13" fill="#e7e5e4" stroke="#57534e" stroke-width="2.5"/>
-                    <circle cx="27" cy="27" r="2.2" fill="#44403c"/><circle cx="37" cy="27" r="2.2" fill="#44403c"/>
-                    <path d="M27 34H37" stroke="#44403c" stroke-width="2.5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="obsCliff" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#92400e"/>
+                            <stop offset="45%" stop-color="#57534e"/>
+                            <stop offset="100%" stop-color="#292524"/>
+                        </linearGradient>
+                        <linearGradient id="obsCliff2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#b45309"/>
+                            <stop offset="55%" stop-color="#44403c"/>
+                            <stop offset="100%" stop-color="#1c1917"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M4 57L14 24L22 32L32 14L44 30L52 22L60 57Z" fill="url(#obsCliff)" stroke="#1c1917" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M16 57L26 28L35 38L46 26L56 57Z" fill="url(#obsCliff2)" stroke="#1c1917" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M32 14L27 28M14 24L11 36M52 22L48 34" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                    <rect x="26" y="13" width="12" height="7" fill="#991b1b" stroke="#450a0a" stroke-width="1.5"/>
+                    <path d="M21 13Q32 8 43 13L38 9H26Z" fill="#dc2626" stroke="#facc15" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M32 5L35 9H29Z" fill="#facc15"/>
+                    <path d="M13 38C10 34 8 34 6 36" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="9" cy="33" rx="6" ry="3.5" fill="#15803d" stroke="#052e16" stroke-width="1.4"/>
+                    <!-- Drifting golden clouds passing across the valley -->
+                    <g class="obs-cloud-1">
+                        <path d="M8 24Q11 20 16 21Q19 18 24 21Q27 23 24 26H10Q6 26 8 24Z" fill="#fef3c7" opacity="0.88"/>
+                    </g>
+                    <g class="obs-cloud-2">
+                        <path d="M36 42Q40 38 46 39Q50 36 55 40Q58 43 54 45H38Q34 45 36 42Z" fill="#fde68a" opacity="0.82"/>
+                    </g>
+                    <path d="M6 54Q14 48 24 51Q32 46 42 51Q50 47 58 54V58H6Z" fill="#fef3c7" opacity="0.85"/>
                 </svg>`;
             }
+            if (v === 2) {
+                // Variant 2: Solid Bronze Dragon Brazier + Random Sway / Flare Flames
+                return `
+                <svg class="tile-svg obs-brazier-svg fx-sway" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <linearGradient id="obsFlame" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#dc2626"/>
+                            <stop offset="55%" stop-color="#f97316"/>
+                            <stop offset="100%" stop-color="#fef08a"/>
+                        </linearGradient>
+                        <linearGradient id="obsBronze" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#78350f"/>
+                            <stop offset="50%" stop-color="#d97706"/>
+                            <stop offset="100%" stop-color="#78350f"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="obs-brazier-flame">
+                        <path d="M18 32C16 21 24 16 26 9C29 14 31 11 33 5C37 12 42 15 41 22C45 19 48 24 46 32Z" fill="url(#obsFlame)" stroke="#991b1b" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M25 32C25 24 29 21 32 15C35 21 39 24 39 32Z" fill="#fef08a"/>
+                        <circle cx="19" cy="14" r="1.8" fill="#fef08a"/><circle cx="46" cy="12" r="2" fill="#fde047"/>
+                    </g>
+                    <path d="M14 31H50L45 47H19L14 31Z" fill="url(#obsBronze)" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+                    <rect x="12" y="28" width="40" height="5" rx="2" fill="#facc15" stroke="#78350f" stroke-width="1.8"/>
+                    <circle cx="13" cy="39" r="4" stroke="#facc15" stroke-width="2.4"/>
+                    <circle cx="51" cy="39" r="4" stroke="#facc15" stroke-width="2.4"/>
+                    <circle cx="32" cy="39" r="4" fill="#10b981" stroke="#064e3b" stroke-width="1.6"/>
+                    <path d="M20 47H44L49 57H15L20 47Z" fill="#78716c" stroke="#292524" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>`;
+            }
+            if (v === 3) {
+                // Variant 3: Imperial Chinese Palace Archway (ซุ้มประตูวังหลวง + โคมแดงแกว่ง)
+                return `
+                <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
+                    <!-- Stone pillar bases -->
+                    <rect x="10" y="51" width="12" height="7" rx="2" fill="#d6d3d1" stroke="#57534e" stroke-width="1.8"/>
+                    <rect x="42" y="51" width="12" height="7" rx="2" fill="#d6d3d1" stroke="#57534e" stroke-width="1.8"/>
+                    <!-- Twin crimson pillars -->
+                    <rect x="13" y="21" width="6" height="31" fill="#b91c1c" stroke="#450a0a" stroke-width="1.8"/>
+                    <rect x="45" y="21" width="6" height="31" fill="#b91c1c" stroke="#450a0a" stroke-width="1.8"/>
+                    <!-- Upper beam & golden imperial plaque -->
+                    <rect x="11" y="22" width="42" height="6" rx="2" fill="#dc2626" stroke="#78350f" stroke-width="1.8"/>
+                    <rect x="24" y="19" width="16" height="10" rx="2" fill="#7f1d1d" stroke="#facc15" stroke-width="2"/>
+                    <path d="M28 24H36" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Double-tiered curved palace eaves -->
+                    <path d="M4 22Q32 14 60 22L53 16H11Z" fill="#991b1b" stroke="#facc15" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M12 15Q32 7 52 15L44 10H20Z" fill="#b91c1c" stroke="#facc15" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="32" cy="8" r="2.6" fill="#fde047" stroke="#92400e" stroke-width="1.2"/>
+                    <!-- Twin gently swaying red lanterns -->
+                    <g class="obs-lantern-l">
+                        <line x1="22" y1="28" x2="22" y2="33" stroke="#facc15" stroke-width="1.6"/>
+                        <ellipse cx="22" cy="38" rx="4.5" ry="5.5" fill="#ef4444" stroke="#facc15" stroke-width="1.4"/>
+                        <line x1="22" y1="43.5" x2="22" y2="47" stroke="#facc15" stroke-width="1.6"/>
+                    </g>
+                    <g class="obs-lantern-r">
+                        <line x1="42" y1="28" x2="42" y2="33" stroke="#facc15" stroke-width="1.6"/>
+                        <ellipse cx="42" cy="38" rx="4.5" ry="5.5" fill="#ef4444" stroke="#facc15" stroke-width="1.4"/>
+                        <line x1="42" y1="43.5" x2="42" y2="47" stroke="#facc15" stroke-width="1.6"/>
+                    </g>
+                </svg>`;
+            }
+            // Variant 4: Dragon Sword Embedded in Ancient Jade Boulder (แท่นกระบี่มังกรปักศิลา)
             return `
             <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                <line x1="32" y1="8" x2="32" y2="15" stroke="#92400e" stroke-width="2.5"/>
-                <ellipse cx="32" cy="31" rx="15" ry="16" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
-                <rect x="24" y="14" width="16" height="5" rx="2" fill="#facc15" stroke="#92400e" stroke-width="1.8"/>
-                <rect x="24" y="44" width="16" height="5" rx="2" fill="#facc15" stroke="#92400e" stroke-width="1.8"/>
-                <path d="M32 49V56M28 49L26 55M36 49L38 55" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="obsSwordBlade" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#cbd5e1"/>
+                        <stop offset="50%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#94a3b8"/>
+                    </linearGradient>
+                    <linearGradient id="obsRock" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#78716c"/>
+                        <stop offset="100%" stop-color="#292524"/>
+                    </linearGradient>
+                </defs>
+                <!-- Rising golden-emerald sword aura wisps -->
+                <g class="obs-sword-aura">
+                    <path d="M22 36C20 26 24 18 22 10" stroke="#fef08a" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                    <path d="M42 36C44 26 40 18 42 10" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                    <circle cx="24" cy="14" r="2" fill="#fde047"/><circle cx="40" cy="18" r="1.8" fill="#6ee7b7"/>
+                </g>
+                <!-- Imperial Dragon Broadsword -->
+                <path d="M28 21H36L35 44H29Z" fill="url(#obsSwordBlade)" stroke="#334155" stroke-width="1.8"/>
+                <line x1="32" y1="22" x2="32" y2="43" stroke="#facc15" stroke-width="1.4"/>
+                <!-- Dragon crossguard, crimson grip & jade pommel -->
+                <path d="M20 20Q32 16 44 20L40 24H24Z" fill="#facc15" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="29.5" y="10" width="5" height="9" rx="1.5" fill="#b91c1c" stroke="#450a0a" stroke-width="1.5"/>
+                <circle cx="32" cy="8.5" r="3.5" fill="#facc15" stroke="#78350f" stroke-width="1.6"/>
+                <circle cx="32" cy="8.5" r="1.7" fill="#10b981"/>
+                <!-- Carved ancient boulder with glowing jade cracks -->
+                <path d="M10 57L15 41L25 37H39L49 42L54 57Z" fill="url(#obsRock)" stroke="#1c1917" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M22 44L28 49L26 55M42 45L37 50L40 55" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
             </svg>`;
         }
     },
@@ -556,57 +757,438 @@ const CHARACTERS = [
         },
         renderGoal() {
             return `
-            <svg class="tile-svg goal-svg" viewBox="0 0 64 64" fill="none">
-                <ellipse cx="32" cy="54" rx="20" ry="5" fill="#0c4a6e" opacity="0.3"/>
-                <rect x="12" y="28" width="40" height="24" rx="5" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
-                <path d="M12 28C12 18 20 14 32 14C44 14 52 18 52 28Z" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
-                <rect x="12" y="27" width="40" height="6" fill="#facc15" stroke="#78350f" stroke-width="1.8"/>
-                <rect x="27" y="25" width="10" height="12" rx="2" fill="#fde047" stroke="#78350f" stroke-width="2"/>
-                <circle cx="32" cy="31" r="2" fill="#451a03"/>
-                <path d="M18 11L15 6M32 9V4M46 11L49 6" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+            <svg class="tile-svg pirate-chest-svg" viewBox="0 0 64 64" fill="none">
+                <defs>
+                    <linearGradient id="pcWoodFront" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#9a3412"/>
+                        <stop offset="48%" stop-color="#7c2d12"/>
+                        <stop offset="100%" stop-color="#431407"/>
+                    </linearGradient>
+                    <linearGradient id="pcWoodSide" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#6b210b"/>
+                        <stop offset="100%" stop-color="#2c0b04"/>
+                    </linearGradient>
+                    <linearGradient id="pcLidTop" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ea580c"/>
+                        <stop offset="28%" stop-color="#9a3412"/>
+                        <stop offset="72%" stop-color="#7c2d12"/>
+                        <stop offset="100%" stop-color="#431407"/>
+                    </linearGradient>
+                    <linearGradient id="pcLidInside" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#78350f"/>
+                        <stop offset="45%" stop-color="#451a03"/>
+                        <stop offset="100%" stop-color="#1c0a02"/>
+                    </linearGradient>
+                    <linearGradient id="pcGold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fefce8"/>
+                        <stop offset="30%" stop-color="#fde047"/>
+                        <stop offset="68%" stop-color="#eab308"/>
+                        <stop offset="100%" stop-color="#92400e"/>
+                    </linearGradient>
+                    <linearGradient id="pcGoldDark" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#facc15"/>
+                        <stop offset="100%" stop-color="#78350f"/>
+                    </linearGradient>
+                    <linearGradient id="pcBeamGrad" x1="34" y1="36" x2="34" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+                        <stop offset="50%" stop-color="#fde047" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="pcInnerGlow" cx="50%" cy="60%" r="55%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="35%" stop-color="#fef08a" stop-opacity="0.9"/>
+                        <stop offset="75%" stop-color="#f59e0b" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- 3D Ground shadow + scattered gleaming gold coins around chest base -->
+                <ellipse cx="33" cy="56.5" rx="25" ry="5.5" fill="#082f49" opacity="0.4"/>
+                <ellipse cx="47" cy="55.5" rx="3.8" ry="1.8" fill="#facc15" stroke="#78350f" stroke-width="0.9"/>
+                <ellipse cx="52.5" cy="53.8" rx="3.2" ry="1.5" fill="#fde047" stroke="#78350f" stroke-width="0.9"/>
+                <ellipse cx="41.5" cy="56.8" rx="3.5" ry="1.6" fill="#fef08a" stroke="#92400e" stroke-width="0.9"/>
+                <ellipse cx="26" cy="57.2" rx="3.4" ry="1.5" fill="#facc15" stroke="#78350f" stroke-width="0.9"/>
+
+                <!-- OPEN LID (hinged firmly along back edge (8,31)->(43,25), sits behind treasure when open) -->
+                <g transform="translate(8, 31) rotate(-10)">
+                    <g class="chest-lid-open-anim">
+                        <g transform="rotate(10) translate(-8, -31)">
+                            <!-- Outer arched mahogany dome tilted back -->
+                            <path d="M8 31C2 22 2 11 9 8.5L42 3.5C47.5 3.5 50.5 9 50 14.5L43 25Z" fill="url(#pcLidTop)" stroke="#2c0b04" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Ornate gold-studded top ridge -->
+                            <path d="M9 8.5L42 3.5" stroke="url(#pcGold)" stroke-width="2.4" stroke-linecap="round"/>
+                            <!-- Dark recessed wooden underside of open lid with golden bounce-light & curved ribs -->
+                            <path d="M8 31L16 16L50 11L43 25Z" fill="url(#pcLidInside)" stroke="#2c0b04" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M12 24.5L46.5 19" stroke="#92400e" stroke-width="1.3" opacity="0.65"/>
+                            <path d="M26 28L33 13.5" stroke="#78350f" stroke-width="2" opacity="0.8"/>
+                            <!-- Left 3D arched end cap of open lid -->
+                            <path d="M8 31C2 23 2 11.5 9 8.5C13.5 7.5 16.5 11 16 16Z" fill="url(#pcWoodSide)" stroke="#2c0b04" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Heavy forged gold corner bands & front rim of open lid -->
+                            <path d="M9 8.5C13.5 7.5 16.5 11 16 16L8 31" stroke="url(#pcGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path d="M16 16L50 11" stroke="url(#pcGold)" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="M42 3.5C47.5 3.5 50.5 9 50 14.5" stroke="url(#pcGold)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                            <!-- Ruby clasp medallion on open lid lip -->
+                            <circle cx="33" cy="13.5" r="2.7" fill="url(#pcGold)" stroke="#78350f" stroke-width="1.1"/>
+                            <circle cx="33" cy="13.5" r="1.2" fill="#e11d48"/>
+                        </g>
+                    </g>
+                </g>
+
+                <!-- Inner dark 3D chest cavity -->
+                <path d="M8 31L43 25L56 32L21 38Z" fill="#1c0a02" stroke="#2c0b04" stroke-width="1.8" stroke-linejoin="round"/>
+
+                <!-- Overflowing Legendary Treasure Mound (coins, royal crown, gems, pearls) -->
+                <g class="chest-treasure">
+                    <!-- Golden Crown peeking from the center-back -->
+                    <path d="M29 27L30.5 21.5L33.5 24.5L36.5 20.5L39 24.5L42 21.8L41.5 27.5Z" fill="url(#pcGold)" stroke="#78350f" stroke-width="1.1" stroke-linejoin="round"/>
+                    <circle cx="36.5" cy="24.5" r="1.1" fill="#e11d48"/>
+                    <!-- Stacked gleaming gold coins -->
+                    <ellipse cx="19.5" cy="30" rx="4.5" ry="2.4" fill="#eab308" stroke="#78350f" stroke-width="0.9"/>
+                    <ellipse cx="27.5" cy="28" rx="5.2" ry="2.8" fill="#facc15" stroke="#78350f" stroke-width="0.9"/>
+                    <ellipse cx="36.5" cy="28.2" rx="5" ry="2.7" fill="#fde047" stroke="#92400e" stroke-width="0.9"/>
+                    <ellipse cx="45.5" cy="29.5" rx="4.6" ry="2.5" fill="#facc15" stroke="#78350f" stroke-width="0.9"/>
+                    <ellipse cx="16.5" cy="33" rx="4.2" ry="2.2" fill="#fde047" stroke="#78350f" stroke-width="0.9"/>
+                    <ellipse cx="25" cy="32.5" rx="5" ry="2.6" fill="#fef08a" stroke="#92400e" stroke-width="0.9"/>
+                    <ellipse cx="34" cy="31.8" rx="5" ry="2.6" fill="#fde047" stroke="#92400e" stroke-width="0.9"/>
+                    <ellipse cx="43.5" cy="32.2" rx="4.6" ry="2.4" fill="#fef08a" stroke="#92400e" stroke-width="0.9"/>
+                    <ellipse cx="50" cy="32" rx="3.4" ry="1.9" fill="#facc15" stroke="#78350f" stroke-width="0.9"/>
+                    <!-- Faceted Royal Gems: Ruby, Emerald, Sapphire, Amethyst -->
+                    <polygon points="23.5,27 26.8,29.8 23.5,32.6 20.2,29.8" fill="#e11d48" stroke="#881337" stroke-width="1"/>
+                    <polygon points="23.5,28 25.1,29.6 23.5,30.6 21.9,29.6" fill="#fda4af"/>
+                    <polygon points="32,26.2 35,28.8 32,31.4 29,28.8" fill="#10b981" stroke="#064e3b" stroke-width="1"/>
+                    <polygon points="32,27.1 33.4,28.6 32,29.6 30.6,28.6" fill="#a7f3d0"/>
+                    <polygon points="41.5,27 44.5,29.6 41.5,32.2 38.5,29.6" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1"/>
+                    <polygon points="41.5,27.9 42.9,29.4 41.5,30.4 40.1,29.4" fill="#e0f2fe"/>
+                    <circle cx="47.5" cy="31.2" r="2.2" fill="#a855f7" stroke="#581c87" stroke-width="0.9"/>
+                    <circle cx="46.9" cy="30.6" r="0.7" fill="#f3e8ff"/>
+                </g>
+
+                <!-- Radiant golden god-rays & diamond sparkles bursting out when opened -->
+                <g class="chest-beams">
+                    <polygon points="14,34 6,1 61,2 53,32 21,38" fill="url(#pcBeamGrad)"/>
+                    <polygon points="22,35 20,2 49,3 45,33" fill="url(#pcBeamGrad)" opacity="0.85"/>
+                    <ellipse cx="34" cy="31" rx="19" ry="8.5" fill="url(#pcInnerGlow)"/>
+                    <g class="chest-sparkles">
+                        <path d="M21 13L22.3 9.5L23.6 13L27.1 14.3L23.6 15.6L22.3 19.1L21 15.6L17.5 14.3Z" fill="#fef9c3"/>
+                        <path d="M36 6L37.8 1.5L39.6 6L44.1 7.8L39.6 9.6L37.8 14.1L36 9.6L31.5 7.8Z" fill="#ffffff"/>
+                        <path d="M50 14L51.3 10.5L52.6 14L56.1 15.3L52.6 16.6L51.3 20.1L50 16.6L46.5 15.3Z" fill="#fde047"/>
+                        <circle cx="29" cy="19.5" r="1.5" fill="#ffffff"/>
+                        <circle cx="44" cy="19" r="1.5" fill="#fef08a"/>
+                    </g>
+                </g>
+
+                <!-- 3D Forged-Gold & Mahogany Chest Base -->
+                <g class="chest-base">
+                    <!-- Left 3D shaded side wall -->
+                    <path d="M8 31L21 38L21.5 55.5L9.5 48.5Z" fill="url(#pcWoodSide)" stroke="#2c0b04" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="8.6" y1="37" x2="21.2" y2="44.2" stroke="#1c0a02" stroke-width="1.3" opacity="0.75"/>
+                    <line x1="9.1" y1="43" x2="21.4" y2="50" stroke="#1c0a02" stroke-width="1.3" opacity="0.75"/>
+                    <!-- Left brass carry ring -->
+                    <ellipse cx="14.5" cy="43" rx="2.3" ry="3" stroke="url(#pcGold)" stroke-width="1.6" fill="none"/>
+
+                    <!-- Wide front mahogany wall -->
+                    <path d="M21 38L56 32L54.8 49.5L21.5 55.5Z" fill="url(#pcWoodFront)" stroke="#2c0b04" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="21.2" y1="44.2" x2="55.5" y2="38.2" stroke="#2c0b04" stroke-width="1.3" opacity="0.7"/>
+                    <line x1="21.4" y1="50" x2="55.1" y2="44" stroke="#2c0b04" stroke-width="1.3" opacity="0.7"/>
+
+                    <!-- Heavy Forged Gold Corner Armor Brackets & Base Trim -->
+                    <path d="M18 36.4L24 37.5L24.3 55L18.5 53.8Z" fill="url(#pcGold)" stroke="#78350f" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M51.5 32.7L56 32L54.8 49.5L50.5 50.2Z" fill="url(#pcGold)" stroke="#78350f" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M9.5 48.5L21.5 55.5L54.8 49.5" stroke="url(#pcGoldDark)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 31L21 38L56 32" stroke="url(#pcGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Studded gold rivets -->
+                    <circle cx="21.2" cy="41.5" r="1.2" fill="#78350f"/><circle cx="21.4" cy="51.2" r="1.2" fill="#78350f"/>
+                    <circle cx="53.3" cy="36.5" r="1.2" fill="#78350f"/><circle cx="52.6" cy="46.2" r="1.2" fill="#78350f"/>
+
+                    <!-- Ornate Pirate Skull-Crest Lock Shield & Pull Ring -->
+                    <path d="M34.5 35.2L43.5 33.7L43.2 43.2C43.1 45.4 41 47 38.8 47.4C36.6 47.7 34.5 46.5 34.5 44.3Z" fill="url(#pcGold)" stroke="#78350f" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- Mini pirate skull emblem on lock -->
+                    <circle cx="38.9" cy="39.5" r="2.6" fill="#fefce8" stroke="#78350f" stroke-width="0.9"/>
+                    <circle cx="38" cy="39.2" r="0.65" fill="#451a03"/><circle cx="39.8" cy="39.2" r="0.65" fill="#451a03"/>
+                    <path d="M38 41.2H39.8" stroke="#451a03" stroke-width="0.9" stroke-linecap="round"/>
+                    <!-- Heavy golden pull ring -->
+                    <ellipse cx="38.9" cy="45.2" rx="3.6" ry="2.7" stroke="url(#pcGold)" stroke-width="1.9" fill="none"/>
+
+                    <!-- Dangling Royal Ruby & Emerald Gold-Chain Pendants spilling over front edge -->
+                    <g class="chest-drape-chains">
+                        <path d="M29 36.8V48.5" stroke="#fde047" stroke-width="1.7" stroke-dasharray="1.6 1.2" stroke-linecap="round"/>
+                        <circle cx="29" cy="43" r="2.6" fill="url(#pcGold)" stroke="#78350f" stroke-width="0.9"/>
+                        <circle cx="29" cy="43" r="1.4" fill="#e11d48"/>
+                        <path d="M48.5 33.5V45.5" stroke="#fde047" stroke-width="1.6" stroke-dasharray="1.6 1.2" stroke-linecap="round"/>
+                        <circle cx="48.5" cy="39.8" r="2.4" fill="url(#pcGold)" stroke="#78350f" stroke-width="0.9"/>
+                        <circle cx="48.5" cy="39.8" r="1.3" fill="#10b981"/>
+                    </g>
+                </g>
+
+                <!-- CLOSED LID (hinged along the exact same back edge (8,31)->(43,25), covers treasure when closed) -->
+                <g transform="translate(8, 31) rotate(-10)">
+                    <g class="chest-lid-closed-anim">
+                        <g transform="rotate(10) translate(-8, -31)">
+                            <!-- Main curved 3D mahogany barrel-vault roof -->
+                            <path d="M8 31C8 20.5 12.5 16 19 15L47 10.5C53 10.2 56 20.5 56 32L21 38Z" fill="url(#pcLidTop)" stroke="#2c0b04" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Left 3D arched end cap (shaded for depth) -->
+                            <path d="M8 31C8 20.5 12.5 16 17 16.5C20 17 21 24.5 21 38Z" fill="url(#pcWoodSide)" stroke="#2c0b04" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Sunlit curved wood bevel highlight -->
+                            <path d="M19 22.5L52 17" stroke="#fed7aa" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                            <!-- Three Curved Forged-Gold Straps over the dome -->
+                            <path d="M16 16.4C19.5 17 21 24.5 21 38" stroke="#78350f" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+                            <path d="M16 16.4C19.5 17 21 24.5 21 38" stroke="url(#pcGold)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                            <path d="M32 13.4C35.8 14 38 22 38.5 35" stroke="#78350f" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                            <path d="M32 13.4C35.8 14 38 22 38.5 35" stroke="url(#pcGold)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                            <path d="M47 10.8C51.5 11.2 54.5 20.5 54.5 32" stroke="#78350f" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+                            <path d="M47 10.8C51.5 11.2 54.5 20.5 54.5 32" stroke="url(#pcGold)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                            <!-- Front lower golden trim & jeweled clasp tongue -->
+                            <path d="M8 31L21 38L56 32" stroke="url(#pcGold)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="35.8" y="32" width="5.8" height="5.8" rx="1.4" transform="rotate(-10 38.7 34.9)" fill="url(#pcGold)" stroke="#78350f" stroke-width="1.4"/>
+                            <circle cx="38.8" cy="34.9" r="1.4" fill="#e11d48"/>
+                        </g>
+                    </g>
+                </g>
             </svg>`;
         },
         renderObstacle(variant = 0) {
-            const v = variant % 4;
+            const v = variant % 5;
             if (v === 0) {
-                // Shipwreck hull
+                // Variant 0: Grand Sunken Pirate Galleon Wreck (billowing sail + glowing lantern + bubbles)
                 return `
                 <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                    <path d="M8 40L16 52H48L56 36L40 40L36 32L24 38Z" fill="#78350f" stroke="#451a03" stroke-width="2.5" stroke-linejoin="round"/>
-                    <line x1="28" y1="36" x2="22" y2="12" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M23 15L42 20L27 29Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
-                    <circle cx="24" cy="45" r="2.5" fill="#38bdf8"/>
-                    <circle cx="36" cy="45" r="2.5" fill="#38bdf8"/>
+                    <defs>
+                        <linearGradient id="pkHull" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#92400e"/>
+                            <stop offset="60%" stop-color="#78350f"/>
+                            <stop offset="100%" stop-color="#451a03"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Golden seabed sand mound -->
+                    <path d="M5 57Q18 50 32 52Q46 50 59 57Z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>
+                    <!-- Broken mast & billowing tattered pirate sail -->
+                    <line x1="27" y1="36" x2="21" y2="8" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/>
+                    <line x1="12" y1="15" x2="36" y2="11" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
+                    <g class="obs-sail-wave">
+                        <path d="M14 15L35 11C39 18 37 25 31 30L25 27L20 31C16 25 14 20 14 15Z" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="25" cy="20" r="2.6" fill="#334155"/>
+                        <path d="M22 24L28 22M22 22L28 24" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
+                    </g>
+                    <!-- Multi-deck galleon hull with gold trim -->
+                    <path d="M7 38L14 54H50L58 34L44 37L41 30H24L19 37Z" fill="url(#pkHull)" stroke="#291002" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M9 41H55" stroke="#facc15" stroke-width="2.2"/>
+                    <!-- Glowing aqua portholes & warm stern lantern -->
+                    <circle cx="21" cy="46" r="2.7" fill="#38bdf8" stroke="#facc15" stroke-width="1.3"/>
+                    <circle cx="32" cy="46" r="2.7" fill="#38bdf8" stroke="#facc15" stroke-width="1.3"/>
+                    <circle cx="43" cy="46" r="2.7" fill="#38bdf8" stroke="#facc15" stroke-width="1.3"/>
+                    <circle class="obs-glow-pulse" cx="54" cy="31" r="3.4" fill="#fef08a" stroke="#b45309" stroke-width="1.3"/>
+                    <!-- Rising bubbles -->
+                    <g class="obs-rise-b">
+                        <circle cx="46" cy="18" r="2.2" fill="#e0f2fe" opacity="0.85"/>
+                        <circle cx="51" cy="11" r="1.5" fill="#bae6fd" opacity="0.8"/>
+                    </g>
                 </svg>`;
             }
             if (v === 1) {
-                // Sunken locked chest
+                // Variant 1: Giant Kraken Tentacles Wrapping Golden Anchor
                 return `
                 <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                    <rect x="14" y="26" width="36" height="24" rx="4" fill="#7c2d12" stroke="#431407" stroke-width="2.5"/>
-                    <path d="M14 28H50" stroke="#94a3b8" stroke-width="4"/>
-                    <rect x="28" y="24" width="8" height="10" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-                    <path d="M16 50C20 44 24 44 24 50M42 50C44 43 48 43 50 50" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="pkAnchor" x1="12" y1="8" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fde047"/>
+                            <stop offset="50%" stop-color="#d97706"/>
+                            <stop offset="100%" stop-color="#78350f"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Seabed rock & pearl -->
+                    <path d="M8 57L14 47H50L56 57Z" fill="#334155" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Heavy Golden-Bronze Ship Anchor -->
+                    <circle cx="32" cy="13" r="5" stroke="url(#pkAnchor)" stroke-width="3.6"/>
+                    <line x1="32" y1="18" x2="32" y2="51" stroke="url(#pkAnchor)" stroke-width="4.6" stroke-linecap="round"/>
+                    <line x1="20" y1="25" x2="44" y2="25" stroke="url(#pkAnchor)" stroke-width="4.2" stroke-linecap="round"/>
+                    <path d="M13 38C13 49 21 53 32 53C43 53 51 49 51 38" stroke="url(#pkAnchor)" stroke-width="4.4" stroke-linecap="round"/>
+                    <polygon points="9,38 17,33 16,42" fill="#facc15" stroke="#78350f" stroke-width="1.4"/>
+                    <polygon points="55,38 47,33 48,42" fill="#facc15" stroke="#78350f" stroke-width="1.4"/>
+                    <!-- Living swaying Kraken Tentacles -->
+                    <g class="obs-kraken-l">
+                        <path d="M15 53C9 44 10 31 18 24C21 21 16 14 11 16" stroke="#7e22ce" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+                        <path d="M15 53C9 44 10 31 18 24C21 21 16 14 11 16" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                        <circle cx="14" cy="40" r="1.5" fill="#fde047"/><circle cx="15" cy="31" r="1.5" fill="#fde047"/>
+                    </g>
+                    <g class="obs-kraken-r">
+                        <path d="M49 53C55 43 53 29 45 22C42 19 48 11 53 14" stroke="#9333ea" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+                        <path d="M49 53C55 43 53 29 45 22C42 19 48 11 53 14" stroke="#e879f9" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                        <circle cx="50" cy="40" r="1.5" fill="#fde047"/><circle cx="49" cy="31" r="1.5" fill="#fde047"/>
+                    </g>
+                    <circle class="obs-glow-pulse" cx="32" cy="52" r="3.6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.5"/>
                 </svg>`;
             }
             if (v === 2) {
-                // Vibrant coral reef
+                // Variant 2: Luminous Crystal Coral Reef & Darting Clownfish
                 return `
                 <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                    <path d="M32 52V20M32 34L20 22M32 28L44 18M24 52V36L16 30M40 52V34L49 28" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/>
-                    <path d="M32 52V22M32 34L20 22M32 28L44 18" stroke="#fda4af" stroke-width="2" stroke-linecap="round"/>
-                    <ellipse cx="32" cy="53" rx="18" ry="4" fill="#0369a1" opacity="0.35"/>
+                    <!-- Sand & seabed rock -->
+                    <path d="M6 57Q20 49 32 51Q44 49 58 57Z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>
+                    <!-- Swaying emerald kelp behind -->
+                    <g class="obs-kelp-sway">
+                        <path d="M16 52Q10 38 17 24Q21 16 15 10" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        <path d="M48 52Q54 38 47 26Q43 18 49 12" stroke="#22c55e" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+                    </g>
+                    <!-- Vibrant pink & violet branching corals -->
+                    <path d="M32 53V17M32 34L19 22M32 28L45 16M24 53V36L14 29M40 53V35L51 27" stroke="#e11d48" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M32 53V18M32 34L19 22M32 28L45 16M24 53V36L14 29M40 53V35L51 27" stroke="#fb7185" stroke-width="4.2" stroke-linecap="round"/>
+                    <!-- Glowing cyan crystal sea-anemone cluster -->
+                    <path d="M23 53C23 44 28 42 32 42C36 42 41 44 41 53Z" fill="#06b6d4" stroke="#0c4a6e" stroke-width="1.8"/>
+                    <circle cx="27" cy="46" r="1.6" fill="#fef08a"/><circle cx="32" cy="44" r="1.8" fill="#fef08a"/><circle cx="37" cy="46" r="1.6" fill="#fef08a"/>
+                    <!-- Playful darting clownfish -->
+                    <g class="obs-reef-fish">
+                        <path d="M16 20L10 16V24Z" fill="#f97316"/>
+                        <ellipse cx="22" cy="20" rx="6.5" ry="3.8" fill="#fb923c" stroke="#9a3412" stroke-width="1.2"/>
+                        <path d="M20 16.5V23.5M24.5 17V23" stroke="#ffffff" stroke-width="2"/>
+                        <circle cx="26" cy="19.2" r="1" fill="#0f172a"/>
+                    </g>
                 </svg>`;
             }
-            // Rusty anchor
+            if (v === 3) {
+                // Variant 3: Sunken Treasure Chest Spilling Gold & Pulsing Light Rays
+                return `
+                <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <linearGradient id="pkChestGlow" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#fde047" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#fef9c3" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Golden treasure light beams rising from cracked lid -->
+                    <g class="obs-chest-glow">
+                        <polygon points="18,30 8,6 32,26" fill="url(#pkChestGlow)"/>
+                        <polygon points="24,28 32,3 40,28" fill="url(#pkChestGlow)"/>
+                        <polygon points="32,26 56,6 46,30" fill="url(#pkChestGlow)"/>
+                    </g>
+                    <!-- Sand & spilled coins -->
+                    <path d="M6 57Q20 50 32 52Q44 50 58 57Z" fill="#fcd34d" stroke="#b45309" stroke-width="1.5"/>
+                    <!-- Cracked open lid -->
+                    <path d="M11 29C11 19 20 15 32 15C44 15 53 19 53 29Z" fill="#92400e" stroke="#451a03" stroke-width="2.2"/>
+                    <path d="M18 17V29M46 17V29" stroke="#facc15" stroke-width="3.2"/>
+                    <!-- Pile of gleaming gold coins & jewels peeking out -->
+                    <circle cx="22" cy="29" r="3.5" fill="#fde047" stroke="#92400e" stroke-width="1.2"/>
+                    <circle cx="29" cy="28" r="4" fill="#facc15" stroke="#92400e" stroke-width="1.2"/>
+                    <polygon points="36,24 40,29 36,33 32,29" fill="#f43f5e" stroke="#881337" stroke-width="1.2"/>
+                    <circle cx="43" cy="29" r="3.5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2"/>
+                    <!-- Heavy banded chest base -->
+                    <rect x="12" y="31" width="40" height="23" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2.2"/>
+                    <rect x="12" y="31" width="40" height="5" fill="#facc15" stroke="#78350f" stroke-width="1.5"/>
+                    <rect x="27" y="30" width="10" height="11" rx="2" fill="#fde047" stroke="#78350f" stroke-width="1.8"/>
+                    <circle cx="32" cy="35.5" r="2" fill="#451a03"/>
+                    <!-- Spilled coins in front -->
+                    <circle cx="15" cy="54" r="2.8" fill="#fde047" stroke="#92400e" stroke-width="1"/>
+                    <circle cx="49" cy="54" r="2.8" fill="#fde047" stroke="#92400e" stroke-width="1"/>
+                </svg>`;
+            }
+            // Variant 4: Sunken Atlantis Pillar & Glowing Golden Trident
             return `
             <svg class="tile-svg" viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="14" r="5" stroke="#475569" stroke-width="3.5"/>
-                <line x1="32" y1="19" x2="32" y2="50" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
-                <line x1="22" y1="26" x2="42" y2="26" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
-                <path d="M14 38C14 48 22 52 32 52C42 52 50 48 50 38" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
-                <polygon points="11,38 18,34 17,42" fill="#475569"/>
-                <polygon points="53,38 46,34 47,42" fill="#475569"/>
+                <defs>
+                    <linearGradient id="pkMarble" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#94a3b8"/>
+                        <stop offset="50%" stop-color="#e0f2fe"/>
+                        <stop offset="100%" stop-color="#64748b"/>
+                    </linearGradient>
+                    <linearGradient id="pkTrident" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fef9c3"/>
+                        <stop offset="50%" stop-color="#facc15"/>
+                        <stop offset="100%" stop-color="#b45309"/>
+                    </linearGradient>
+                </defs>
+                <!-- Glowing Atlantis Golden Trident rising behind/above marble pillar -->
+                <g class="obs-trident-glow">
+                    <line x1="32" y1="7" x2="32" y2="42" stroke="url(#pkTrident)" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M21 15V22C21 26 26 28 32 28C38 28 43 26 43 22V15" stroke="url(#pkTrident)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    <polygon points="32,3 35.5,11 28.5,11" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+                    <polygon points="21,10 24,17 18,17" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+                    <polygon points="43,10 46,17 40,17" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+                    <circle cx="32" cy="28" r="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3"/>
+                </g>
+                <!-- Carved Atlantis stone altar & fluted column base -->
+                <rect x="19" y="34" width="26" height="17" rx="2" fill="url(#pkMarble)" stroke="#334155" stroke-width="2"/>
+                <line x1="26" y1="36" x2="26" y2="49" stroke="#64748b" stroke-width="1.6"/>
+                <line x1="38" y1="36" x2="38" y2="49" stroke="#64748b" stroke-width="1.6"/>
+                <rect x="15" y="31" width="34" height="5" rx="2" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8"/>
+                <rect x="13" y="50" width="38" height="7" rx="2.5" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                <!-- Swaying sea vine -->
+                <g class="obs-kelp-sway">
+                    <path d="M17 52Q13 43 19 36" stroke="#10b981" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </g>
+            </svg>`;
+        },
+        renderGhostShip() {
+            return `
+            <svg class="ghost-ship-svg" viewBox="0 0 136 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gsHull" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#475569"/>
+                        <stop offset="55%" stop-color="#334155"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                    <linearGradient id="gsSail" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#94a3b8"/>
+                        <stop offset="100%" stop-color="#475569"/>
+                    </linearGradient>
+                    <linearGradient id="gsWave" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#334155"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Random Lightning Strike from storm sky -->
+                <g class="ghost-lightning" opacity="0">
+                    <path d="M98 0L84 22H95L78 48L104 22H92L108 0Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M36 2L28 18H36L24 36" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Back stormy wave -->
+                <g class="ghost-wave-back">
+                    <path d="M2 62Q18 51 34 59T68 57T102 59T134 57V72H2Z" fill="#1e293b" opacity="0.9"/>
+                </g>
+
+                <!-- Rocking Haunted Ghost Galleon -->
+                <g class="ghost-ship-hull">
+                    <!-- Bowsprit & dark masts -->
+                    <line x1="106" y1="43" x2="128" y2="33" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="48" y1="44" x2="48" y2="10" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="84" y1="44" x2="84" y2="6" stroke="#1e293b" stroke-width="3.4" stroke-linecap="round"/>
+                    <!-- Crossbeams -->
+                    <line x1="30" y1="18" x2="64" y2="18" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="65" y1="15" x2="104" y2="15" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+                    <!-- Tattered spectral gray sails -->
+                    <path d="M32 18H62C65 26 63 34 56 39L50 35L44 40L38 36L32 39C29 31 29 24 32 18Z" fill="url(#gsSail)" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" opacity="0.9"/>
+                    <path d="M67 15H101C105 24 103 33 96 40L88 35L81 41L74 36L67 39C64 30 64 22 67 15Z" fill="url(#gsSail)" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" opacity="0.92"/>
+                    <!-- Ghostly skull emblem on main sail -->
+                    <circle cx="84" cy="25" r="4" fill="#1e293b" opacity="0.75"/>
+                    <circle cx="82.6" cy="24.5" r="0.9" fill="#5eead4"/><circle cx="85.4" cy="24.5" r="0.9" fill="#5eead4"/>
+                    <!-- Ragged top flags -->
+                    <path d="M48 10L36 12L42 15L48 14Z" fill="#475569"/>
+                    <path d="M84 6L70 8L77 11L84 10Z" fill="#475569"/>
+                    <!-- High stern castle & dark moody galleon hull -->
+                    <path d="M12 36L24 35L28 43H104L118 39L108 58H24L12 36Z" fill="url(#gsHull)" stroke="#020617" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M16 44H112" stroke="#64748b" stroke-width="2"/>
+                    <!-- Spectral green glowing cabin windows & ghost lantern -->
+                    <rect x="20" y="38" width="5" height="5" rx="1" fill="#5eead4" opacity="0.9"/>
+                    <circle cx="42" cy="50" r="2.6" fill="#5eead4" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="58" cy="50" r="2.6" fill="#5eead4" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="74" cy="50" r="2.6" fill="#5eead4" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="90" cy="50" r="2.6" fill="#5eead4" stroke="#0f172a" stroke-width="1.2"/>
+                    <circle cx="13" cy="31" r="3" fill="#99f6e4" stroke="#0f766e" stroke-width="1.2"/>
+                </g>
+
+                <!-- Front rough crashing stormy waves with white foam -->
+                <g class="ghost-wave-front">
+                    <path d="M0 64Q16 53 32 62T66 60T100 63T136 59V74H0Z" fill="url(#gsWave)"/>
+                    <path d="M4 62Q16 54 30 61M48 61Q62 54 76 61M94 62Q110 55 128 61" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+                </g>
+
+                <!-- Rolling moody fog clouds (periodically clear so the ship is clearly visible) -->
+                <g class="ghost-fog-1">
+                    <path d="M8 46Q18 34 36 38Q48 28 66 36Q80 32 90 44Q96 52 80 54H16Q2 54 8 46Z" fill="#cbd5e1"/>
+                </g>
+                <g class="ghost-fog-2">
+                    <path d="M46 32Q58 20 76 24Q92 16 108 26Q122 24 126 36Q130 44 114 45H54Q40 44 46 32Z" fill="#94a3b8"/>
+                </g>
             </svg>`;
         }
     }

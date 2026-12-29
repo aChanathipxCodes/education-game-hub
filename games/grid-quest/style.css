@@ -479,16 +479,50 @@ body.theme-ninja .stage-backdrop::after {
 
 .grid-board {
     position: relative;
+    z-index: 5;
     width: min(100%, 440px);
     aspect-ratio: 1 / 1;
     max-height: 100%;
     overflow: visible;
     display: grid;
-    grid-template-columns: repeat(var(--cols, 4), 1fr);
-    grid-template-rows: repeat(var(--rows, 4), 1fr);
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 4), minmax(0, 1fr));
     gap: 5px;
     padding: 8px;
     border-radius: 20px;
+}
+
+/* 5★ Captain Jack 3D Orbital Golden Coin Vortex Layers (Front & Behind the Grid Board) */
+.coin-vortex-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.coin-vortex-back {
+    z-index: 2;
+}
+
+.coin-vortex-front {
+    z-index: 25;
+}
+
+.vortex-coin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.vortex-coin svg {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 .cell {
@@ -585,7 +619,7 @@ body.theme-pirate .cell.is-step-active::after {
     filter: brightness(1.2) drop-shadow(0 0 12px rgba(250, 204, 21, 1));
 }
 
-body.theme-pirate .cell .tile-svg,
+body.theme-pirate .cell:not(.is-obstacle) .tile-svg,
 body.theme-pirate .cell .cell-arrow {
     position: relative;
     z-index: 2;
@@ -615,10 +649,521 @@ body.theme-pirate .cell.has-arrow .cell-arrow {
 }
 
 .cell.is-obstacle .tile-svg {
-    width: 108%;
-    height: 108%;
+    position: absolute;
+    left: 50%;
+    bottom: -2%;
+    transform: translateX(-50%);
+    width: 106%;
+    height: 106%;
+    pointer-events: none;
     filter:
         drop-shadow(0 0 2px rgba(255, 255, 255, 0.9)) drop-shadow(0 5px 7px rgba(15, 23, 42, 0.42));
+}
+
+/* Rarity-scaled obstacle sizing & visual FX (3★ → 5★) */
+body.theme-ninja .cell.is-obstacle {
+    z-index: 4;
+}
+
+body.theme-ninja .cell.is-obstacle .tile-svg {
+    width: 126%;
+    height: 126%;
+    bottom: -12%;
+    animation: none;
+    filter: drop-shadow(0 5px 7px rgba(15, 23, 42, 0.55));
+}
+
+body.theme-dragon .cell.is-obstacle,
+body.theme-pirate .cell.is-obstacle {
+    z-index: 4;
+}
+
+body.theme-dragon .cell.is-obstacle::before {
+    content: "";
+    position: absolute;
+    inset: 4% -6% -4%;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.65) 0%, rgba(239, 68, 68, 0.3) 55%, transparent 76%);
+    pointer-events: none;
+    animation: obs-aura-pulse 2.6s ease-in-out infinite;
+}
+
+body.theme-dragon .cell.is-obstacle::after {
+    content: "✦";
+    position: absolute;
+    left: 2%;
+    top: -12%;
+    font-size: 0.9rem;
+    color: #fef08a;
+    text-shadow: 0 0 8px #f97316, 0 0 12px #fde047;
+    pointer-events: none;
+    z-index: 5;
+    animation: obs-ocean-bubble 3s ease-in-out infinite;
+}
+
+body.theme-dragon .cell.is-obstacle .tile-svg {
+    width: 130%;
+    height: 130%;
+    bottom: -14%;
+    pointer-events: none;
+    filter:
+        drop-shadow(0 0 6px rgba(250, 204, 21, 0.78)) drop-shadow(0 7px 9px rgba(120, 53, 15, 0.5));
+}
+
+body.theme-dragon .obs-dragon-living {
+    transform-origin: 32px 46px;
+    animation: obs-dragon-breathe 4.2s ease-in-out infinite;
+}
+
+body.theme-dragon .obs-dragon-head {
+    transform-origin: 24px 16px;
+    animation: obs-dragon-look 4.2s ease-in-out infinite;
+}
+
+body.theme-dragon .obs-dragon-eye {
+    transform-origin: 35px 13.5px;
+    animation: obs-dragon-blink 3.4s infinite;
+}
+
+body.theme-dragon .obs-cloud-1 {
+    animation: obs-cloud-drift-r 6s ease-in-out infinite;
+}
+
+body.theme-dragon .obs-cloud-2 {
+    animation: obs-cloud-drift-l 7.2s ease-in-out infinite;
+}
+
+body.theme-dragon .obs-brazier-svg.fx-sway .obs-brazier-flame {
+    transform-origin: 32px 32px;
+    animation: obs-flame-dance 1.3s ease-in-out infinite;
+}
+
+body.theme-dragon .obs-brazier-svg.fx-flare .obs-brazier-flame {
+    transform-origin: 32px 32px;
+    animation: obs-flame-flare 1.15s ease-out forwards;
+}
+
+body.theme-dragon .obs-lantern-l {
+    transform-origin: 22px 28px;
+    animation: obs-lantern-sway 2.8s ease-in-out infinite;
+}
+
+body.theme-dragon .obs-lantern-r {
+    transform-origin: 42px 28px;
+    animation: obs-lantern-sway 2.8s ease-in-out infinite -0.7s;
+}
+
+body.theme-dragon .obs-sword-aura {
+    animation: obs-sword-rise 2.4s ease-in-out infinite;
+}
+
+body.theme-pirate .cell.is-obstacle::before {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.58) 0%, rgba(56, 189, 248, 0.42) 55%, transparent 78%);
+    pointer-events: none;
+    animation: obs-aura-pulse 2.4s ease-in-out infinite;
+}
+
+body.theme-pirate .cell.is-obstacle::after {
+    content: "✦";
+    position: absolute;
+    right: -4%;
+    top: -14%;
+    font-size: 1rem;
+    color: #fef08a;
+    text-shadow: 0 0 7px #38bdf8, 0 0 12px #fde047;
+    pointer-events: none;
+    z-index: 5;
+    animation: obs-ocean-bubble 2.8s ease-in-out infinite;
+}
+
+body.theme-pirate .cell.is-obstacle .tile-svg {
+    position: absolute;
+    left: 50%;
+    bottom: -14%;
+    transform: translateX(-50%);
+    width: 138%;
+    height: 138%;
+    z-index: 2;
+    pointer-events: none;
+    filter:
+        drop-shadow(0 0 8px rgba(125, 211, 252, 0.9)) drop-shadow(0 0 12px rgba(250, 204, 21, 0.5)) drop-shadow(0 8px 10px rgba(8, 47, 73, 0.52));
+}
+
+body.theme-pirate .obs-sail-wave {
+    transform-origin: 22px 15px;
+    animation: obs-sail-billow 2.8s ease-in-out infinite;
+}
+
+body.theme-pirate .obs-rise-b {
+    animation: obs-ocean-bubble 2.6s ease-in-out infinite;
+}
+
+body.theme-pirate .obs-kraken-l {
+    transform-origin: 15px 52px;
+    animation: obs-kraken-wave 2.6s ease-in-out infinite;
+}
+
+body.theme-pirate .obs-kraken-r {
+    transform-origin: 49px 52px;
+    animation: obs-kraken-wave 2.6s ease-in-out infinite -1.3s;
+}
+
+body.theme-pirate .obs-kelp-sway {
+    transform-origin: 32px 54px;
+    animation: obs-kelp-move 3s ease-in-out infinite;
+}
+
+body.theme-pirate .obs-reef-fish {
+    animation: obs-reef-swim 4.4s ease-in-out infinite;
+}
+
+body.theme-pirate .obs-chest-glow,
+body.theme-pirate .obs-glow-pulse {
+    animation: obs-chest-pulse 2.2s ease-in-out infinite;
+}
+
+body.theme-pirate .obs-trident-glow {
+    transform-origin: 32px 26px;
+    animation: obs-trident-shine 2.8s ease-in-out infinite;
+}
+
+/* 5★ Exclusive 2-Cell Haunted Ghost Ship */
+body.theme-pirate .cell.is-ghost-anchor {
+    z-index: 6;
+}
+
+body.theme-pirate .cell.is-ghost-anchor::before,
+body.theme-pirate .cell.is-ghost-anchor::after,
+body.theme-pirate .cell.is-ghost-paired::before,
+body.theme-pirate .cell.is-ghost-paired::after {
+    display: none;
+}
+
+.ghost-ship-svg {
+    position: absolute;
+    left: -4%;
+    bottom: -10%;
+    width: calc(208% + 5px);
+    height: 136%;
+    z-index: 6;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 8px 12px rgba(2, 6, 23, 0.65));
+}
+
+.ghost-ship-hull {
+    transform-origin: 68px 54px;
+    animation: ghost-ship-rock 2.2s ease-in-out infinite;
+}
+
+.ghost-wave-back {
+    animation: ghost-wave-surge 2.2s ease-in-out infinite;
+}
+
+.ghost-wave-front {
+    animation: ghost-wave-surge 1.8s ease-in-out infinite reverse;
+}
+
+.ghost-fog-1 {
+    animation: ghost-fog-pass-1 6.4s ease-in-out infinite;
+}
+
+.ghost-fog-2 {
+    animation: ghost-fog-pass-2 7.6s ease-in-out infinite;
+}
+
+.ghost-ship-svg.fx-lightning {
+    animation: ghost-flash-ship 0.55s ease-out;
+}
+
+.ghost-ship-svg.fx-lightning .ghost-lightning {
+    animation: ghost-bolt-strike 0.55s ease-out forwards;
+}
+
+@keyframes obs-ninja-glow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 3px rgba(253, 224, 71, 0.45)) drop-shadow(0 5px 7px rgba(15, 23, 42, 0.55));
+    }
+    50% {
+        filter:
+            drop-shadow(0 0 9px rgba(253, 224, 71, 0.9)) drop-shadow(0 5px 8px rgba(15, 23, 42, 0.65));
+    }
+}
+
+@keyframes obs-aura-pulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes obs-dragon-breathe {
+    0%, 55%, 100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    28% {
+        transform: translateY(-0.8px) scale(1.015, 1.02);
+    }
+    68% {
+        transform: translateY(-1.8px) scale(1.03, 1.04) rotate(-2deg);
+    }
+    82% {
+        transform: translateY(0.5px) scale(1.02, 0.98) rotate(2deg);
+    }
+}
+
+@keyframes obs-dragon-look {
+    0%, 55%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    68% {
+        transform: translate(1.5px, -1.5px) rotate(-10deg);
+    }
+    82% {
+        transform: translate(2.5px, 0.5px) rotate(9deg);
+    }
+    92% {
+        transform: translate(0, 0) rotate(-2deg);
+    }
+}
+
+@keyframes obs-dragon-blink {
+    0%, 88%, 100% {
+        transform: scaleY(1);
+    }
+    93% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes obs-cloud-drift-r {
+    0%, 100% {
+        transform: translateX(-6px);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateX(18px);
+        opacity: 0.95;
+    }
+}
+
+@keyframes obs-cloud-drift-l {
+    0%, 100% {
+        transform: translateX(6px);
+        opacity: 0.65;
+    }
+    50% {
+        transform: translateX(-18px);
+        opacity: 0.92;
+    }
+}
+
+@keyframes obs-flame-dance {
+    0%, 100% {
+        transform: scale(1, 1) skewX(0deg);
+    }
+    35% {
+        transform: scale(0.95, 1.09) skewX(-5deg);
+    }
+    70% {
+        transform: scale(1.04, 0.96) skewX(5deg);
+    }
+}
+
+@keyframes obs-flame-flare {
+    0% {
+        transform: scale(1, 1);
+        filter: brightness(1);
+    }
+    30% {
+        transform: scale(1.18, 1.55) translateY(-3px);
+        filter: brightness(1.45) drop-shadow(0 0 8px #fde047);
+    }
+    65% {
+        transform: scale(1.06, 1.25) translateY(-1px);
+        filter: brightness(1.2);
+    }
+    100% {
+        transform: scale(1, 1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes obs-lantern-sway {
+    0%, 100% {
+        transform: rotate(-7deg);
+    }
+    50% {
+        transform: rotate(7deg);
+    }
+}
+
+@keyframes obs-sword-rise {
+    0% {
+        opacity: 0.25;
+        transform: translateY(4px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+    100% {
+        opacity: 0.25;
+        transform: translateY(4px);
+    }
+}
+
+@keyframes obs-sail-billow {
+    0%, 100% {
+        transform: skewX(0deg) scaleX(1);
+    }
+    50% {
+        transform: skewX(-6deg) scaleX(1.06);
+    }
+}
+
+@keyframes obs-kraken-wave {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(7deg);
+    }
+}
+
+@keyframes obs-kelp-move {
+    0%, 100% {
+        transform: skewX(-4deg);
+    }
+    50% {
+        transform: skewX(5deg);
+    }
+}
+
+@keyframes obs-reef-swim {
+    0%, 100% {
+        transform: translate(0, 0) scaleX(1);
+    }
+    45% {
+        transform: translate(18px, -4px) scaleX(1);
+    }
+    50% {
+        transform: translate(18px, -4px) scaleX(-1);
+    }
+    95% {
+        transform: translate(0, 2px) scaleX(-1);
+    }
+}
+
+@keyframes obs-chest-pulse {
+    0%, 100% {
+        opacity: 0.55;
+        filter: brightness(1);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.35);
+    }
+}
+
+@keyframes obs-trident-shine {
+    0%, 100% {
+        transform: translateY(0);
+        filter: drop-shadow(0 0 2px #fde047);
+    }
+    50% {
+        transform: translateY(-2.5px);
+        filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 10px #fde047);
+    }
+}
+
+@keyframes ghost-ship-rock {
+    0%, 100% {
+        transform: translateY(0) rotate(-6.5deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(6.5deg);
+    }
+}
+
+@keyframes ghost-wave-surge {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(4px, -2.5px);
+    }
+}
+
+@keyframes ghost-fog-pass-1 {
+    0%, 100% {
+        opacity: 0.72;
+        transform: translateX(-12px);
+    }
+    35%, 52% {
+        opacity: 0.08;
+        transform: translateX(18px);
+    }
+    78% {
+        opacity: 0.65;
+        transform: translateX(4px);
+    }
+}
+
+@keyframes ghost-fog-pass-2 {
+    0%, 100% {
+        opacity: 0.1;
+        transform: translateX(12px);
+    }
+    30% {
+        opacity: 0.62;
+        transform: translateX(-8px);
+    }
+    65%, 82% {
+        opacity: 0.06;
+        transform: translateX(-22px);
+    }
+}
+
+@keyframes ghost-bolt-strike {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    30% { opacity: 0.2; }
+    48% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes ghost-flash-ship {
+    0%, 100% {
+        filter: drop-shadow(0 8px 12px rgba(2, 6, 23, 0.65));
+    }
+    20%, 48% {
+        filter: brightness(1.65) drop-shadow(0 0 16px #7dd3fc);
+    }
+}
+
+@keyframes obs-ocean-bubble {
+    0% {
+        opacity: 0;
+        transform: translate(0, 14px) scale(0.6);
+    }
+    35% {
+        opacity: 1;
+        transform: translate(-3px, 2px) scale(1.05);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(4px, -14px) scale(0.7);
+    }
 }
 
 .cell.is-start {
@@ -678,6 +1223,309 @@ body.theme-pirate .cell.has-arrow .cell-arrow {
 
 .goal-svg {
     animation: goal-pulse 2.2s ease-in-out infinite;
+}
+
+.dragon-orb-svg {
+    animation: none;
+    overflow: visible;
+}
+
+/* 3★ Ninja Scroll Goal (no zoom pulse; unrolls every 3s) */
+.ninja-scroll-svg {
+    animation: none;
+    overflow: visible;
+}
+
+.ninja-scroll-svg .scroll-paper {
+    transform-origin: 32px 32px;
+    animation: ninja-scroll-paper 4.4s ease-in-out infinite;
+}
+
+.ninja-scroll-svg .scroll-rod-top {
+    animation: ninja-scroll-top 4.4s ease-in-out infinite;
+}
+
+.ninja-scroll-svg .scroll-rod-bottom {
+    animation: ninja-scroll-bottom 4.4s ease-in-out infinite;
+}
+
+@keyframes ninja-scroll-paper {
+    0%, 66%, 97%, 100% {
+        transform: scaleY(0.18);
+    }
+    75%, 88% {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes ninja-scroll-top {
+    0%, 66%, 97%, 100% {
+        transform: translateY(14px);
+    }
+    75%, 88% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes ninja-scroll-bottom {
+    0%, 66%, 97%, 100% {
+        transform: translateY(-14px);
+    }
+    75%, 88% {
+        transform: translateY(0);
+    }
+}
+
+/* 5★ Captain Jack 3D Treasure Chest Goal (no zoom pulse; hinged lid opens every ~3s, grand vortex every 3rd open) */
+.pirate-chest-svg {
+    width: 84%;
+    height: 84%;
+    animation: none;
+    overflow: visible;
+    filter: drop-shadow(0 5px 8px rgba(8, 47, 73, 0.45));
+}
+
+.pirate-chest-svg .chest-lid-closed-anim {
+    transform-origin: 0px 0px;
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+.pirate-chest-svg .chest-lid-open-anim {
+    transform-origin: 0px 0px;
+    opacity: 0;
+    transform: scaleY(0.16);
+}
+
+.pirate-chest-svg .chest-beams {
+    transform-origin: 34px 34px;
+    opacity: 0;
+}
+
+.pirate-chest-svg .chest-sparkles {
+    transform-origin: 36px 14px;
+    opacity: 0;
+}
+
+.pirate-chest-svg .chest-drape-chains {
+    opacity: 0;
+}
+
+/* Normal opening (1st & 2nd) */
+.pirate-chest-svg.fx-open .chest-lid-closed-anim {
+    animation: pirate-lid-closed-once 1.65s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-open .chest-lid-open-anim {
+    animation: pirate-lid-open-once 1.65s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-open .chest-beams {
+    animation: pirate-chest-beams-once 1.65s ease-out forwards;
+}
+
+.pirate-chest-svg.fx-open .chest-sparkles {
+    animation: pirate-chest-sparkles-once 1.65s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-open .chest-drape-chains {
+    animation: pirate-chest-chains-once 1.65s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-open .chest-treasure {
+    animation: pirate-chest-treasure-once 1.65s ease-in-out forwards;
+}
+
+/* Grand 3rd opening (stays open longer with golden surge while coins orbit the board!) */
+.pirate-chest-svg.fx-grand-open {
+    animation: pirate-chest-grand-aura 2.5s ease-out forwards;
+}
+
+.pirate-chest-svg.fx-grand-open .chest-lid-closed-anim {
+    animation: pirate-lid-closed-once 2.5s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-grand-open .chest-lid-open-anim {
+    animation: pirate-lid-open-once 2.5s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-grand-open .chest-beams {
+    animation: pirate-chest-beams-once 2.5s ease-out forwards;
+}
+
+.pirate-chest-svg.fx-grand-open .chest-sparkles {
+    animation: pirate-chest-sparkles-once 2.5s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-grand-open .chest-drape-chains {
+    animation: pirate-chest-chains-once 2.5s ease-in-out forwards;
+}
+
+.pirate-chest-svg.fx-grand-open .chest-treasure {
+    animation: pirate-chest-treasure-once 2.5s ease-in-out forwards;
+}
+
+@keyframes pirate-chest-grand-aura {
+    0%, 100% {
+        filter: drop-shadow(0 5px 8px rgba(8, 47, 73, 0.45));
+    }
+    25%, 70% {
+        filter: brightness(1.16) drop-shadow(0 0 16px rgba(254, 240, 138, 0.98));
+    }
+}
+
+@keyframes pirate-chest-chains-once {
+    0%, 12%, 88%, 100% {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    24%, 76% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pirate-lid-closed-once {
+    0%, 100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+    11% {
+        opacity: 1;
+        transform: scaleY(0.28);
+    }
+    13%, 84% {
+        opacity: 0;
+        transform: scaleY(0.18);
+    }
+    86% {
+        opacity: 1;
+        transform: scaleY(0.28);
+    }
+    95% {
+        opacity: 1;
+        transform: scaleY(1.03);
+    }
+}
+
+@keyframes pirate-lid-open-once {
+    0%, 10%, 87%, 100% {
+        opacity: 0;
+        transform: scaleY(0.16);
+    }
+    13% {
+        opacity: 1;
+        transform: scaleY(0.28);
+    }
+    26% {
+        opacity: 1;
+        transform: scaleY(1.05);
+    }
+    32%, 74% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+    84% {
+        opacity: 1;
+        transform: scaleY(0.25);
+    }
+}
+
+@keyframes pirate-chest-beams-once {
+    0%, 11%, 86%, 100% {
+        opacity: 0;
+        transform: scaleY(0.25) scaleX(0.75);
+    }
+    26% {
+        opacity: 1;
+        transform: scaleY(1.1) scaleX(1.08);
+    }
+    52% {
+        opacity: 0.92;
+        transform: scaleY(1.02) scaleX(1.02);
+    }
+    74% {
+        opacity: 0.96;
+        transform: scaleY(1.06) scaleX(1.04);
+    }
+}
+
+@keyframes pirate-chest-sparkles-once {
+    0%, 12%, 85%, 100% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.6);
+    }
+    28% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.1);
+    }
+    74% {
+        opacity: 0.92;
+        transform: translateY(-7px) scale(0.95);
+    }
+}
+
+@keyframes pirate-chest-treasure-once {
+    0%, 11%, 86%, 100% {
+        filter: brightness(1);
+    }
+    26%, 75% {
+        filter: brightness(1.42) drop-shadow(0 0 8px #fef08a);
+    }
+}
+
+.dragon-orb-svg.fx-sheen .orb-sheen {
+    animation: orb-sheen-sweep 0.9s ease-in-out forwards;
+}
+
+.dragon-orb-svg.fx-glow .orb-radiance {
+    transform-origin: 32px 27px;
+    animation: orb-glow-burst 1.15s ease-out forwards;
+}
+
+.dragon-orb-svg.fx-glow .orb-sphere {
+    animation: orb-bright-flash 1.15s ease-out forwards;
+}
+
+@keyframes orb-sheen-sweep {
+    0% {
+        opacity: 0;
+        transform: rotate(24deg) translateX(0);
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(24deg) translateX(74px);
+    }
+}
+
+@keyframes orb-glow-burst {
+    0% {
+        opacity: 0;
+        transform: scale(0.65);
+    }
+    38% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.22);
+    }
+}
+
+@keyframes orb-bright-flash {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    38% {
+        filter: brightness(1.38) drop-shadow(0 0 8px rgba(254, 240, 138, 0.95));
+    }
 }
 
 @keyframes goal-pulse {

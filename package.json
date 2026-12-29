@@ -1,6 +1,6 @@
 {
   "name": "learning-game-hub",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "ศูนย์เกมการเรียนรู้",
   "main": "electron/main.js",
   "scripts": {

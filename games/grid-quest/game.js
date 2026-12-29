@@ -69,6 +69,10 @@ let playerFacing = "right";
 let playerState = "idle";
 let visitedKeys = new Set();
 let runToken = 0;
+let orbFxTimer = null;
+let pirateChestTimer = null;
+let pirateChestOpenCount = 0;
+let coinVortexRaf = null;
 
 /* ---------- Elements ---------- */
 
@@ -82,6 +86,8 @@ const charPillStarsEl = document.getElementById("char-pill-stars");
 const levelProgressEl = document.getElementById("level-progress");
 const levelTitleEl = document.getElementById("level-title");
 const gridEl = document.getElementById("grid");
+const coinVortexBackEl = document.getElementById("coin-vortex-back");
+const coinVortexFrontEl = document.getElementById("coin-vortex-front");
 const inventoryEl = document.getElementById("inventory");
 const runBtn = document.getElementById("run-btn");
 const clearBtn = document.getElementById("clear-btn");
@@ -221,6 +227,222 @@ function applyCharacterTheme() {
     renderSceneFx(char);
     initDockIcons();
     renderBoard();
+    startDragonOrbFxLoop();
+}
+
+function clearPirateCoinVortex() {
+    if (coinVortexRaf) {
+        cancelAnimationFrame(coinVortexRaf);
+        coinVortexRaf = null;
+    }
+    if (coinVortexBackEl) coinVortexBackEl.innerHTML = "";
+    if (coinVortexFrontEl) coinVortexFrontEl.innerHTML = "";
+}
+
+function createVortexCoinSvg(isSparkle = false) {
+    if (isSparkle) {
+        return `<svg viewBox="0 0 28 28" fill="none"><path d="M14 2L16.5 11.5L26 14L16.5 16.5L14 26L11.5 16.5L2 14L11.5 11.5Z" fill="#fef9c3" stroke="#facc15" stroke-width="1.2"/></svg>`;
+    }
+    return `<svg viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="11.5" fill="#facc15" stroke="#92400e" stroke-width="2"/>
+        <circle cx="14" cy="14" r="8.2" fill="#fde047" stroke="#b45309" stroke-width="1.2"/>
+        <path d="M14 8L15.6 12.2L20 12.6L16.6 15.4L17.6 19.6L14 17.3L10.4 19.6L11.4 15.4L8 12.6L12.4 12.2Z" fill="#fef9c3"/>
+        <path d="M8.5 7.5Q12 5 16.5 6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    </svg>`;
+}
+
+function spawnPirateCoinVortex() {
+    if (!coinVortexBackEl || !coinVortexFrontEl) return;
+    const stageEl = gridEl.parentElement;
+    const goalCell = gridEl.querySelector(".cell.is-goal");
+    if (!stageEl || !goalCell) return;
+
+    clearPirateCoinVortex();
+
+    const stageRect = stageEl.getBoundingClientRect();
+    const boardRect = gridEl.getBoundingClientRect();
+    const goalRect = goalCell.getBoundingClientRect();
+
+    const startX = goalRect.left + goalRect.width * 0.5 - stageRect.left;
+    const startY = goalRect.top + goalRect.height * 0.35 - stageRect.top;
+
+    const boardCx = boardRect.left + boardRect.width * 0.5 - stageRect.left;
+    const boardBottomY = boardRect.bottom - stageRect.top - 10;
+    const boardTopY = boardRect.top - stageRect.top - 42;
+    const baseRx = boardRect.width * 0.62;
+    const baseRy = Math.max(26, boardRect.height * 0.13);
+
+    const startAngle = Math.atan2(0.4, startX - boardCx);
+    const totalCoins = 28;
+    const particles = [];
+
+    for (let i = 0; i < totalCoins; i += 1) {
+        const isSparkle = i % 5 === 4;
+        const el = document.createElement("div");
+        el.className = "vortex-coin";
+        el.innerHTML = createVortexCoinSvg(isSparkle);
+        coinVortexFrontEl.appendChild(el);
+
+        particles.push({
+            el,
+            isFront: true,
+            isSparkle,
+            delay: i * 52,
+            duration: 2650 + (i % 4) * 140,
+            turns: 1.85 + (i % 3) * 0.14,
+            rxFactor: 0.92 + (i % 5) * 0.055,
+            ryFactor: 0.85 + (i % 4) * 0.1,
+            spinSpeed: (isSparkle ? 4 : 9) + (i % 3) * 2.5,
+            baseSize: isSparkle ? 0.72 : 0.86 + (i % 3) * 0.12,
+            startOffsetX: (Math.random() - 0.5) * 14
+        });
+    }
+
+    const t0 = performance.now();
+
+    function tick(now) {
+        const elapsed = now - t0;
+        let alive = 0;
+
+        for (let i = 0; i < particles.length; i += 1) {
+            const p = particles[i];
+            const localT = elapsed - p.delay;
+            if (localT < 0) {
+                p.el.style.opacity = "0";
+                alive += 1;
+                continue;
+            }
+            const u = localT / p.duration;
+            if (u >= 1) {
+                p.el.style.opacity = "0";
+                continue;
+            }
+            alive += 1;
+
+            let x;
+            let y;
+            let z;
+            let opacity = 1;
+
+            if (u < 0.14) {
+                // Launch upward from the open treasure chest into the orbit ring
+                const k = u / 0.14;
+                const ease = 1 - Math.pow(1 - k, 2);
+                const targetX = boardCx + Math.cos(startAngle) * baseRx * p.rxFactor;
+                const targetY = boardBottomY + Math.sin(startAngle) * baseRy * p.ryFactor;
+                x = startX + p.startOffsetX + (targetX - startX) * ease;
+                y = startY + (targetY - startY) * ease - Math.sin(k * Math.PI) * 34;
+                z = 0.6;
+                opacity = Math.min(1, k * 2.2);
+            } else if (u < 0.82) {
+                // 3D spiral orbiting IN FRONT of and BEHIND the grid board while rising
+                const k = (u - 0.14) / 0.68;
+                const angle = startAngle + k * Math.PI * 2 * p.turns;
+                const rx = baseRx * p.rxFactor * (1 + 0.08 * Math.sin(k * Math.PI));
+                const ry = baseRy * p.ryFactor;
+                const riseY = boardBottomY + (boardTopY - boardBottomY) * k;
+                z = Math.sin(angle);
+                x = boardCx + Math.cos(angle) * rx;
+                y = riseY + z * ry;
+            } else {
+                // Ascend high into the sky & fade away
+                const k = (u - 0.82) / 0.18;
+                const angle = startAngle + Math.PI * 2 * p.turns + k * 1.15;
+                const rx = baseRx * p.rxFactor * (1 + k * 0.25);
+                z = Math.sin(angle);
+                x = boardCx + Math.cos(angle) * rx;
+                y = boardTopY - k * 135 + z * baseRy * 0.4;
+                opacity = 1 - k;
+            }
+
+            // Seamlessly switch between Front and Back layers at the side edges of the board
+            const shouldBeFront = z >= 0;
+            if (shouldBeFront !== p.isFront) {
+                p.isFront = shouldBeFront;
+                (shouldBeFront ? coinVortexFrontEl : coinVortexBackEl).appendChild(p.el);
+            }
+
+            const depthScale = (0.72 + 0.44 * ((z + 1) * 0.5)) * p.baseSize;
+            const coinSpinX = p.isSparkle ? 1 : (0.28 + 0.72 * Math.abs(Math.cos(u * Math.PI * p.spinSpeed)));
+            const tiltDeg = Math.cos(u * Math.PI * 4) * 16;
+            const brightness = shouldBeFront ? 1.12 : 0.78;
+            const glow = shouldBeFront ? "drop-shadow(0 0 6px rgba(254, 240, 138, 0.9))" : "drop-shadow(0 2px 3px rgba(8, 47, 73, 0.45))";
+
+            p.el.style.opacity = opacity.toFixed(3);
+            p.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(depthScale * coinSpinX).toFixed(3)}, ${depthScale.toFixed(3)}) rotate(${tiltDeg.toFixed(1)}deg)`;
+            p.el.style.filter = `brightness(${brightness}) ${glow}`;
+        }
+
+        if (alive > 0) {
+            coinVortexRaf = requestAnimationFrame(tick);
+        } else {
+            clearPirateCoinVortex();
+        }
+    }
+
+    coinVortexRaf = requestAnimationFrame(tick);
+}
+
+function startDragonOrbFxLoop() {
+    if (orbFxTimer) {
+        clearInterval(orbFxTimer);
+        orbFxTimer = null;
+    }
+    if (pirateChestTimer) {
+        clearInterval(pirateChestTimer);
+        pirateChestTimer = null;
+    }
+    clearPirateCoinVortex();
+
+    const charId = getChar().id;
+    if (charId === "dragon-warrior") {
+        orbFxTimer = setInterval(() => {
+            const orb = gridEl.querySelector(".dragon-orb-svg");
+            if (orb) {
+                orb.classList.remove("fx-sheen", "fx-glow");
+                void orb.getBoundingClientRect();
+                orb.classList.add(Math.random() < 0.5 ? "fx-sheen" : "fx-glow");
+            }
+
+            gridEl.querySelectorAll(".obs-brazier-svg").forEach((brazier) => {
+                brazier.classList.remove("fx-sway", "fx-flare");
+                void brazier.getBoundingClientRect();
+                brazier.classList.add(Math.random() < 0.5 ? "fx-sway" : "fx-flare");
+            });
+        }, 3500);
+    } else if (charId === "captain-jack") {
+        // Random lightning strikes on 2-cell Haunted Ghost Ships
+        orbFxTimer = setInterval(() => {
+            gridEl.querySelectorAll(".ghost-ship-svg").forEach((ship) => {
+                if (Math.random() < 0.55) {
+                    ship.classList.remove("fx-lightning");
+                    void ship.getBoundingClientRect();
+                    ship.classList.add("fx-lightning");
+                }
+            });
+        }, 2800);
+
+        // Treasure chest opens every ~3s; every 3rd open triggers a 3D orbital coin vortex around the board!
+        pirateChestOpenCount = 0;
+        pirateChestTimer = setInterval(() => {
+            const chest = gridEl.querySelector(".pirate-chest-svg");
+            if (!chest) return;
+
+            pirateChestOpenCount += 1;
+            const isGrand = pirateChestOpenCount % 3 === 0;
+            chest.classList.remove("fx-open", "fx-grand-open");
+            void chest.getBoundingClientRect();
+            chest.classList.add(isGrand ? "fx-grand-open" : "fx-open");
+
+            if (isGrand) {
+                setTimeout(() => {
+                    if (getChar().id === "captain-jack") {
+                        spawnPirateCoinVortex();
+                    }
+                }, 220);
+            }
+        }, 4200);
+    }
 }
 
 /* ---------- Rendering ---------- */
@@ -243,6 +465,23 @@ function renderBoard() {
     gridEl.style.setProperty("--cols", level.cols);
 
     let cellsHtml = "";
+    // 5★ Captain Jack special: pair adjacent horizontal obstacles into a 2-cell Haunted Ghost Ship!
+    const ghostAnchors = new Set();
+    const ghostPaired = new Set();
+    if (char.id === "captain-jack" && typeof char.renderGhostShip === "function") {
+        for (let r = 0; r < level.rows; r += 1) {
+            for (let c = 0; c < level.cols - 1; c += 1) {
+                const k1 = keyOf(r, c);
+                const k2 = keyOf(r, c + 1);
+                if (obstacleMap.has(k1) && obstacleMap.has(k2) && !ghostPaired.has(k1)) {
+                    ghostAnchors.add(k1);
+                    ghostPaired.add(k2);
+                    c += 1;
+                }
+            }
+        }
+    }
+
     for (let r = 0; r < level.rows; r += 1) {
         for (let c = 0; c < level.cols; c += 1) {
             const key = keyOf(r, c);
@@ -250,6 +489,8 @@ function renderBoard() {
             const isStart = r === level.start[0] && c === level.start[1];
             const isGoal = r === level.goal[0] && c === level.goal[1];
             const isObs = obstacleMap.has(key);
+            const isGhostAnchor = ghostAnchors.has(key);
+            const isGhostPaired = ghostPaired.has(key);
             const arrowDir = placedArrows.get(key);
             const isVisited = visitedKeys.has(key);
 
@@ -259,6 +500,8 @@ function renderBoard() {
                 isStart ? "is-start" : "",
                 isGoal ? "is-goal" : "",
                 isObs ? "is-obstacle" : "",
+                isGhostAnchor ? "is-ghost-anchor" : "",
+                isGhostPaired ? "is-ghost-paired" : "",
                 !isGoal && !isObs ? "walkable" : "",
                 arrowDir ? "has-arrow" : "",
                 isVisited ? "is-visited" : ""
@@ -267,7 +510,9 @@ function renderBoard() {
             let inner = "";
             if (isGoal) {
                 inner = char.renderGoal();
-            } else if (isObs) {
+            } else if (isGhostAnchor) {
+                inner = char.renderGhostShip();
+            } else if (isObs && !isGhostPaired) {
                 inner = char.renderObstacle(obstacleMap.get(key));
             } else if (arrowDir) {
                 inner = `<span class="cell-arrow">${renderArrowTileSvg(arrowDir, char.id)}</span>`;
