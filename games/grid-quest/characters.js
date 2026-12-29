@@ -196,7 +196,7 @@ const CHARACTERS = [
         renderAvatar(state = "idle") {
             const eyes = faceEyes(state, { y: 27, lx: 26, rx: 38, color: "#0f172a" });
             return `
-            <svg class="char-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="char-svg char-ninja" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 ${stateFx(state)}
                 <g class="char-body">
                     <path class="char-bob-part" d="M46 21C53 19 57 22 59 17C56 26 51 27 46 25Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
@@ -206,7 +206,7 @@ const CHARACTERS = [
                     <rect x="17" y="18" width="30" height="5" rx="2" fill="#dc2626"/>
                     <rect x="28" y="18.5" width="8" height="4" rx="1" fill="#e2e8f0"/>
                     <rect x="20" y="23" width="24" height="8.5" rx="4" fill="#fde68a"/>
-                    ${eyes}
+                    <g class="ninja-look">${eyes}</g>
                     <path d="M19 41C19 38 25 37 32 37C39 37 45 38 45 41L47 54H17L19 41Z" fill="#1e1b4b" stroke="#0f172a" stroke-width="2.5"/>
                     <rect x="19" y="45" width="26" height="4" fill="#dc2626"/>
                     <rect class="char-leg-l" x="21" y="53" width="8" height="7" rx="2.5" fill="#312e81"/>
@@ -257,7 +257,7 @@ const CHARACTERS = [
             const eyes = faceEyes(state, { y: 29, lx: 26, rx: 38, color: "#451a03" });
             const mouth = faceMouth(state, { y: 34.5, color: "#78350f" });
             return `
-            <svg class="char-svg char-rare-4" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="char-svg char-rare-4 char-dragon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <radialGradient id="dragonAura">
                         <stop offset="0%" stop-color="#fef08a"/>
@@ -279,6 +279,11 @@ const CHARACTERS = [
                         <stop offset="50%" stop-color="#cbd5e1"/>
                         <stop offset="100%" stop-color="#64748b"/>
                     </linearGradient>
+                    <linearGradient id="dgSlash" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fef9c3"/>
+                        <stop offset="55%" stop-color="#facc15"/>
+                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0.1"/>
+                    </linearGradient>
                 </defs>
                 <circle class="char-aura" cx="32" cy="34" r="29" fill="url(#dragonAura)" opacity="0.6"/>
                 ${stateFx(state)}
@@ -286,11 +291,6 @@ const CHARACTERS = [
                     <!-- Flowing crimson battle cape -->
                     <path class="char-bob-part" d="M17 38C10 42 7 50 9 57L22 53L19 42Z" fill="url(#dgRed)" stroke="#7f1d1d" stroke-width="1.8" stroke-linejoin="round"/>
                     <path class="char-bob-part" d="M47 38C54 42 57 50 55 57L42 53L45 42Z" fill="url(#dgRed)" stroke="#7f1d1d" stroke-width="1.8" stroke-linejoin="round"/>
-
-                    <!-- Golden Dragon Guandao (Halberd) on right -->
-                    <line x1="54" y1="16" x2="51" y2="59" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
-                    <path d="M54 6C60 10 61 18 55 24L52 21C55 16 55 12 52 8Z" fill="url(#dgBlade)" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M53 22C50 24 49 27 51 29" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
 
                     <!-- Sweeping twin pheasant plumes -->
                     <path class="char-bob-part" d="M27 11C21 4 12 4 7 9C13 8 20 9 25 14Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
@@ -322,6 +322,23 @@ const CHARACTERS = [
                     <circle cx="31" cy="44.5" r="1.1" fill="#a7f3d0"/>
                     <rect class="char-leg-l" x="20" y="54" width="9" height="7" rx="2.5" fill="url(#dgGold)" stroke="#78350f" stroke-width="1.8"/>
                     <rect class="char-leg-r" x="35" y="54" width="9" height="7" rx="2.5" fill="url(#dgGold)" stroke="#78350f" stroke-width="1.8"/>
+
+                    <!-- Golden Dragon Guandao / Blade rendered in front of armor -->
+                    <g class="dragon-weapon">
+                        <line x1="54" y1="16" x2="51" y2="59" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M54 6C60 10 61 18 55 24L52 21C55 16 55 12 52 8Z" fill="url(#dgBlade)" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M53 22C50 24 49 27 51 29" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+                    </g>
+                </g>
+                <!-- Center vertical cleave flash & ground shockwave -->
+                <g class="dragon-slash-arc" opacity="0">
+                    <path d="M32 2C37 18 39 36 32 58C25 36 27 18 32 2Z" fill="url(#dgSlash)"/>
+                    <line x1="32" y1="6" x2="32" y2="56" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+                <g class="dragon-impact" opacity="0">
+                    <ellipse cx="32" cy="57" rx="22" ry="5.5" fill="none" stroke="#facc15" stroke-width="3"/>
+                    <ellipse cx="32" cy="57" rx="13" ry="3" fill="#fef08a" opacity="0.7"/>
+                    <path d="M14 53L8 47M50 53L56 47M22 50L18 42M42 50L46 42" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
                 </g>
             </svg>`;
         },
@@ -377,7 +394,7 @@ const CHARACTERS = [
             const eyes = faceEyes(state, { y: 30.5, lx: 26, rx: 38, color: "#1c1917" });
             const mouth = faceMouth(state, { y: 36.5, color: "#451a03" });
             return `
-            <svg class="char-svg char-rare-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="char-svg char-rare-5 char-pirate" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <radialGradient id="pirateAura">
                         <stop offset="0%" stop-color="#fef08a"/>
@@ -398,6 +415,17 @@ const CHARACTERS = [
                         <stop offset="0%" stop-color="#fef08a"/>
                         <stop offset="100%" stop-color="#ca8a04"/>
                     </linearGradient>
+                    <linearGradient id="cjWave" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#e0f2fe"/>
+                        <stop offset="45%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.15"/>
+                    </linearGradient>
+                    <linearGradient id="cjBlade" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="45%" stop-color="#e0f2fe"/>
+                        <stop offset="80%" stop-color="#7dd3fc"/>
+                        <stop offset="100%" stop-color="#0369a1"/>
+                    </linearGradient>
                 </defs>
                 <!-- 5★ Legendary Golden-Ocean Aura & Sparkles -->
                 <circle class="char-aura" cx="32" cy="34" r="30" fill="url(#pirateAura)" opacity="0.68"/>
@@ -417,7 +445,6 @@ const CHARACTERS = [
                     <!-- Iconic Tricorne Pirate Hat with gold trim & emblem -->
                     <path d="M7 20C15 10 23 6 32 8C41 6 49 10 57 20C49 25 15 25 7 20Z" fill="url(#cjHat)" stroke="#1c1917" stroke-width="2.2" stroke-linejoin="round"/>
                     <path d="M12 19C21 15 43 15 52 19" stroke="url(#cjGold)" stroke-width="2.6" stroke-linecap="round"/>
-                    <!-- Mini gold skull-coin crest on hat -->
                     <circle cx="32" cy="13.5" r="3.4" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.4"/>
                     <circle cx="31" cy="13" r="0.8" fill="#451a03"/><circle cx="33" cy="13" r="0.8" fill="#451a03"/>
 
@@ -430,20 +457,22 @@ const CHARACTERS = [
                     <ellipse cx="26" cy="30.5" rx="4" ry="2.8" fill="#451a03" opacity="0.16"/>
                     <ellipse cx="38" cy="30.5" rx="4" ry="2.8" fill="#451a03" opacity="0.16"/>
                     ${eyes}
+                    <!-- Fierce battle eyebrows shown during combat slash -->
+                    <g class="cj-fierce-face" opacity="0">
+                        <path d="M21.5 26.5L29.5 29.5M42.5 26.5L34.5 29.5" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="26" cy="30.5" r="1.1" fill="#38bdf8"/>
+                        <circle cx="38" cy="30.5" r="1.1" fill="#38bdf8"/>
+                    </g>
                     <path d="M26 35.5C29 34 35 34 38 35.5" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/>
                     ${mouth}
-                    <!-- Twin-braided Jack Sparrow goatee with gold tips -->
                     <path d="M29.5 39.5L28 45M34.5 39.5L36 45" stroke="#292524" stroke-width="2.2" stroke-linecap="round"/>
                     <circle cx="28" cy="45.2" r="1.4" fill="#facc15"/><circle cx="36" cy="45.2" r="1.4" fill="#facc15"/>
 
                     <!-- Tailored Captain's Coat with gold lapels & ruffled shirt -->
                     <path d="M16 41L32 39.5L48 41L51 57H13L16 41Z" fill="url(#cjCoat)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-                    <!-- White pirate shirt V-neck -->
                     <path d="M27 40.5H37L35 56H29L27 40.5Z" fill="#fef3c7"/>
-                    <!-- Gold coat lapels -->
                     <path d="M23 41L28 41L27 52L22 50Z" fill="url(#cjGold)" stroke="#92400e" stroke-width="1.2"/>
                     <path d="M41 41L36 41L37 52L42 50Z" fill="url(#cjGold)" stroke="#92400e" stroke-width="1.2"/>
-                    <!-- Cross-body leather baldric & crimson sash + gold buckle -->
                     <line x1="20" y1="41" x2="42" y2="54" stroke="#78350f" stroke-width="3"/>
                     <rect x="16" y="48" width="32" height="4.5" rx="1.5" fill="#dc2626"/>
                     <rect x="28.5" y="47" width="7" height="6.2" rx="1.5" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.5"/>
@@ -452,14 +481,76 @@ const CHARACTERS = [
                     <circle cx="20" cy="53" r="1.8" fill="#e0f2fe"/>
                     <path d="M20 51.5L21 54L19 53.5Z" fill="#ef4444"/>
 
-                    <!-- Curved Pirate Cutlass Sword with golden guard -->
-                    <path d="M51 44C55 39 59 33 60 27C56 31 53 36 49 42Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M47 41C50 41 53 43 52 46" stroke="url(#cjGold)" stroke-width="2.6" stroke-linecap="round"/>
-                    <circle cx="49" cy="45" r="2.2" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.2"/>
-
                     <!-- Pirate boots -->
                     <rect class="char-leg-l" x="20" y="55" width="9" height="6.5" rx="2.5" fill="#451a03" stroke="#1c1917" stroke-width="1.8"/>
                     <rect class="char-leg-r" x="35" y="55" width="9" height="6.5" rx="2.5" fill="#451a03" stroke="#1c1917" stroke-width="1.8"/>
+
+                    <!-- Legendary Large Pirate Cutlass Sword with Golden Basket Hilt -->
+                    <g class="cj-sword">
+                        <!-- Broad sweeping metallic blade -->
+                        <path d="M47 41C55 32 62 21 67 9C66 19 61 31 53 43Z" fill="url(#cjBlade)" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="round"/>
+                        <!-- Gleaming razor edge highlight & aqua fuller groove -->
+                        <path d="M51 39C58 30 63 20 66 11" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M50 38C55 31 59 24 62 17" stroke="#0284c7" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+                        <!-- Ornate golden basket-hilt guard -->
+                        <path d="M43 38L56 46" stroke="url(#cjGold)" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M54 45C56 49 52 54 46 52" fill="none" stroke="url(#cjGold)" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- Crimson wrapped grip & jeweled golden pommel -->
+                        <path d="M49 44L45 50" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/>
+                        <circle cx="44.5" cy="51" r="2.7" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.3"/>
+                        <circle cx="44.5" cy="51" r="1.2" fill="#38bdf8"/>
+                        <!-- Blade tip sparkle -->
+                        <path d="M64 7L65 10L68 11L65 12L64 15L63 12L60 11L63 10Z" fill="#fef08a"/>
+                    </g>
+                </g>
+
+                <!-- Leaping Sea Monsters (Demon Fish & Demon Octopus) -->
+                <g class="cj-monster-fish" opacity="0">
+                    <path d="M12 18L4 12V24Z" fill="#0f766e" stroke="#042f2e" stroke-width="1.4"/>
+                    <ellipse cx="22" cy="18" rx="11" ry="6.5" fill="#14b8a6" stroke="#042f2e" stroke-width="1.6"/>
+                    <path d="M17 11L21 7L24 12M25 22L28 19L30 22" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="27" cy="16" r="2.2" fill="#ef4444"/>
+                    <circle cx="27.6" cy="15.5" r="0.7" fill="#fef08a"/>
+                </g>
+
+                <g class="cj-monster-octo" opacity="0">
+                    <ellipse cx="44" cy="16" rx="8.5" ry="7" fill="#9333ea" stroke="#3b0764" stroke-width="1.6"/>
+                    <path d="M37 21C35 26 33 28 31 27M41 22C40 27 39 29 38 29M46 22C47 27 48 29 50 28M50 21C53 25 55 26 57 24" stroke="#7e22ce" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="41" cy="16" r="2" fill="#fde047"/><circle cx="47" cy="16" r="2" fill="#fde047"/>
+                    <circle cx="41" cy="16" r="0.9" fill="#991b1b"/><circle cx="47" cy="16" r="0.9" fill="#991b1b"/>
+                </g>
+
+                <g class="cj-monster-fish2" opacity="0">
+                    <path d="M52 26L59 21V31Z" fill="#be123c" stroke="#4c0519" stroke-width="1.3"/>
+                    <ellipse cx="44" cy="26" rx="9" ry="5" fill="#f43f5e" stroke="#4c0519" stroke-width="1.5"/>
+                    <circle cx="39" cy="25" r="1.8" fill="#fef08a"/>
+                    <circle cx="38.5" cy="25" r="0.7" fill="#1e293b"/>
+                </g>
+
+                <!-- Ocean-Wave Blue Sword Slash Arcs -->
+                <g class="cj-wave-slash-1" opacity="0">
+                    <path d="M16 14C34 4 56 12 62 34C53 19 36 14 20 21Z" fill="url(#cjWave)"/>
+                    <path d="M22 15C38 8 53 15 58 30" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="54" cy="12" r="2" fill="#e0f2fe"/><circle cx="60" cy="21" r="1.6" fill="#7dd3fc"/>
+                </g>
+                <g class="cj-wave-slash-2" opacity="0">
+                    <path d="M56 10C38 2 14 14 6 36C17 20 34 15 52 19Z" fill="url(#cjWave)"/>
+                    <path d="M50 12C34 7 18 15 11 30" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="14" cy="14" r="2" fill="#e0f2fe"/><circle cx="8" cy="24" r="1.6" fill="#7dd3fc"/>
+                </g>
+
+                <!-- Raised hand holding gleaming Gold Coin (admire & pocket) -->
+                <g class="cj-gold-coin" opacity="0">
+                    <!-- Captain sleeve & hand gripping coin -->
+                    <path d="M13 46L17 37L23 39L19 48Z" fill="url(#cjCoat)" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+                    <rect x="15.5" y="37" width="6.5" height="2.6" rx="1" transform="rotate(20 18 38)" fill="url(#cjGold)"/>
+                    <circle cx="20.5" cy="35.5" r="3.4" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+                    <!-- Gleaming gold coin held above fingers -->
+                    <g class="cj-coin-disc">
+                        <circle cx="22" cy="29.5" r="5.2" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.6"/>
+                        <circle cx="22" cy="29.5" r="2.7" fill="none" stroke="#fef9c3" stroke-width="1.2"/>
+                        <path d="M22 21.5V23.5M22 35.5V37.5M14 29.5H16M28 29.5H30" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
                 </g>
             </svg>`;
         },
