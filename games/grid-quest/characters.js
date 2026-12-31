@@ -212,6 +212,11 @@ const CHARACTERS = [
                     <rect class="char-leg-l" x="21" y="53" width="8" height="7" rx="2.5" fill="#312e81"/>
                     <rect class="char-leg-r" x="35" y="53" width="8" height="7" rx="2.5" fill="#312e81"/>
                 </g>
+                <!-- 3★ Ninja Dash Wind-Streak FX -->
+                <g class="ninja-dash-fx" opacity="0">
+                    <path d="M2 24H15M-2 33H14M4 43H16" stroke="#c7d2fe" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M6 28H16M0 38H12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
             </svg>`;
         },
         renderGoal() {
@@ -352,6 +357,18 @@ const CHARACTERS = [
                     <ellipse cx="32" cy="57" rx="22" ry="5.5" fill="none" stroke="#facc15" stroke-width="3"/>
                     <ellipse cx="32" cy="57" rx="13" ry="3" fill="#fef08a" opacity="0.7"/>
                     <path d="M14 53L8 47M50 53L56 47M22 50L18 42M42 50L46 42" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <!-- 4★ Dragon Thrust Piercing Lance FX -->
+                <g class="dragon-thrust-fx" opacity="0">
+                    <polygon points="34,28 70,35 34,42 44,35" fill="url(#dgSlash)"/>
+                    <line x1="32" y1="35" x2="68" y2="35" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M8 29H22M4 39H20" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <!-- 4★ Dragon War-Dance Swirling Martial Ribbon FX -->
+                <g class="dragon-dance-fx" opacity="0">
+                    <path d="M8 38C12 18 52 14 58 34C54 50 18 54 10 40" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    <path d="M14 26C26 14 48 16 54 30" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                    <circle cx="56" cy="24" r="2.2" fill="#fef08a"/><circle cx="10" cy="40" r="2" fill="#fde047"/>
                 </g>
             </svg>`;
         },
@@ -752,6 +769,25 @@ const CHARACTERS = [
                         <circle cx="22" cy="29.5" r="2.7" fill="none" stroke="#fef9c3" stroke-width="1.2"/>
                         <path d="M22 21.5V23.5M22 35.5V37.5M14 29.5H16M28 29.5H30" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
                     </g>
+                </g>
+
+                <!-- 5★ Captain Jack Walk Move: Scattering Gold Coins Burst FX -->
+                <g class="cj-walk-coins" opacity="0">
+                    <circle cx="10" cy="22" r="4" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.3"/>
+                    <circle cx="55" cy="18" r="4.2" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.3"/>
+                    <circle cx="6" cy="40" r="3.4" fill="#fde047" stroke="#92400e" stroke-width="1.2"/>
+                    <circle cx="58" cy="36" r="3.6" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+                    <circle cx="32" cy="8" r="3.8" fill="url(#cjGold)" stroke="#78350f" stroke-width="1.2"/>
+                    <path d="M16 14L17 11L18 14L21 15L18 16L17 19L16 16L13 15Z" fill="#fef9c3"/>
+                    <path d="M48 10L49 7L50 10L53 11L50 12L49 15L48 12L45 11Z" fill="#ffffff"/>
+                </g>
+
+                <!-- 5★ Captain Jack Walk Move: Stylish Pirate Aerial Leap Trail FX -->
+                <g class="cj-walk-leap-fx" opacity="0">
+                    <path d="M8 50Q32 62 56 46" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                    <path d="M14 54Q32 62 50 51" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <path d="M11 16L12.3 12.5L13.6 16L17 17.3L13.6 18.6L12.3 22L11 18.6L7.5 17.3Z" fill="#fef08a"/>
+                    <path d="M52 14L53.2 11L54.4 14L57.5 15.2L54.4 16.4L53.2 19.5L52 16.4L49 15.2Z" fill="#e0f2fe"/>
                 </g>
             </svg>`;
         },

@@ -67,6 +67,7 @@ let isRunning = false;
 let playerPos = [0, 0];
 let playerFacing = "right";
 let playerState = "idle";
+let playerMoveClass = "";
 let visitedKeys = new Set();
 let runToken = 0;
 let orbFxTimer = null;
@@ -547,17 +548,55 @@ function updatePlayerTransform(animate = true) {
     }
 }
 
-function setPlayerVisualState(state, facing = playerFacing) {
+function setPlayerVisualState(state, facing = playerFacing, moveClass = "", restartMove = false) {
+    const prevState = playerState;
     playerState = state;
     playerFacing = facing;
+    playerMoveClass = state === "walk" ? moveClass : "";
     const actor = document.getElementById("player-actor");
     if (!actor) return;
 
-    actor.className = `player-actor state-${state}${facing === "left" ? " facing-left" : ""}`;
-    const inner = actor.querySelector(".player-inner");
-    if (inner) {
-        inner.innerHTML = getChar().renderAvatar(state);
+    const baseClass = `player-actor state-${state}${facing === "left" ? " facing-left" : ""}`;
+    if (restartMove && playerMoveClass) {
+        actor.className = baseClass;
+        void actor.offsetWidth;
     }
+    actor.className = playerMoveClass ? `${baseClass} ${playerMoveClass}` : baseClass;
+
+    if (prevState !== state) {
+        const inner = actor.querySelector(".player-inner");
+        if (inner) {
+            inner.innerHTML = getChar().renderAvatar(state);
+        }
+    }
+}
+
+function pickWalkMove(charId, prevMove = "") {
+    let pool = null;
+    if (charId === "ninja") {
+        pool = [
+            { move: "move-ninja-dash", blocks: 1, restartPerStep: true },
+            { move: "move-ninja-jump", blocks: 1, restartPerStep: true }
+        ];
+    } else if (charId === "dragon-warrior") {
+        pool = [
+            { move: "move-dragon-thrust", blocks: 1, restartPerStep: true },
+            { move: "move-dragon-leap-cleave", blocks: 1, restartPerStep: true },
+            { move: "move-dragon-dance", blocks: 3, restartPerStep: false }
+        ];
+    } else if (charId === "captain-jack") {
+        const span = () => 1 + Math.floor(Math.random() * 3);
+        pool = [
+            { move: "move-pirate-water-dance", blocks: span(), restartPerStep: false },
+            { move: "move-pirate-coin-dash", blocks: span(), restartPerStep: false },
+            { move: "move-pirate-leap", blocks: span(), restartPerStep: false }
+        ];
+    }
+    if (!pool) return { move: "", blocks: 1, restartPerStep: false };
+
+    const candidates = pool.length > 1 ? pool.filter((item) => item.move !== prevMove) : pool;
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    return picked;
 }
 
 function renderDock() {
@@ -757,10 +796,22 @@ async function runSimulation() {
     if (myToken !== runToken) return;
 
     // Step from outside the left edge into the starting cell first.
-    setPlayerVisualState("walk", "right");
+    const charId = getChar().id;
+    const stepDelayMs = charId === "captain-jack"
+        ? 640
+        : charId === "dragon-warrior"
+            ? 600
+            : charId === "ninja"
+                ? 520
+                : 340;
+    let activeMove = pickWalkMove(charId);
+    let moveBlocksLeft = activeMove.blocks;
+
+    setPlayerVisualState("walk", "right", activeMove.move, true);
+    moveBlocksLeft -= 1;
     playerPos = [...level.start];
     updatePlayerTransform(true);
-    await sleep(340);
+    await sleep(stepDelayMs);
 
     const stepPath = new Set();
     const maxSteps = level.rows * level.cols + 2;
@@ -824,13 +875,21 @@ async function runSimulation() {
             return;
         }
 
-        setPlayerVisualState("walk", nextFacing);
+        let switchedMove = false;
+        if (moveBlocksLeft <= 0) {
+            activeMove = pickWalkMove(charId, activeMove.move);
+            moveBlocksLeft = activeMove.blocks;
+            switchedMove = true;
+        }
+        moveBlocksLeft -= 1;
+
+        setPlayerVisualState("walk", nextFacing, activeMove.move, switchedMove || activeMove.restartPerStep);
         playerPos = [nr, nc];
         visitedKeys.add(curKey);
         updatePlayerTransform(true);
 
         if (curCell) curCell.classList.add("is-visited");
-        await sleep(340);
+        await sleep(stepDelayMs);
     }
 
     if (myToken !== runToken) return;
