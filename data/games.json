@@ -10,10 +10,10 @@
     },
     {
         "slug": "grid-quest",
-        "title": "เกมเดินตามคำสั่ง",
+        "title": "เกมบล็อกนำทาง",
         "subtitle": "วางบล็อกเดินตามช่อง 6 ตัวละคร 6 ธีม",
         "level": "เริ่มต้น",
-        "icon": "grid",
+        "icon": "./assets/icons/blockly.png",
         "color": "mint",
         "path": "./games/grid-quest/index.html"
     }

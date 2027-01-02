@@ -1,8 +1,8 @@
-/* ---------- 5 Starter Levels (4×4 → 5×5 → 6×6) ---------- */
+/* ---------- 20 Progressive Levels (4×4 → 5×5 → 6×6 → 7×7; easy to moderate-hard, expandable to 50–100+) ---------- */
 
 const LEVELS = [
     {
-        title: "ด่านที่ 1: ก้าวแรกสู่เส้นชัย",
+        title: "ด่านที่ 1",
         rows: 4,
         cols: 4,
         start: [0, 0],
@@ -11,7 +11,16 @@ const LEVELS = [
         inventory: { up: 3, down: 3, left: 3, right: 3 }
     },
     {
-        title: "ด่านที่ 2: อ้อมสิ่งกีดขวาง",
+        title: "ด่านที่ 2",
+        rows: 4,
+        cols: 4,
+        start: [0, 0],
+        goal: [2, 3],
+        obstacles: [[1, 1]],
+        inventory: { up: 2, down: 3, left: 2, right: 4 }
+    },
+    {
+        title: "ด่านที่ 3",
         rows: 4,
         cols: 4,
         start: [0, 0],
@@ -20,31 +29,157 @@ const LEVELS = [
         inventory: { up: 2, down: 4, left: 2, right: 4 }
     },
     {
-        title: "ด่านที่ 3: เส้นทางซิกแซก",
+        title: "ด่านที่ 4",
+        rows: 4,
+        cols: 4,
+        start: [3, 0],
+        goal: [0, 3],
+        obstacles: [[2, 0], [2, 1], [1, 3]],
+        inventory: { up: 4, down: 2, left: 2, right: 4 }
+    },
+    {
+        title: "ด่านที่ 5",
+        rows: 5,
+        cols: 5,
+        start: [0, 0],
+        goal: [4, 4],
+        obstacles: [[1, 1], [1, 2], [3, 3]],
+        inventory: { up: 2, down: 5, left: 2, right: 5 }
+    },
+    {
+        title: "ด่านที่ 6",
         rows: 5,
         cols: 5,
         start: [0, 0],
         goal: [4, 4],
         obstacles: [[0, 2], [1, 2], [3, 1], [3, 2]],
-        inventory: { up: 2, down: 4, left: 2, right: 4 }
+        inventory: { up: 2, down: 5, left: 2, right: 5 }
     },
     {
-        title: "ด่านที่ 4: ย้อนกลับหาทางออก",
+        title: "ด่านที่ 7",
+        rows: 5,
+        cols: 5,
+        start: [2, 0],
+        goal: [2, 4],
+        obstacles: [[1, 2], [2, 2], [3, 2], [0, 4], [4, 4]],
+        inventory: { up: 3, down: 3, left: 2, right: 5 }
+    },
+    {
+        title: "ด่านที่ 8",
         rows: 5,
         cols: 5,
         start: [4, 0],
         goal: [0, 4],
         obstacles: [[3, 0], [3, 1], [3, 2], [1, 2], [1, 3], [1, 4]],
-        inventory: { up: 4, down: 2, left: 2, right: 6 }
+        inventory: { up: 5, down: 2, left: 3, right: 7 }
     },
     {
-        title: "ด่านที่ 5: เขาวงกตพิชิตเป้าหมาย",
+        title: "ด่านที่ 9",
+        rows: 5,
+        cols: 5,
+        start: [0, 0],
+        goal: [4, 1],
+        obstacles: [[1, 0], [1, 1], [1, 2], [3, 1], [3, 2], [3, 3]],
+        inventory: { up: 2, down: 5, left: 4, right: 5 }
+    },
+    {
+        title: "ด่านที่ 10",
+        rows: 5,
+        cols: 5,
+        start: [0, 0],
+        goal: [2, 2],
+        obstacles: [[0, 2], [1, 1], [1, 2], [2, 1], [3, 1], [3, 2], [3, 3]],
+        inventory: { up: 3, down: 5, left: 3, right: 5 }
+    },
+    {
+        title: "ด่านที่ 11",
         rows: 6,
         cols: 6,
         start: [0, 0],
         goal: [5, 5],
-        obstacles: [[0, 3], [1, 1], [1, 3], [2, 1], [2, 4], [3, 1], [3, 2], [4, 4], [5, 2]],
-        inventory: { up: 2, down: 5, left: 2, right: 5 }
+        obstacles: [[1, 1], [1, 2], [2, 4], [3, 2], [3, 3], [4, 1]],
+        inventory: { up: 2, down: 6, left: 2, right: 6 }
+    },
+    {
+        title: "ด่านที่ 12",
+        rows: 6,
+        cols: 6,
+        start: [0, 0],
+        goal: [5, 5],
+        obstacles: [[0, 3], [1, 1], [1, 3], [2, 1], [2, 4], [3, 1], [3, 2], [4, 4]],
+        inventory: { up: 2, down: 6, left: 2, right: 6 }
+    },
+    {
+        title: "ด่านที่ 13",
+        rows: 6,
+        cols: 6,
+        start: [5, 0],
+        goal: [0, 5],
+        obstacles: [[4, 0], [4, 1], [4, 2], [2, 2], [2, 3], [2, 4], [1, 4], [0, 2], [3, 5]],
+        inventory: { up: 6, down: 2, left: 3, right: 7 }
+    },
+    {
+        title: "ด่านที่ 14",
+        rows: 6,
+        cols: 6,
+        start: [0, 0],
+        goal: [5, 1],
+        obstacles: [[1, 0], [1, 1], [1, 2], [1, 3], [3, 1], [3, 2], [3, 3], [3, 4], [4, 4], [5, 4]],
+        inventory: { up: 2, down: 6, left: 5, right: 6 }
+    },
+    {
+        title: "ด่านที่ 15",
+        rows: 6,
+        cols: 6,
+        start: [2, 0],
+        goal: [2, 5],
+        obstacles: [[0, 2], [1, 2], [2, 2], [3, 2], [1, 4], [2, 4], [3, 4], [4, 4], [4, 1], [0, 5]],
+        inventory: { up: 5, down: 5, left: 2, right: 6 }
+    },
+    {
+        title: "ด่านที่ 16",
+        rows: 6,
+        cols: 6,
+        start: [0, 0],
+        goal: [3, 3],
+        obstacles: [[0, 3], [1, 1], [1, 2], [1, 3], [2, 1], [2, 4], [3, 1], [3, 2], [4, 1], [4, 3], [4, 4]],
+        inventory: { up: 4, down: 6, left: 3, right: 6 }
+    },
+    {
+        title: "ด่านที่ 17",
+        rows: 7,
+        cols: 7,
+        start: [0, 0],
+        goal: [6, 6],
+        obstacles: [[1, 1], [1, 2], [2, 4], [2, 5], [3, 2], [3, 3], [4, 5], [5, 1], [5, 2], [5, 4]],
+        inventory: { up: 2, down: 7, left: 2, right: 7 }
+    },
+    {
+        title: "ด่านที่ 18",
+        rows: 7,
+        cols: 7,
+        start: [6, 0],
+        goal: [0, 6],
+        obstacles: [[5, 0], [5, 1], [5, 2], [5, 3], [3, 2], [3, 3], [3, 4], [3, 5], [1, 1], [1, 2], [1, 4], [1, 5]],
+        inventory: { up: 7, down: 2, left: 4, right: 8 }
+    },
+    {
+        title: "ด่านที่ 19",
+        rows: 7,
+        cols: 7,
+        start: [0, 0],
+        goal: [6, 1],
+        obstacles: [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [5, 1], [5, 2], [5, 3]],
+        inventory: { up: 2, down: 7, left: 6, right: 7 }
+    },
+    {
+        title: "ด่านที่ 20",
+        rows: 7,
+        cols: 7,
+        start: [3, 0],
+        goal: [3, 3],
+        obstacles: [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [2, 1], [2, 5], [3, 1], [3, 2], [4, 1], [4, 5], [5, 2], [5, 3], [5, 4]],
+        inventory: { up: 6, down: 5, left: 5, right: 7 }
     }
 ];
 
@@ -57,7 +192,35 @@ const DIR_DELTA = {
 
 /* ---------- State ---------- */
 
-let currentCharIndex = 0;
+const STORAGE_UNLOCK_KEY = "grid_quest_unlocked_level";
+const STORAGE_CHAR_KEY = "grid_quest_char_index";
+
+function loadSavedUnlocked() {
+    try {
+        const raw = Number(localStorage.getItem(STORAGE_UNLOCK_KEY));
+        if (Number.isInteger(raw) && raw >= 0) return Math.min(raw, LEVELS.length);
+    } catch (_) { /* ignore */ }
+    return 0;
+}
+
+function loadSavedCharIndex() {
+    try {
+        const raw = Number(localStorage.getItem(STORAGE_CHAR_KEY));
+        if (Number.isInteger(raw) && raw >= 0 && raw < CHARACTERS.length) return raw;
+    } catch (_) { /* ignore */ }
+    return 0;
+}
+
+function saveProgress() {
+    try {
+        localStorage.setItem(STORAGE_UNLOCK_KEY, String(unlockedLevel));
+        localStorage.setItem(STORAGE_CHAR_KEY, String(currentCharIndex));
+    } catch (_) { /* ignore */ }
+}
+
+let currentScreen = "home"; // "home" | "levels" | "play"
+let unlockedLevel = loadSavedUnlocked(); // 0-based highest unlocked level (=== LEVELS.length when all cleared)
+let currentCharIndex = loadSavedCharIndex();
 let currentLevelIndex = 0;
 // Map<"r,c", "up"|"down"|"left"|"right">
 let placedArrows = new Map();
@@ -76,6 +239,28 @@ let pirateChestOpenCount = 0;
 let coinVortexRaf = null;
 
 /* ---------- Elements ---------- */
+
+const homeScreenEl = document.getElementById("home-screen");
+const homeBackdropEl = document.getElementById("home-backdrop");
+const homeThemeBadgeEl = document.getElementById("home-theme-badge");
+const homeStartBtn = document.getElementById("home-start-btn");
+const homeCharAvatarEl = document.getElementById("home-char-avatar");
+const homeCharStarsEl = document.getElementById("home-char-stars");
+const homeCharNameEl = document.getElementById("home-char-name");
+const homeCharBtn = document.getElementById("home-char-btn");
+
+const levelScreenEl = document.getElementById("level-screen");
+const levelBackdropEl = document.getElementById("level-backdrop");
+const levelBackBtn = document.getElementById("level-back-btn");
+const levelUnlockInfoEl = document.getElementById("level-unlock-info");
+const levelCharBtn = document.getElementById("level-char-btn");
+const levelCharAvatarEl = document.getElementById("level-char-avatar");
+const levelCharNameEl = document.getElementById("level-char-name");
+const levelCharStarsEl = document.getElementById("level-char-stars");
+const levelGridEl = document.getElementById("level-grid");
+
+const playScreenEl = document.getElementById("play-screen");
+const playBackBtn = document.getElementById("play-back-btn");
 
 const sceneFxEl = document.getElementById("scene-fx");
 const stageBackdropEl = document.getElementById("stage-backdrop");
@@ -116,12 +301,28 @@ function getLevel() {
     return LEVELS[currentLevelIndex];
 }
 
-function starsText(n) {
-    return "★".repeat(n);
+function getRarityInfo(stars) {
+    if (stars >= 5) return { label: "LEGENDARY", cls: "rarity-legendary" };
+    if (stars === 4) return { label: "EPIC", cls: "rarity-epic" };
+    if (stars === 3) return { label: "RARE", cls: "rarity-rare" };
+    return { label: "COMMON", cls: "rarity-common" };
+}
+
+function applyRarityBadge(el, stars, extraClasses = "") {
+    if (!el) return;
+    const info = getRarityInfo(stars);
+    el.textContent = info.label;
+    el.className = `${extraClasses} rarity-badge ${info.cls}`.trim();
 }
 
 function keyOf(r, c) {
     return `${r},${c}`;
+}
+
+function scopeSvgIds(svg, prefix) {
+    return svg
+        .replace(/\bid="([^"]+)"/g, `id="${prefix}_$1"`)
+        .replace(/url\(#([^)]+)\)/g, `url(#${prefix}_$1)`);
 }
 
 function sleep(ms) {
@@ -219,16 +420,82 @@ function applyCharacterTheme() {
     CHARACTERS.forEach((c) => document.body.classList.remove(c.themeClass));
     document.body.classList.add(char.themeClass);
 
-    themeSubtitleEl.textContent = char.themeName;
-    charPillAvatarEl.innerHTML = char.renderAvatar("idle");
-    charPillNameEl.textContent = char.name;
-    charPillStarsEl.textContent = starsText(char.stars);
+    const idleSvg = char.renderAvatar("idle");
+    const backdropSvg = renderStageBackdrop(char.id);
 
-    stageBackdropEl.innerHTML = renderStageBackdrop(char.id);
+    // Home screen showcase (seamless endless left-scrolling panorama)
+    if (homeBackdropEl) {
+        homeBackdropEl.innerHTML = `
+            <div class="home-bg-track">
+                <div class="home-bg-slide">${scopeSvgIds(backdropSvg, "homeBgA")}</div>
+                <div class="home-bg-slide is-mirror">${scopeSvgIds(backdropSvg, "homeBgB")}</div>
+                <div class="home-bg-slide">${scopeSvgIds(backdropSvg, "homeBgC")}</div>
+            </div>`;
+    }
+    if (homeThemeBadgeEl) homeThemeBadgeEl.textContent = char.themeName;
+    if (homeCharAvatarEl) homeCharAvatarEl.innerHTML = scopeSvgIds(idleSvg, "homeChar");
+    applyRarityBadge(homeCharStarsEl, char.stars, "home-char-stars");
+    if (homeCharNameEl) homeCharNameEl.textContent = char.name;
+
+    // Level select screen
+    if (levelBackdropEl) levelBackdropEl.innerHTML = scopeSvgIds(backdropSvg, "lvlBg");
+    if (levelCharAvatarEl) levelCharAvatarEl.innerHTML = scopeSvgIds(idleSvg, "lvlChar");
+    if (levelCharNameEl) levelCharNameEl.textContent = char.name;
+    applyRarityBadge(levelCharStarsEl, char.stars, "char-pill-stars");
+
+    // Gameplay screen
+    themeSubtitleEl.textContent = char.themeName;
+    charPillAvatarEl.innerHTML = scopeSvgIds(idleSvg, "pillChar");
+    charPillNameEl.textContent = char.name;
+    applyRarityBadge(charPillStarsEl, char.stars, "char-pill-stars");
+
+    stageBackdropEl.innerHTML = scopeSvgIds(backdropSvg, "playBg");
     renderSceneFx(char);
     initDockIcons();
     renderBoard();
     startDragonOrbFxLoop();
+}
+
+function showScreen(name) {
+    currentScreen = name;
+    homeScreenEl.hidden = name !== "home";
+    levelScreenEl.hidden = name !== "levels";
+    playScreenEl.hidden = name !== "play";
+
+    if (name !== "play") {
+        runToken += 1;
+        isRunning = false;
+        cleanupDrag();
+        clearPirateCoinVortex();
+        resultModalEl.hidden = true;
+    }
+
+    if (name === "levels") {
+        renderLevelGrid();
+    } else if (name === "play") {
+        startDragonOrbFxLoop();
+    }
+}
+
+function renderLevelGrid() {
+    if (!levelGridEl) return;
+    const unlockedCount = Math.min(unlockedLevel + 1, LEVELS.length);
+    if (levelUnlockInfoEl) {
+        levelUnlockInfoEl.textContent = `ปลดล็อก ${unlockedCount}/${LEVELS.length} ด่าน`;
+    }
+
+    levelGridEl.innerHTML = LEVELS.map((lv, idx) => {
+        const isCleared = idx < unlockedLevel;
+        const isCurrent = idx === unlockedLevel;
+        const isLocked = idx > unlockedLevel;
+        const cls = isCleared ? "is-cleared" : isCurrent ? "is-current" : "is-locked";
+        const statusText = isCleared ? "★ ผ่านแล้ว" : isCurrent ? "▶ เล่นเลย" : "🔒 ล็อค";
+        return `
+            <button type="button" class="level-card ${cls}" data-level-index="${idx}" ${isLocked ? "disabled" : ""} aria-label="ด่านที่ ${idx + 1} ${statusText}">
+                <span class="level-card-num">${idx + 1}</span>
+                <span class="level-card-status">${statusText}</span>
+            </button>`;
+    }).join("");
 }
 
 function clearPirateCoinVortex() {
@@ -525,7 +792,7 @@ function renderBoard() {
 
     cellsHtml += `
         <div id="player-actor" class="player-actor state-${playerState}${playerFacing === "left" ? " facing-left" : ""}">
-            <div class="player-inner">${char.renderAvatar(playerState)}</div>
+            <div class="player-inner">${scopeSvgIds(char.renderAvatar(playerState), "playChar")}</div>
         </div>`;
 
     gridEl.innerHTML = cellsHtml;
@@ -566,7 +833,7 @@ function setPlayerVisualState(state, facing = playerFacing, moveClass = "", rest
     if (prevState !== state) {
         const inner = actor.querySelector(".player-inner");
         if (inner) {
-            inner.innerHTML = getChar().renderAvatar(state);
+            inner.innerHTML = scopeSvgIds(getChar().renderAvatar(state), "playChar");
         }
     }
 }
@@ -909,6 +1176,11 @@ function resetCharacterToStart() {
 /* ---------- Modals ---------- */
 
 function openResultModal() {
+    if (currentLevelIndex + 1 > unlockedLevel) {
+        unlockedLevel = Math.min(LEVELS.length, currentLevelIndex + 1);
+        saveProgress();
+    }
+
     const isLast = currentLevelIndex === LEVELS.length - 1;
     resultCardEl.classList.toggle("is-complete", isLast);
 
@@ -933,17 +1205,42 @@ function openResultModal() {
 function renderCharModal() {
     charGridEl.innerHTML = CHARACTERS.map((char, idx) => {
         const selected = idx === currentCharIndex ? " is-selected" : "";
+        const rarity = getRarityInfo(char.stars);
         return `
-            <button type="button" class="char-card rarity-${char.stars}${selected}" data-char-index="${idx}">
-                <span class="char-card-avatar">${char.renderAvatar("idle")}</span>
-                <span class="char-card-stars">${starsText(char.stars)}</span>
+            <button type="button" class="char-card theme-card-${char.id} ${rarity.cls}${selected}" data-char-index="${idx}">
+                <span class="char-card-avatar">${scopeSvgIds(char.renderAvatar("idle"), `cardChar${idx}`)}</span>
+                <span class="char-card-rarity rarity-badge ${rarity.cls}">${rarity.label}</span>
                 <span class="char-card-name">${char.name}</span>
-                <span class="char-card-theme">${char.themeName}</span>
             </button>`;
     }).join("");
 }
 
 /* ---------- Controls ---------- */
+
+homeStartBtn.addEventListener("click", () => {
+    showScreen("levels");
+});
+
+levelBackBtn.addEventListener("click", () => {
+    showScreen("home");
+});
+
+playBackBtn.addEventListener("click", () => {
+    showScreen("levels");
+});
+
+levelGridEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".level-card[data-level-index]");
+    if (!btn || btn.disabled) return;
+    const idx = Number(btn.dataset.levelIndex);
+    if (idx > unlockedLevel) return;
+    initLevel(idx);
+    showScreen("play");
+});
+
+resultHomeBtn.addEventListener("click", () => {
+    showScreen("levels");
+});
 
 runBtn.addEventListener("click", runSimulation);
 
@@ -960,11 +1257,15 @@ resultNextBtn.addEventListener("click", () => {
     initLevel(isLast ? 0 : currentLevelIndex + 1);
 });
 
-charPickerBtn.addEventListener("click", () => {
+function openCharModal() {
     if (isRunning) return;
     renderCharModal();
     charModalEl.hidden = false;
-});
+}
+
+homeCharBtn.addEventListener("click", openCharModal);
+levelCharBtn.addEventListener("click", openCharModal);
+charPickerBtn.addEventListener("click", openCharModal);
 
 charModalCloseBtn.addEventListener("click", () => {
     charModalEl.hidden = true;
@@ -978,8 +1279,9 @@ charModalEl.addEventListener("click", (e) => {
     const card = e.target.closest("[data-char-index]");
     if (!card) return;
     currentCharIndex = Number(card.dataset.charIndex);
+    saveProgress();
     applyCharacterTheme();
-    setFeedback(`เปลี่ยนเป็น ${getChar().name} (${starsText(getChar().stars)}) — ${getChar().themeName}`);
+    setFeedback(`เปลี่ยนเป็น ${getChar().name} (${getRarityInfo(getChar().stars).label})`);
     charModalEl.hidden = true;
 });
 
@@ -988,3 +1290,4 @@ charModalEl.addEventListener("click", (e) => {
 initDockIcons();
 applyCharacterTheme();
 initLevel(0);
+showScreen("home");
